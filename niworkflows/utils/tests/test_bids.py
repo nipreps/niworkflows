@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from ..bids import collect_data
+from ..bids import BIDSError, collect_data
 from ..testing import generate_bids_skeleton
 
 SKELETON = {
@@ -39,20 +39,28 @@ def test_collect_data_ignores_filter_without_query(tmp_path):
     assert len(subj_data['t1w']) == 1
 
 
-def test_collect_data_rejects_duplicate_nifti_compression(tmp_path):
+@pytest.mark.parametrize(
+    ('modality', 'relative_path'),
+    [('t1w', 'anat/sub-01_T1w.nii.gz'), ('bold', 'func/sub-01_task-rest_bold.nii.gz')],
+)
+def test_collect_data_rejects_duplicate_nifti_compression(tmp_path, modality, relative_path):
     root = tmp_path / 'bids'
     generate_bids_skeleton(root, SKELETON)
-    compressed = root / 'sub-01' / 'anat' / 'sub-01_T1w.nii.gz'
+    compressed = root / 'sub-01' / relative_path
+    compressed.parent.mkdir(parents=True, exist_ok=True)
+    compressed.touch()
     uncompressed = compressed.with_suffix('')
     uncompressed.touch()
 
-    with pytest.raises(ValueError, match=r'sub-01_T1w\.nii.*sub-01_T1w\.nii\.gz'):
+    with pytest.raises(BIDSError) as error:
         collect_data(root, '01', bids_validate=False)
+    assert str(uncompressed) in str(error.value)
+    assert str(compressed) in str(error.value)
 
     subj_data, _ = collect_data(
-        root, '01', bids_validate=False, bids_filters={'t1w': {'extension': '.nii'}}
+        root, '01', bids_validate=False, bids_filters={modality: {'extension': '.nii'}}
     )
-    assert subj_data['t1w'] == [str(uncompressed)]
+    assert subj_data[modality] == [str(uncompressed)]
 
 
 @pytest.mark.parametrize(
