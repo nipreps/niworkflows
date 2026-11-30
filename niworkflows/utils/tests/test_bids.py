@@ -39,6 +39,22 @@ def test_collect_data_ignores_filter_without_query(tmp_path):
     assert len(subj_data['t1w']) == 1
 
 
+def test_collect_data_rejects_duplicate_nifti_compression(tmp_path):
+    root = tmp_path / 'bids'
+    generate_bids_skeleton(root, SKELETON)
+    compressed = root / 'sub-01' / 'anat' / 'sub-01_T1w.nii.gz'
+    uncompressed = compressed.with_suffix('')
+    uncompressed.touch()
+
+    with pytest.raises(ValueError, match=r'sub-01_T1w\.nii.*sub-01_T1w\.nii\.gz'):
+        collect_data(root, '01', bids_validate=False)
+
+    subj_data, _ = collect_data(
+        root, '01', bids_validate=False, bids_filters={'t1w': {'extension': '.nii'}}
+    )
+    assert subj_data['t1w'] == [str(uncompressed)]
+
+
 @pytest.mark.parametrize(
     ('session_id', 'bold_session', 't1w', 'bold'),
     [
