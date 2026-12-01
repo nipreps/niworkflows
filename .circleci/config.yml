@@ -100,6 +100,7 @@ jobs:
           command: |
             e=1 && for i in {1..5}; do
               docker build --rm --cache-from=niworkflows:latest \
+                --provenance=false --sbom=false \
                 -t niworkflows:latest \
                 --build-arg BUILD_DATE=`date -u +"%Y-%m-%dT%H:%M:%SZ"` \
                 --build-arg VCS_REF=`git rev-parse --short HEAD` \
