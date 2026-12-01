@@ -133,10 +133,8 @@ jobs:
       - run:
           name: Setup git-annex and DataLad
           command: |
-            mamba install -y unzip uv
-            uv tool install git-annex
-            uv tool install --with=datalad-next --with=datalad-osf datalad
-            uv tool install --with=datalad-next datalad-osf
+            python -m pip install uv
+            uv tool install --with-executables-from=git-annex,datalad-osf,datalad-next datalad
             git config --global user.name 'NiPreps Bot'
             git config --global user.email 'nipreps@gmail.com'
 
@@ -171,7 +169,7 @@ jobs:
             if [[ ! -d /tmp/data/BIDS-examples-1-enh-ds054 ]]; then
               wget --retry-connrefused --waitretry=5 --read-timeout=20 --timeout=15 -t 0 -q \
                 -O BIDS-examples-1-enh-ds054.zip "http://github.com/chrisfilo/BIDS-examples-1/archive/enh/ds054.zip"
-              unzip BIDS-examples-1-enh-ds054.zip -d /tmp/data/
+              python -m zipfile -e BIDS-examples-1-enh-ds054.zip /tmp/data/
             else
               echo "BIDS stub was cached"
             fi
