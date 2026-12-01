@@ -33,7 +33,7 @@ from bids.layout.writing import build_path
 from yaml import safe_load as load
 
 from ... import load_resource
-from ..core import Report
+from ..core import Report, generate_reports
 
 
 @pytest.fixture
@@ -284,3 +284,38 @@ def test_subject_id(tmp_path, subject_id, out_html):
     )
     assert report.subject_id[:4] != 'sub-'
     assert report.out_filename == out_html
+
+
+@pytest.mark.parametrize(
+    ('filename', 'citation', 'tab'),
+    [
+        ('CITATION.html', '<html><body>Incomplete citation', 'HTML'),
+        ('CITATION.tex', r'\begin{document}Incomplete citation', 'LaTeX'),
+    ],
+)
+@pytest.mark.parametrize('with_markdown', [True, False])
+def test_generate_reports_with_malformed_citation(
+    tmp_path, caplog, filename, citation, tab, with_markdown
+):
+    (tmp_path / 'sub-01').mkdir()
+    config = tmp_path / 'report.yml'
+    config.write_text('sections: []\n')
+    logs = tmp_path / 'logs'
+    logs.mkdir()
+    (logs / filename).write_text(citation)
+    if with_markdown:
+        (logs / 'CITATION.md').write_text('Synthetic methods text')
+
+    assert generate_reports(['01'], tmp_path, 'fakeuuid', config=config) == 0
+
+    report = (tmp_path / 'sub-01.html').read_text()
+    assert f'id="{tab}-tab"' not in report
+    assert 'Incomplete citation' not in report
+    assert any(
+        filename in record.message and record.levelname == 'WARNING' for record in caplog.records
+    )
+    if with_markdown:
+        assert '<pre>Synthetic methods text</pre>' in report
+        assert 'active" id="Markdown-tab"' in report
+    else:
+        assert 'Failed to generate the boilerplate' in report
