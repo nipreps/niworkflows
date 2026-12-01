@@ -165,7 +165,7 @@ Co-registration was configured with {dof} degrees of freedom{reason}.
     # fmt:off
     workflow.connect([
         # Output ITK transforms
-        (inputnode, merge_ltas, [('fsnative2t1w_xfm', 'in2')]),
+        (inputnode, merge_ltas, [('fsnative2t1w_xfm', 'in1')]),
         (merge_ltas, concat_xfm, [('out', 'in_xfms')]),
         (concat_xfm, outputnode, [('out_xfm', 'itk_epi_to_t1w')]),
         (concat_xfm, outputnode, [('out_inv', 'itk_t1w_to_epi')]),
@@ -210,7 +210,7 @@ Co-registration was configured with {dof} degrees of freedom{reason}.
             # fmt:off
             workflow.connect([
                 (mri_coreg, outputnode, [('out_report', 'out_report')]),
-                (mri_coreg, merge_ltas, [('out_lta_file', 'in1')]),
+                (mri_coreg, merge_ltas, [('out_lta_file', 'in2')]),
             ])
             # fmt:on
             outputnode.inputs.fallback = True
@@ -251,7 +251,7 @@ Co-registration was configured with {dof} degrees of freedom{reason}.
         # fmt:off
         workflow.connect([
             (bbregister, outputnode, [('out_report', 'out_report')]),
-            (bbregister, merge_ltas, [('out_lta_file', 'in1')]),
+            (bbregister, merge_ltas, [('out_lta_file', 'in2')]),
         ])
         # fmt:on
 
@@ -281,7 +281,7 @@ Co-registration was configured with {dof} degrees of freedom{reason}.
         # Select output transform
         (transforms, select_transform, [('out', 'inlist')]),
         (compare_transforms, select_transform, [('out', 'index')]),
-        (select_transform, merge_ltas, [('out', 'in1')]),
+        (select_transform, merge_ltas, [('out', 'in2')]),
         # Select output report
         (bbregister, reports, [('out_report', 'in1')]),
         (mri_coreg, reports, [('out_report', 'in2')]),
