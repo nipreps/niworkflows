@@ -1,3 +1,17 @@
+1.16.0 (December 1, 2026)
+=========================
+New feature release in the 1.16.x series.
+
+This release reports ``FSLMotionParams`` on RAS+ axes and splits the premasking
+steps out of ``enhance_and_skullstrip_bold_wf`` into a reusable workflow.
+The unused ``num_threads`` input of ``MCFLIRT2ITK`` has been removed.
+
+* ENH: Report ``FSLMotionParams`` on RAS+ axes (#1071)
+* RF: Split premask workflow out of ``enhance_and_skullstrip_bold_wf`` (#1001)
+* FIX: Return a builtin bool from ``compare_xforms`` (#1062)
+* FIX: Space-separate workflow descriptions in ``visit_desc`` (#1059)
+* MNT: Drop the dead ``num_threads`` input from ``MCFLIRT2ITK`` (#1060)
+
 1.15.4 (October 26, 2026)
 =========================
 Patch release in the 1.15.x series.
