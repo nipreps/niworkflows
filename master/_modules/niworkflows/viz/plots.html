@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.viz.plots - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -346,21 +346,21 @@
 <span class="c1">#</span>
 <span class="sd">&quot;&quot;&quot;Plotting tools shared across MRIQC and fMRIPrep.&quot;&quot;&quot;</span>
 
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">import</span> <span class="nn">nibabel</span> <span class="k">as</span> <span class="nn">nb</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">from</span> <span class="nn">matplotlib</span> <span class="kn">import</span> <span class="n">cm</span><span class="p">,</span> <span class="n">colormaps</span>
-<span class="kn">from</span> <span class="nn">matplotlib</span> <span class="kn">import</span> <span class="n">gridspec</span> <span class="k">as</span> <span class="n">mgs</span>
-<span class="kn">from</span> <span class="nn">matplotlib.colorbar</span> <span class="kn">import</span> <span class="n">ColorbarBase</span>
-<span class="kn">from</span> <span class="nn">matplotlib.colors</span> <span class="kn">import</span> <span class="n">Normalize</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">cm</span><span class="p">,</span> <span class="n">colormaps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">gridspec</span> <span class="k">as</span> <span class="n">mgs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colorbar</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorbarBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Normalize</span>
 
 <span class="n">DINA4_LANDSCAPE</span> <span class="o">=</span> <span class="p">(</span><span class="mf">11.69</span><span class="p">,</span> <span class="mf">8.27</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="fMRIPlot">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.fMRIPlot">[docs]</a>
-<span class="k">class</span> <span class="nc">fMRIPlot</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">fMRIPlot</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Generates the fMRI Summary Plot.&quot;&quot;&quot;</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
@@ -374,7 +374,7 @@
         <span class="s1">&#39;tr&#39;</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">timeseries</span><span class="p">,</span>
         <span class="n">segments</span><span class="p">,</span>
@@ -419,9 +419,9 @@
 
 <div class="viewcode-block" id="fMRIPlot.plot">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.fMRIPlot.plot">[docs]</a>
-    <span class="k">def</span> <span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">figure</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">figure</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Main plotter&quot;&quot;&quot;</span>
-        <span class="kn">import</span> <span class="nn">seaborn</span> <span class="k">as</span> <span class="nn">sns</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
 
         <span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s1">&#39;whitegrid&#39;</span><span class="p">)</span>
         <span class="n">sns</span><span class="o">.</span><span class="n">set_context</span><span class="p">(</span><span class="s1">&#39;paper&#39;</span><span class="p">,</span> <span class="n">font_scale</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
@@ -444,7 +444,7 @@
             <span class="n">grid_id</span> <span class="o">+=</span> <span class="mi">1</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">confounds</span><span class="p">:</span>
-            <span class="kn">from</span> <span class="nn">seaborn</span> <span class="kn">import</span> <span class="n">color_palette</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_palette</span>
 
             <span class="n">palette</span> <span class="o">=</span> <span class="n">color_palette</span><span class="p">(</span><span class="s1">&#39;husl&#39;</span><span class="p">,</span> <span class="n">nconfounds</span><span class="p">)</span>
 
@@ -469,7 +469,7 @@
 
 <div class="viewcode-block" id="plot_carpet">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.plot_carpet">[docs]</a>
-<span class="k">def</span> <span class="nf">plot_carpet</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_carpet</span><span class="p">(</span>
     <span class="n">data</span><span class="p">,</span>
     <span class="n">segments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -536,7 +536,7 @@
         <span class="n">colors</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">colors</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">colors</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
 
     <span class="k">if</span> <span class="n">detrend</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">nilearn.signal</span> <span class="kn">import</span> <span class="n">clean</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean</span>
 
         <span class="k">if</span> <span class="n">tr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">tr</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>
@@ -554,8 +554,8 @@
 
     <span class="c1"># Cluster segments (if argument enabled)</span>
     <span class="k">if</span> <span class="n">sort_rows</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">scipy.cluster.hierarchy</span> <span class="kn">import</span> <span class="n">dendrogram</span><span class="p">,</span> <span class="n">linkage</span>
-        <span class="kn">from</span> <span class="nn">sklearn.cluster</span> <span class="kn">import</span> <span class="n">ward_tree</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.cluster.hierarchy</span><span class="w"> </span><span class="kn">import</span> <span class="n">dendrogram</span><span class="p">,</span> <span class="n">linkage</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">ward_tree</span>
 
         <span class="k">for</span> <span class="n">seg_label</span><span class="p">,</span> <span class="n">seg_idx</span> <span class="ow">in</span> <span class="n">segments</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="c1"># In debugging cases, we might have ROIs too small to have enough rows to sort</span>
@@ -653,8 +653,8 @@
         <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">segments</span><span class="p">)))</span>
 
     <span class="k">if</span> <span class="n">legend</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">matplotlib.patches</span> <span class="kn">import</span> <span class="n">Patch</span>
-        <span class="kn">from</span> <span class="nn">mpl_toolkits.axes_grid1.inset_locator</span> <span class="kn">import</span> <span class="n">inset_axes</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.axes_grid1.inset_locator</span><span class="w"> </span><span class="kn">import</span> <span class="n">inset_axes</span>
 
         <span class="n">axlegend</span> <span class="o">=</span> <span class="n">inset_axes</span><span class="p">(</span>
             <span class="n">ax</span><span class="p">,</span>
@@ -695,7 +695,7 @@
 
 <div class="viewcode-block" id="spikesplot">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.spikesplot">[docs]</a>
-<span class="k">def</span> <span class="nf">spikesplot</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spikesplot</span><span class="p">(</span>
     <span class="n">ts_z</span><span class="p">,</span>
     <span class="n">outer_gs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">tr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -852,7 +852,7 @@
 
 <div class="viewcode-block" id="spikesplot_cb">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.spikesplot_cb">[docs]</a>
-<span class="k">def</span> <span class="nf">spikesplot_cb</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">,</span> <span class="n">fig</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spikesplot_cb</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">,</span> <span class="n">fig</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="c1"># Add colorbar</span>
     <span class="k">if</span> <span class="n">fig</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gcf</span><span class="p">()</span>
@@ -875,7 +875,7 @@
 
 <div class="viewcode-block" id="confoundplot">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.confoundplot">[docs]</a>
-<span class="k">def</span> <span class="nf">confoundplot</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">confoundplot</span><span class="p">(</span>
     <span class="n">tseries</span><span class="p">,</span>
     <span class="n">gs_ts</span><span class="p">,</span>
     <span class="n">gs_dist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -888,7 +888,7 @@
     <span class="n">cutoff</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">ylims</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-    <span class="kn">import</span> <span class="nn">seaborn</span> <span class="k">as</span> <span class="nn">sns</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
 
     <span class="c1"># Define TR and number of frames</span>
     <span class="n">notr</span> <span class="o">=</span> <span class="kc">False</span>
@@ -1060,7 +1060,7 @@
 
 <div class="viewcode-block" id="compcor_variance_plot">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.compcor_variance_plot">[docs]</a>
-<span class="k">def</span> <span class="nf">compcor_variance_plot</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compcor_variance_plot</span><span class="p">(</span>
     <span class="n">metadata_files</span><span class="p">,</span>
     <span class="n">metadata_sources</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">output_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -1198,7 +1198,7 @@
 
 <div class="viewcode-block" id="confounds_correlation_plot">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.confounds_correlation_plot">[docs]</a>
-<span class="k">def</span> <span class="nf">confounds_correlation_plot</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">confounds_correlation_plot</span><span class="p">(</span>
     <span class="n">confounds_file</span><span class="p">,</span>
     <span class="n">columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">figure</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -1244,7 +1244,7 @@
 <span class="sd">    output_file: :obj:`str`</span>
 <span class="sd">        The file where the figure is saved.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">import</span> <span class="nn">seaborn</span> <span class="k">as</span> <span class="nn">sns</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
 
     <span class="n">confounds_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_table</span><span class="p">(</span><span class="n">confounds_file</span><span class="p">)</span>
 
@@ -1326,7 +1326,7 @@
 
 <div class="viewcode-block" id="cifti_surfaces_plot">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.plots.html#niworkflows.viz.cifti_surfaces_plot">[docs]</a>
-<span class="k">def</span> <span class="nf">cifti_surfaces_plot</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cifti_surfaces_plot</span><span class="p">(</span>
     <span class="n">in_cifti</span><span class="p">,</span>
     <span class="n">density</span><span class="o">=</span><span class="s1">&#39;32k&#39;</span><span class="p">,</span>
     <span class="n">surface_type</span><span class="o">=</span><span class="s1">&#39;inflated&#39;</span><span class="p">,</span>
@@ -1362,10 +1362,10 @@
 <span class="sd">    output_file: :obj:`str`</span>
 <span class="sd">        The file where the figure is saved.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">nilearn.plotting</span> <span class="kn">import</span> <span class="n">plot_surf</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_surf</span>
 
-    <span class="k">def</span> <span class="nf">get_surface_meshes</span><span class="p">(</span><span class="n">density</span><span class="p">,</span> <span class="n">surface_type</span><span class="p">):</span>
-        <span class="kn">import</span> <span class="nn">templateflow.api</span> <span class="k">as</span> <span class="nn">tf</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_surface_meshes</span><span class="p">(</span><span class="n">density</span><span class="p">,</span> <span class="n">surface_type</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">templateflow.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
 
         <span class="n">lh</span><span class="p">,</span> <span class="n">rh</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;fsLR&#39;</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="n">density</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="n">surface_type</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.surf.gii&#39;</span><span class="p">])</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">lh</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">rh</span><span class="p">)</span>
@@ -1460,7 +1460,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">_concat_brain_struct_data</span><span class="p">(</span><span class="n">structs</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_concat_brain_struct_data</span><span class="p">(</span><span class="n">structs</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
     <span class="n">concat_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">struct</span> <span class="ow">in</span> <span class="n">structs</span><span class="p">:</span>
         <span class="n">struct_upper_bound</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">index_offset</span> <span class="o">+</span> <span class="n">struct</span><span class="o">.</span><span class="n">index_count</span>
@@ -1469,7 +1469,7 @@
     <span class="k">return</span> <span class="n">concat_data</span>
 
 
-<span class="k">def</span> <span class="nf">_ward_to_linkage</span><span class="p">(</span><span class="n">children</span><span class="p">,</span> <span class="n">n_leaves</span><span class="p">,</span> <span class="n">distances</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_ward_to_linkage</span><span class="p">(</span><span class="n">children</span><span class="p">,</span> <span class="n">n_leaves</span><span class="p">,</span> <span class="n">distances</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Create linkage matrix from the output of Ward clustering.&quot;&quot;&quot;</span>
     <span class="c1"># create the counts of samples under each node</span>
     <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">children</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>

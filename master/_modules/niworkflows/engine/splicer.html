@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.engine.splicer - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -324,26 +324,26 @@
           <h1>Source code for niworkflows.engine.splicer</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;Workflow splicing operations.&quot;&quot;&quot;</span>
 
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">typing</span> <span class="k">as</span> <span class="nn">ty</span>
-<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
 
-<span class="kn">import</span> <span class="nn">nipype.pipeline.engine</span> <span class="k">as</span> <span class="nn">pe</span>
-<span class="kn">from</span> <span class="nn">nipype.pipeline.engine.base</span> <span class="kn">import</span> <span class="n">EngineBase</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nipype.pipeline.engine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pe</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.pipeline.engine.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">EngineBase</span>
 
 
 <div class="viewcode-block" id="tag">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.splicer.html#niworkflows.engine.splicer.tag">[docs]</a>
-<span class="k">def</span> <span class="nf">tag</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ty</span><span class="o">.</span><span class="n">Callable</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ty</span><span class="o">.</span><span class="n">Callable</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Decorator to set a tag on an `init_...wf` function.</span>
 
 <span class="sd">    This is used to mark nodes or workflows for replacement in the splicing process.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">_decorator</span><span class="p">(</span><span class="n">func</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ty</span><span class="o">.</span><span class="n">Callable</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_decorator</span><span class="p">(</span><span class="n">func</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ty</span><span class="o">.</span><span class="n">Callable</span><span class="p">:</span>
         <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-        <span class="k">def</span> <span class="nf">_tag</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EngineBase</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_tag</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EngineBase</span><span class="p">:</span>
             <span class="n">node</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="n">node</span><span class="o">.</span><span class="n">_tag</span> <span class="o">=</span> <span class="n">tag</span>
             <span class="k">return</span> <span class="n">node</span>
@@ -356,7 +356,7 @@
 
 <div class="viewcode-block" id="splice_workflow">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.splicer.html#niworkflows.engine.splicer.splice_workflow">[docs]</a>
-<span class="k">def</span> <span class="nf">splice_workflow</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">splice_workflow</span><span class="p">(</span>
     <span class="n">root_wf</span><span class="p">:</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">,</span>
     <span class="n">replacements</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">],</span>
     <span class="o">*</span><span class="p">,</span>
@@ -380,7 +380,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">_get_substitutions</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_substitutions</span><span class="p">(</span>
     <span class="n">workflow</span><span class="p">:</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">,</span>
     <span class="n">replacements</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">EngineBase</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">]:</span>
@@ -393,7 +393,7 @@
     <span class="k">return</span> <span class="n">substitutions</span>
 
 
-<span class="k">def</span> <span class="nf">_fetch_tags</span><span class="p">(</span><span class="n">wf</span><span class="p">:</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_fetch_tags</span><span class="p">(</span><span class="n">wf</span><span class="p">:</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Query all nodes in a workflow and return a dictionary of tags and nodes.&quot;&quot;&quot;</span>
     <span class="n">tagged</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">wf</span><span class="o">.</span><span class="n">_graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
@@ -405,7 +405,7 @@
     <span class="k">return</span> <span class="n">tagged</span>
 
 
-<span class="k">def</span> <span class="nf">_splice_components</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_splice_components</span><span class="p">(</span>
     <span class="n">workflow</span><span class="p">:</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">,</span>
     <span class="n">substitutions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">EngineBase</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">],</span>
     <span class="n">debug</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>

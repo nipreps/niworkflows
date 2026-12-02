@@ -7,7 +7,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.interfaces.nitransforms module - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/version-switch.css?v=45d66e8a" />
@@ -339,7 +339,7 @@
 <dl class="field-list simple">
 <dt class="field-odd">Optional Inputs<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>in_xfms</strong> (<em>a list of items which are a pathlike object or string representing an existing file</em>) – Input transform piles.</p></li>
+<li><p><strong>in_xfms</strong> (<em>a list of items which are a pathlike object or string representing an existing file</em>) – Input transforms, in the order they map points from the reference space (e.g., [fsnative-to-T1w, bold-to-fsnative] for bold-to-T1w), which is the reverse of the order they are applied to the moving image.</p></li>
 <li><p><strong>inverse</strong> (<em>a boolean</em>) – Generate inverse.
 (Nipype <strong>default</strong> value: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></li>
 <li><p><strong>moving</strong> (<em>a pathlike object or string representing an existing file</em>) – Moving file (only for writing LTA format, if not concatenating another LTA).</p></li>
@@ -388,7 +388,10 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="niworkflows.interfaces.nitransforms.concatenate_xfms">
 <span class="sig-prename descclassname"><span class="pre">niworkflows.interfaces.nitransforms.</span></span><span class="sig-name descname"><span class="pre">concatenate_xfms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_inv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moving</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'itk'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/interfaces/nitransforms.html#concatenate_xfms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.interfaces.nitransforms.concatenate_xfms" title="Link to this definition">¶</a></dt>
-<dd><p>Concatenate linear transforms.</p>
+<dd><p>Concatenate linear transforms, given in the order they map reference points.</p>
+<p>As in <code class="xref py py-class docutils literal notranslate"><span class="pre">TransformChain</span></code>, the first transform is the one
+closest to the reference (e.g., <code class="docutils literal notranslate"><span class="pre">[fsnative-to-T1w,</span> <span class="pre">bold-to-fsnative]</span></code> for a
+bold-to-T1w transform).</p>
 </dd></dl>
 
 </section>

@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.interfaces.reportlets.segmentation - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -346,37 +346,37 @@
 <span class="c1">#</span>
 <span class="sd">&quot;&quot;&quot;ReportCapableInterfaces for segmentation tools.&quot;&quot;&quot;</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-<span class="kn">from</span> <span class="nn">nipype.interfaces</span> <span class="kn">import</span> <span class="n">freesurfer</span><span class="p">,</span> <span class="n">fsl</span>
-<span class="kn">from</span> <span class="nn">nipype.interfaces.base</span> <span class="kn">import</span> <span class="n">File</span><span class="p">,</span> <span class="n">isdefined</span>
-<span class="kn">from</span> <span class="nn">nipype.interfaces.mixins</span> <span class="kn">import</span> <span class="n">reporting</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">freesurfer</span><span class="p">,</span> <span class="n">fsl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">File</span><span class="p">,</span> <span class="n">isdefined</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">reporting</span>
 
-<span class="kn">from</span> <span class="nn">...</span> <span class="kn">import</span> <span class="n">NIWORKFLOWS_LOG</span>
-<span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">base</span> <span class="k">as</span> <span class="n">nrb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...</span><span class="w"> </span><span class="kn">import</span> <span class="n">NIWORKFLOWS_LOG</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">base</span> <span class="k">as</span> <span class="n">nrb</span>
 
 
-<span class="k">class</span> <span class="nc">_FASTInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">FASTInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_FASTInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">FASTInputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
-<span class="k">class</span> <span class="nc">_FASTOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">FASTOutputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_FASTOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">FASTOutputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="FASTRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.segmentation.html#niworkflows.interfaces.reportlets.segmentation.FASTRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">FASTRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">FAST</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FASTRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">FAST</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_FASTInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_FASTOutputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_report</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">segments</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_run_interface</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing nine slices, three per axis, of an</span>
 <span class="sd">        arbitrary volume of `in_files`, with the resulting segmentation</span>
 <span class="sd">        overlaid&quot;&quot;&quot;</span>
@@ -400,13 +400,13 @@
 
 
 
-<span class="k">class</span> <span class="nc">_ReconAllInputSpecRPT</span><span class="p">(</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ReconAllInputSpecRPT</span><span class="p">(</span>
     <span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">freesurfer</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">ReconAllInputSpec</span>
 <span class="p">):</span>
     <span class="k">pass</span>
 
 
-<span class="k">class</span> <span class="nc">_ReconAllOutputSpecRPT</span><span class="p">(</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ReconAllOutputSpecRPT</span><span class="p">(</span>
     <span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">freesurfer</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">ReconAllOutputSpec</span>
 <span class="p">):</span>
     <span class="k">pass</span>
@@ -414,11 +414,11 @@
 
 <div class="viewcode-block" id="ReconAllRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.segmentation.html#niworkflows.interfaces.reportlets.segmentation.ReconAllRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">ReconAllRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SurfaceSegmentationRC</span><span class="p">,</span> <span class="n">freesurfer</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">ReconAll</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReconAllRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SurfaceSegmentationRC</span><span class="p">,</span> <span class="n">freesurfer</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">ReconAll</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ReconAllInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ReconAllOutputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing nine slices, three per axis, of an</span>
 <span class="sd">        arbitrary volume of `in_files`, with the resulting segmentation</span>
 <span class="sd">        overlaid&quot;&quot;&quot;</span>
@@ -435,7 +435,7 @@
 
 
 
-<span class="k">class</span> <span class="nc">_MELODICInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">MELODICInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_MELODICInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">MELODICInputSpec</span><span class="p">):</span>
     <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
         <span class="s1">&#39;melodic_reportlet.svg&#39;</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -447,22 +447,22 @@
     <span class="p">)</span>
 
 
-<span class="k">class</span> <span class="nc">_MELODICOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">MELODICOutputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_MELODICOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">MELODICOutputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="MELODICRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.segmentation.html#niworkflows.interfaces.reportlets.segmentation.MELODICRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">MELODICRPT</span><span class="p">(</span><span class="n">fsl</span><span class="o">.</span><span class="n">MELODIC</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MELODICRPT</span><span class="p">(</span><span class="n">fsl</span><span class="o">.</span><span class="n">MELODIC</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_MELODICInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_MELODICOutputSpecRPT</span>
     <span class="n">_out_report</span> <span class="o">=</span> <span class="kc">None</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">generate_report</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">generate_report</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">generate_report</span> <span class="o">=</span> <span class="n">generate_report</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="c1"># Run _post_run_hook of super class</span>
         <span class="n">runtime</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_post_run_hook</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
         <span class="c1"># leave early if there&#39;s nothing to do</span>
@@ -491,7 +491,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_generate_report</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">runtime</span>
 
-    <span class="k">def</span> <span class="nf">_list_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_list_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">outputs</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_list_outputs</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
@@ -500,8 +500,8 @@
             <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;out_report&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span>
         <span class="k">return</span> <span class="n">outputs</span>
 
-    <span class="k">def</span> <span class="nf">_generate_report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">niworkflows.viz.utils</span> <span class="kn">import</span> <span class="n">plot_melodic_components</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">niworkflows.viz.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_melodic_components</span>
 
         <span class="n">plot_melodic_components</span><span class="p">(</span>
             <span class="n">melodic_dir</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_melodic_dir</span><span class="p">,</span>
@@ -514,7 +514,7 @@
 
 
 
-<span class="k">class</span> <span class="nc">_ICA_AROMAInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">aroma</span><span class="o">.</span><span class="n">ICA_AROMAInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ICA_AROMAInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">aroma</span><span class="o">.</span><span class="n">ICA_AROMAInputSpec</span><span class="p">):</span>
     <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
         <span class="s1">&#39;ica_aroma_reportlet.svg&#39;</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -526,18 +526,18 @@
     <span class="p">)</span>
 
 
-<span class="k">class</span> <span class="nc">_ICA_AROMAOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">aroma</span><span class="o">.</span><span class="n">ICA_AROMAOutputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ICA_AROMAOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">aroma</span><span class="o">.</span><span class="n">ICA_AROMAOutputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="ICA_AROMARPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.segmentation.html#niworkflows.interfaces.reportlets.segmentation.ICA_AROMARPT">[docs]</a>
-<span class="k">class</span> <span class="nc">ICA_AROMARPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableInterface</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">ICA_AROMA</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ICA_AROMARPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableInterface</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">ICA_AROMA</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ICA_AROMAInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ICA_AROMAOutputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_generate_report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">niworkflows.viz.utils</span> <span class="kn">import</span> <span class="n">plot_melodic_components</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">niworkflows.viz.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_melodic_components</span>
 
         <span class="n">plot_melodic_components</span><span class="p">(</span>
             <span class="n">melodic_dir</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">melodic_dir</span><span class="p">,</span>
@@ -548,7 +548,7 @@
             <span class="n">noise_components_file</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_noise_components_file</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aggregate_outputs</span><span class="p">(</span><span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_noise_components_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">out_dir</span><span class="p">,</span> <span class="s1">&#39;classified_motion_ICs.txt&#39;</span><span class="p">)</span>
 

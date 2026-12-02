@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.anat.ants - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -347,11 +347,11 @@
 <span class="sd">&quot;&quot;&quot;Nipype translation of ANTs&#39; workflows.&quot;&quot;&quot;</span>
 
 <span class="c1"># general purpose</span>
-<span class="kn">from</span> <span class="nn">multiprocessing</span> <span class="kn">import</span> <span class="n">cpu_count</span>
-<span class="kn">from</span> <span class="nn">warnings</span> <span class="kn">import</span> <span class="n">warn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cpu_count</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">warn</span>
 
-<span class="kn">from</span> <span class="nn">nipype.interfaces</span> <span class="kn">import</span> <span class="n">utility</span> <span class="k">as</span> <span class="n">niu</span>
-<span class="kn">from</span> <span class="nn">nipype.interfaces.ants</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">utility</span> <span class="k">as</span> <span class="n">niu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces.ants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AI</span><span class="p">,</span>
     <span class="n">Atropos</span><span class="p">,</span>
     <span class="n">ImageMath</span><span class="p">,</span>
@@ -361,21 +361,21 @@
 <span class="p">)</span>
 
 <span class="c1"># nipype</span>
-<span class="kn">from</span> <span class="nn">nipype.pipeline</span> <span class="kn">import</span> <span class="n">engine</span> <span class="k">as</span> <span class="n">pe</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">engine</span> <span class="k">as</span> <span class="n">pe</span>
 
-<span class="kn">from</span> <span class="nn">..data</span> <span class="kn">import</span> <span class="n">load</span> <span class="k">as</span> <span class="n">load_data</span>
-<span class="kn">from</span> <span class="nn">..interfaces.fixes</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..data</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span> <span class="k">as</span> <span class="n">load_data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.fixes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FixHeaderApplyTransforms</span> <span class="k">as</span> <span class="n">ApplyTransforms</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># niworkflows</span>
-<span class="kn">from</span> <span class="nn">..interfaces.fixes</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.fixes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FixHeaderRegistration</span> <span class="k">as</span> <span class="n">Registration</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span> <span class="nn">..interfaces.header</span> <span class="kn">import</span> <span class="n">CopyXForm</span>
-<span class="kn">from</span> <span class="nn">..interfaces.nibabel</span> <span class="kn">import</span> <span class="n">ApplyMask</span><span class="p">,</span> <span class="n">RegridToZooms</span>
-<span class="kn">from</span> <span class="nn">..utils.connections</span> <span class="kn">import</span> <span class="n">pop_file</span> <span class="k">as</span> <span class="n">_pop</span>
-<span class="kn">from</span> <span class="nn">..utils.misc</span> <span class="kn">import</span> <span class="n">get_template_specs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.header</span><span class="w"> </span><span class="kn">import</span> <span class="n">CopyXForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.nibabel</span><span class="w"> </span><span class="kn">import</span> <span class="n">ApplyMask</span><span class="p">,</span> <span class="n">RegridToZooms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.connections</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_file</span> <span class="k">as</span> <span class="n">_pop</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_template_specs</span>
 
 <span class="n">ATROPOS_MODELS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;T1w&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;nclasses&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;csf&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;gm&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;wm&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span>
@@ -387,7 +387,7 @@
 
 <div class="viewcode-block" id="init_brain_extraction_wf">
 <a class="viewcode-back" href="../../../api/niworkflows.anat.ants.html#niworkflows.anat.ants.init_brain_extraction_wf">[docs]</a>
-<span class="k">def</span> <span class="nf">init_brain_extraction_wf</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">init_brain_extraction_wf</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s1">&#39;brain_extraction_wf&#39;</span><span class="p">,</span>
     <span class="n">in_template</span><span class="o">=</span><span class="s1">&#39;OASIS30ANTs&#39;</span><span class="p">,</span>
     <span class="n">template_spec</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -513,9 +513,9 @@
 <span class="sd">        Output :abbr:`TPMs (tissue probability maps)` by ATROPOS</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">packaging.version</span> <span class="kn">import</span> <span class="n">Version</span>
-    <span class="kn">from</span> <span class="nn">packaging.version</span> <span class="kn">import</span> <span class="n">parse</span> <span class="k">as</span> <span class="n">parseversion</span>
-    <span class="kn">from</span> <span class="nn">templateflow.api</span> <span class="kn">import</span> <span class="n">get</span> <span class="k">as</span> <span class="n">get_template</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">packaging.version</span><span class="w"> </span><span class="kn">import</span> <span class="n">Version</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">packaging.version</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse</span> <span class="k">as</span> <span class="n">parseversion</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">templateflow.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">get</span> <span class="k">as</span> <span class="n">get_template</span>
 
     <span class="n">wf</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
@@ -792,7 +792,7 @@
 
 <div class="viewcode-block" id="init_atropos_wf">
 <a class="viewcode-back" href="../../../api/niworkflows.anat.ants.html#niworkflows.anat.ants.init_atropos_wf">[docs]</a>
-<span class="k">def</span> <span class="nf">init_atropos_wf</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">init_atropos_wf</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s1">&#39;atropos_wf&#39;</span><span class="p">,</span>
     <span class="n">use_random_seed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">omp_nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -1120,10 +1120,10 @@
     <span class="p">])</span>  <span class="c1"># fmt:skip</span>
 
     <span class="k">if</span> <span class="n">wm_prior</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">nipype.algorithms.metrics</span> <span class="kn">import</span> <span class="n">FuzzyOverlap</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.algorithms.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuzzyOverlap</span>
 
-        <span class="k">def</span> <span class="nf">_argmax</span><span class="p">(</span><span class="n">in_dice</span><span class="p">):</span>
-            <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_argmax</span><span class="p">(</span><span class="n">in_dice</span><span class="p">):</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
             <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">in_dice</span><span class="p">)</span>
 
@@ -1155,7 +1155,7 @@
 
 <div class="viewcode-block" id="init_n4_only_wf">
 <a class="viewcode-back" href="../../../api/niworkflows.anat.ants.html#niworkflows.anat.ants.init_n4_only_wf">[docs]</a>
-<span class="k">def</span> <span class="nf">init_n4_only_wf</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">init_n4_only_wf</span><span class="p">(</span>
     <span class="n">atropos_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">atropos_refine</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">atropos_use_random_seed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -1231,7 +1231,7 @@
 <span class="sd">        Output :abbr:`TPMs (tissue probability maps)` by ATROPOS</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">..interfaces.nibabel</span> <span class="kn">import</span> <span class="n">Binarize</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.nibabel</span><span class="w"> </span><span class="kn">import</span> <span class="n">Binarize</span>
 
     <span class="n">wf</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
@@ -1320,12 +1320,12 @@
 
 
 
-<span class="k">def</span> <span class="nf">_select_labels</span><span class="p">(</span><span class="n">in_segm</span><span class="p">,</span> <span class="n">labels</span><span class="p">):</span>
-    <span class="kn">from</span> <span class="nn">os</span> <span class="kn">import</span> <span class="n">getcwd</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_select_labels</span><span class="p">(</span><span class="n">in_segm</span><span class="p">,</span> <span class="n">labels</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">getcwd</span>
 
-    <span class="kn">import</span> <span class="nn">nibabel</span> <span class="k">as</span> <span class="nn">nb</span>
-    <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-    <span class="kn">from</span> <span class="nn">nipype.utils.filemanip</span> <span class="kn">import</span> <span class="n">fname_presuffix</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.filemanip</span><span class="w"> </span><span class="kn">import</span> <span class="n">fname_presuffix</span>
 
     <span class="n">out_files</span> <span class="o">=</span> <span class="p">[]</span>
 
@@ -1341,13 +1341,13 @@
     <span class="k">return</span> <span class="n">out_files</span>
 
 
-<span class="k">def</span> <span class="nf">_conform_mask</span><span class="p">(</span><span class="n">in_mask</span><span class="p">,</span> <span class="n">in_reference</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_conform_mask</span><span class="p">(</span><span class="n">in_mask</span><span class="p">,</span> <span class="n">in_reference</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Ensures the mask headers make sense and match those of the T1w&quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-    <span class="kn">import</span> <span class="nn">nibabel</span> <span class="k">as</span> <span class="nn">nb</span>
-    <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-    <span class="kn">from</span> <span class="nn">nipype.utils.filemanip</span> <span class="kn">import</span> <span class="n">fname_presuffix</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.filemanip</span><span class="w"> </span><span class="kn">import</span> <span class="n">fname_presuffix</span>
 
     <span class="n">ref</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_reference</span><span class="p">)</span>
     <span class="n">nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_mask</span><span class="p">)</span>
@@ -1375,12 +1375,12 @@
     <span class="k">return</span> <span class="n">out_file</span>
 
 
-<span class="k">def</span> <span class="nf">_matchlen</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">reference</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_matchlen</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">reference</span><span class="p">):</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_imsum</span><span class="p">(</span><span class="n">op1</span><span class="p">,</span> <span class="n">op2</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="kn">import</span> <span class="nn">nibabel</span> <span class="k">as</span> <span class="nn">nb</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_imsum</span><span class="p">(</span><span class="n">op1</span><span class="p">,</span> <span class="n">op2</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
     <span class="n">im1</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">op1</span><span class="p">)</span>
 
@@ -1389,7 +1389,7 @@
     <span class="n">nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">Nifti1Image</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">im1</span><span class="o">.</span><span class="n">affine</span><span class="p">,</span> <span class="n">im1</span><span class="o">.</span><span class="n">header</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">out_file</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
         <span class="n">out_file</span> <span class="o">=</span> <span class="nb">str</span><span class="p">((</span><span class="n">Path</span><span class="p">()</span> <span class="o">/</span> <span class="s1">&#39;summap.nii.gz&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">())</span>
 
@@ -1397,8 +1397,8 @@
     <span class="k">return</span> <span class="n">out_file</span>
 
 
-<span class="k">def</span> <span class="nf">_improd</span><span class="p">(</span><span class="n">op1</span><span class="p">,</span> <span class="n">op2</span><span class="p">,</span> <span class="n">in_mask</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="kn">import</span> <span class="nn">nibabel</span> <span class="k">as</span> <span class="nn">nb</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_improd</span><span class="p">(</span><span class="n">op1</span><span class="p">,</span> <span class="n">op2</span><span class="p">,</span> <span class="n">in_mask</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
 
     <span class="n">im1</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">op1</span><span class="p">)</span>
 
@@ -1411,7 +1411,7 @@
     <span class="n">nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">Nifti1Image</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">im1</span><span class="o">.</span><span class="n">affine</span><span class="p">,</span> <span class="n">im1</span><span class="o">.</span><span class="n">header</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">out_file</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
         <span class="n">out_file</span> <span class="o">=</span> <span class="nb">str</span><span class="p">((</span><span class="n">Path</span><span class="p">()</span> <span class="o">/</span> <span class="s1">&#39;prodmap.nii.gz&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">())</span>
 

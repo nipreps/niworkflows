@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.anat.coregistration - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -346,16 +346,16 @@
 <span class="c1">#</span>
 <span class="sd">&quot;&quot;&quot;Workflow for the registration of EPI datasets to anatomical space via reconstructed surfaces.&quot;&quot;&quot;</span>
 
-<span class="kn">from</span> <span class="nn">nipype</span> <span class="kn">import</span> <span class="n">logging</span>
-<span class="kn">from</span> <span class="nn">nipype.interfaces</span> <span class="kn">import</span> <span class="n">utility</span> <span class="k">as</span> <span class="n">niu</span>
-<span class="kn">from</span> <span class="nn">nipype.pipeline</span> <span class="kn">import</span> <span class="n">engine</span> <span class="k">as</span> <span class="n">pe</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype</span><span class="w"> </span><span class="kn">import</span> <span class="n">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">utility</span> <span class="k">as</span> <span class="n">niu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">engine</span> <span class="k">as</span> <span class="n">pe</span>
 
 <span class="n">LOGGER</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">&#39;workflow&#39;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="init_bbreg_wf">
 <a class="viewcode-back" href="../../../api/niworkflows.anat.coregistration.html#niworkflows.anat.coregistration.init_bbreg_wf">[docs]</a>
-<span class="k">def</span> <span class="nf">init_bbreg_wf</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">init_bbreg_wf</span><span class="p">(</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">omp_nthreads</span><span class="p">,</span>
     <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -429,19 +429,19 @@
 <span class="sd">        Boolean indicating whether BBR was rejected (mri_coreg registration returned)</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">..engine.workflows</span> <span class="kn">import</span> <span class="n">LiterateWorkflow</span> <span class="k">as</span> <span class="n">Workflow</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..engine.workflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">LiterateWorkflow</span> <span class="k">as</span> <span class="n">Workflow</span>
 
     <span class="c1"># See https://github.com/nipreps/fmriprep/issues/768</span>
-    <span class="kn">from</span> <span class="nn">..interfaces.freesurfer</span> <span class="kn">import</span> <span class="p">(</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.freesurfer</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">PatchedBBRegisterRPT</span> <span class="k">as</span> <span class="n">BBRegisterRPT</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="kn">from</span> <span class="nn">..interfaces.freesurfer</span> <span class="kn">import</span> <span class="p">(</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.freesurfer</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">PatchedLTAConvert</span> <span class="k">as</span> <span class="n">LTAConvert</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="kn">from</span> <span class="nn">..interfaces.freesurfer</span> <span class="kn">import</span> <span class="p">(</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.freesurfer</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">PatchedMRICoregRPT</span> <span class="k">as</span> <span class="n">MRICoregRPT</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="kn">from</span> <span class="nn">..interfaces.nitransforms</span> <span class="kn">import</span> <span class="n">ConcatenateXFMs</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.nitransforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConcatenateXFMs</span>
 
     <span class="n">workflow</span> <span class="o">=</span> <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
     <span class="n">workflow</span><span class="o">.</span><span class="n">__desc__</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
@@ -491,7 +491,7 @@
     <span class="c1"># fmt:off</span>
     <span class="n">workflow</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span>
         <span class="c1"># Output ITK transforms</span>
-        <span class="p">(</span><span class="n">inputnode</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;fsnative2t1w_xfm&#39;</span><span class="p">,</span> <span class="s1">&#39;in2&#39;</span><span class="p">)]),</span>
+        <span class="p">(</span><span class="n">inputnode</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;fsnative2t1w_xfm&#39;</span><span class="p">,</span> <span class="s1">&#39;in1&#39;</span><span class="p">)]),</span>
         <span class="p">(</span><span class="n">merge_ltas</span><span class="p">,</span> <span class="n">concat_xfm</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;in_xfms&#39;</span><span class="p">)]),</span>
         <span class="p">(</span><span class="n">concat_xfm</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_xfm&#39;</span><span class="p">,</span> <span class="s1">&#39;itk_epi_to_t1w&#39;</span><span class="p">)]),</span>
         <span class="p">(</span><span class="n">concat_xfm</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_inv&#39;</span><span class="p">,</span> <span class="s1">&#39;itk_t1w_to_epi&#39;</span><span class="p">)]),</span>
@@ -499,7 +499,7 @@
     <span class="c1"># fmt:on</span>
 
     <span class="k">if</span> <span class="n">debug</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">..interfaces.nibabel</span> <span class="kn">import</span> <span class="n">RegridToZooms</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.nibabel</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegridToZooms</span>
 
         <span class="n">downsample</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">RegridToZooms</span><span class="p">(</span><span class="n">zooms</span><span class="o">=</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">smooth</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;downsample&#39;</span><span class="p">)</span>
         <span class="n">workflow</span><span class="o">.</span><span class="n">connect</span><span class="p">([(</span><span class="n">inputnode</span><span class="p">,</span> <span class="n">downsample</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;in_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file&#39;</span><span class="p">)])])</span>
@@ -536,7 +536,7 @@
             <span class="c1"># fmt:off</span>
             <span class="n">workflow</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span>
                 <span class="p">(</span><span class="n">mri_coreg</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_report&#39;</span><span class="p">,</span> <span class="s1">&#39;out_report&#39;</span><span class="p">)]),</span>
-                <span class="p">(</span><span class="n">mri_coreg</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_lta_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in1&#39;</span><span class="p">)]),</span>
+                <span class="p">(</span><span class="n">mri_coreg</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_lta_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in2&#39;</span><span class="p">)]),</span>
             <span class="p">])</span>
             <span class="c1"># fmt:on</span>
             <span class="n">outputnode</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">fallback</span> <span class="o">=</span> <span class="kc">True</span>
@@ -577,7 +577,7 @@
         <span class="c1"># fmt:off</span>
         <span class="n">workflow</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span>
             <span class="p">(</span><span class="n">bbregister</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_report&#39;</span><span class="p">,</span> <span class="s1">&#39;out_report&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">bbregister</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_lta_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in1&#39;</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">bbregister</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_lta_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in2&#39;</span><span class="p">)]),</span>
         <span class="p">])</span>
         <span class="c1"># fmt:on</span>
 
@@ -607,7 +607,7 @@
         <span class="c1"># Select output transform</span>
         <span class="p">(</span><span class="n">transforms</span><span class="p">,</span> <span class="n">select_transform</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;inlist&#39;</span><span class="p">)]),</span>
         <span class="p">(</span><span class="n">compare_transforms</span><span class="p">,</span> <span class="n">select_transform</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">)]),</span>
-        <span class="p">(</span><span class="n">select_transform</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;in1&#39;</span><span class="p">)]),</span>
+        <span class="p">(</span><span class="n">select_transform</span><span class="p">,</span> <span class="n">merge_ltas</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;in2&#39;</span><span class="p">)]),</span>
         <span class="c1"># Select output report</span>
         <span class="p">(</span><span class="n">bbregister</span><span class="p">,</span> <span class="n">reports</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_report&#39;</span><span class="p">,</span> <span class="s1">&#39;in1&#39;</span><span class="p">)]),</span>
         <span class="p">(</span><span class="n">mri_coreg</span><span class="p">,</span> <span class="n">reports</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_report&#39;</span><span class="p">,</span> <span class="s1">&#39;in2&#39;</span><span class="p">)]),</span>
@@ -623,7 +623,7 @@
 
 <div class="viewcode-block" id="compare_xforms">
 <a class="viewcode-back" href="../../../api/niworkflows.anat.coregistration.html#niworkflows.anat.coregistration.compare_xforms">[docs]</a>
-<span class="k">def</span> <span class="nf">compare_xforms</span><span class="p">(</span><span class="n">lta_list</span><span class="p">,</span> <span class="n">norm_threshold</span><span class="o">=</span><span class="mi">15</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compare_xforms</span><span class="p">(</span><span class="n">lta_list</span><span class="p">,</span> <span class="n">norm_threshold</span><span class="o">=</span><span class="mi">15</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Determine a distance between two affine transformations.</span>
 
@@ -653,9 +653,9 @@
 <span class="sd">          second transform relative to the first (default: `15`)</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">nipype.algorithms.rapidart</span> <span class="kn">import</span> <span class="n">_calc_norm_affine</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.algorithms.rapidart</span><span class="w"> </span><span class="kn">import</span> <span class="n">_calc_norm_affine</span>
 
-    <span class="kn">from</span> <span class="nn">niworkflows.interfaces.surf</span> <span class="kn">import</span> <span class="n">load_transform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">niworkflows.interfaces.surf</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_transform</span>
 
     <span class="n">bbr_affine</span> <span class="o">=</span> <span class="n">load_transform</span><span class="p">(</span><span class="n">lta_list</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">fallback_affine</span> <span class="o">=</span> <span class="n">load_transform</span><span class="p">(</span><span class="n">lta_list</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>

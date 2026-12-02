@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.utils.debug - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -365,12 +365,12 @@
 <span class="c1">#    See the License for the specific language governing permissions and</span>
 <span class="c1">#    limitations under the License.</span>
 <span class="c1">#</span>
-<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
 
 <div class="viewcode-block" id="is_interactive">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.debug.html#niworkflows.utils.debug.is_interactive">[docs]</a>
-<span class="k">def</span> <span class="nf">is_interactive</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_interactive</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Return True if all in/outs are tty&quot;&quot;&quot;</span>
     <span class="c1"># TODO: check on windows if hasattr check would work correctly and add value:</span>
     <span class="c1">#</span>
@@ -380,24 +380,24 @@
 
 <div class="viewcode-block" id="setup_exceptionhook">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.debug.html#niworkflows.utils.debug.setup_exceptionhook">[docs]</a>
-<span class="k">def</span> <span class="nf">setup_exceptionhook</span><span class="p">(</span><span class="n">ipython</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">setup_exceptionhook</span><span class="p">(</span><span class="n">ipython</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Overloads default sys.excepthook with our exceptionhook handler.</span>
 <span class="sd">    If interactive, our exceptionhook handler will invoke</span>
 <span class="sd">    pdb.post_mortem; if not interactive, then invokes default handler.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">_pdb_excepthook</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">tb</span><span class="p">):</span>
-        <span class="kn">import</span> <span class="nn">traceback</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_pdb_excepthook</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">tb</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
 
         <span class="n">traceback</span><span class="o">.</span><span class="n">print_exception</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">tb</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">is_interactive</span><span class="p">():</span>
-            <span class="kn">import</span> <span class="nn">pdb</span>  <span class="c1"># noqa: T100</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">pdb</span>  <span class="c1"># noqa: T100</span>
 
             <span class="n">pdb</span><span class="o">.</span><span class="n">post_mortem</span><span class="p">(</span><span class="n">tb</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">ipython</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">IPython.core</span> <span class="kn">import</span> <span class="n">ultratb</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ultratb</span>
 
         <span class="n">sys</span><span class="o">.</span><span class="n">excepthook</span> <span class="o">=</span> <span class="n">ultratb</span><span class="o">.</span><span class="n">FormattedTB</span><span class="p">(</span>
             <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;Verbose&#39;</span><span class="p">,</span>

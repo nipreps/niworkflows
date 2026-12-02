@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.engine.plugin - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -346,22 +346,22 @@
 <span class="c1">#</span>
 <span class="sd">&quot;&quot;&quot;A lightweight NiPype MultiProc execution plugin.&quot;&quot;&quot;</span>
 
-<span class="kn">import</span> <span class="nn">gc</span>
-<span class="kn">import</span> <span class="nn">multiprocessing</span> <span class="k">as</span> <span class="nn">mp</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">from</span> <span class="nn">concurrent.futures</span> <span class="kn">import</span> <span class="n">ProcessPoolExecutor</span>
-<span class="kn">from</span> <span class="nn">copy</span> <span class="kn">import</span> <span class="n">deepcopy</span>
-<span class="kn">from</span> <span class="nn">time</span> <span class="kn">import</span> <span class="n">sleep</span><span class="p">,</span> <span class="n">time</span>
-<span class="kn">from</span> <span class="nn">traceback</span> <span class="kn">import</span> <span class="n">format_exception</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProcessPoolExecutor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span><span class="p">,</span> <span class="n">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">traceback</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_exception</span>
 
-<span class="kn">from</span> <span class="nn">nipype.utils.misc</span> <span class="kn">import</span> <span class="n">str2bool</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">str2bool</span>
 
 
 <span class="c1"># Run node</span>
 <div class="viewcode-block" id="run_node">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.plugin.html#niworkflows.engine.plugin.run_node">[docs]</a>
-<span class="k">def</span> <span class="nf">run_node</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">updatehash</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_node</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">updatehash</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Execute node.run(), catch and log any errors and get a result.</span>
 
@@ -396,10 +396,10 @@
 
 <div class="viewcode-block" id="PluginBase">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.plugin.html#niworkflows.engine.plugin.PluginBase">[docs]</a>
-<span class="k">class</span> <span class="nc">PluginBase</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PluginBase</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for plugins.&quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plugin_args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plugin_args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize plugin.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">plugin_args</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">plugin_args</span> <span class="o">=</span> <span class="p">{}</span>
@@ -409,7 +409,7 @@
 
 <div class="viewcode-block" id="PluginBase.run">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.plugin.html#niworkflows.engine.plugin.PluginBase.run">[docs]</a>
-    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Instruct the plugin to execute the workflow graph.</span>
 
@@ -434,7 +434,7 @@
 
 <div class="viewcode-block" id="DistributedPluginBase">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.plugin.html#niworkflows.engine.plugin.DistributedPluginBase">[docs]</a>
-<span class="k">class</span> <span class="nc">DistributedPluginBase</span><span class="p">(</span><span class="n">PluginBase</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DistributedPluginBase</span><span class="p">(</span><span class="n">PluginBase</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Execute workflow with a distribution engine.</span>
 
@@ -467,7 +467,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plugin_args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plugin_args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize runtime attributes to none.&quot;&quot;&quot;</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">plugin_args</span><span class="o">=</span><span class="n">plugin_args</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">procs</span> <span class="o">=</span> <span class="kc">None</span>
@@ -480,17 +480,17 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">pending_tasks</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">max_jobs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">plugin_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;max_jobs&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_prerun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_prerun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Stub method to validate/massage graph and nodes before running.&quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">_postrun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_postrun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Stub method to close any open resources.&quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="DistributedPluginBase.run">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.plugin.html#niworkflows.engine.plugin.DistributedPluginBase.run">[docs]</a>
-    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Execute a pre-defined pipeline using distributed approaches.&quot;&quot;&quot;</span>
-        <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_config</span> <span class="o">=</span> <span class="n">config</span>
         <span class="n">poll_sleep_secs</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;execution&#39;</span><span class="p">][</span><span class="s1">&#39;poll_sleep_duration&#39;</span><span class="p">])</span>
@@ -556,17 +556,17 @@
                     <span class="n">error</span><span class="p">,</span>
                 <span class="p">)</span>
 
-            <span class="k">raise</span> <span class="n">error</span> <span class="kn">from</span> <span class="nn">cause</span></div>
+            <span class="k">raise</span> <span class="n">error</span> <span class="kn">from</span><span class="w"> </span><span class="nn">cause</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_get_result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
-    <span class="k">def</span> <span class="nf">_submit_job</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_submit_job</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
-    <span class="k">def</span> <span class="nf">_report_crash</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">result</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">nipype.pipeline.plugins.tools</span> <span class="kn">import</span> <span class="n">report_crash</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_report_crash</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">result</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.pipeline.plugins.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">report_crash</span>
 
         <span class="n">tb</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -575,10 +575,10 @@
             <span class="n">node</span><span class="o">.</span><span class="n">_traceback</span> <span class="o">=</span> <span class="n">tb</span>
         <span class="k">return</span> <span class="n">report_crash</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">traceback</span><span class="o">=</span><span class="n">tb</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_clear_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clear_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
-    <span class="k">def</span> <span class="nf">_clean_queue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">result</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clean_queue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">result</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_status_callback</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_status_callback</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">procs</span><span class="p">[</span><span class="n">jobid</span><span class="p">],</span> <span class="s1">&#39;exception&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -601,12 +601,12 @@
         <span class="c1"># remove dependencies from queue</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_remove_node_deps</span><span class="p">(</span><span class="n">jobid</span><span class="p">,</span> <span class="n">crashfile</span><span class="p">,</span> <span class="n">graph</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_send_procs_to_workers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_send_procs_to_workers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Submit tasks to workers when system resources are available.&quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">_submit_mapnode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">):</span>
-        <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-        <span class="kn">import</span> <span class="nn">scipy.sparse</span> <span class="k">as</span> <span class="nn">ssp</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_submit_mapnode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ssp</span>
 
         <span class="k">if</span> <span class="n">jobid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mapnodes</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
@@ -629,7 +629,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">proc_pending</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">proc_pending</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numnodes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)))</span>
         <span class="k">return</span> <span class="kc">False</span>
 
-    <span class="k">def</span> <span class="nf">_local_hash_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_hash_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">str2bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">procs</span><span class="p">[</span><span class="n">jobid</span><span class="p">]</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;execution&#39;</span><span class="p">][</span><span class="s1">&#39;local_hash_check&#39;</span><span class="p">]):</span>
             <span class="k">return</span> <span class="kc">False</span>
 
@@ -651,7 +651,7 @@
             <span class="k">return</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="kc">False</span>
 
-    <span class="k">def</span> <span class="nf">_task_finished_cb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">cached</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_task_finished_cb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">cached</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Extract outputs and assign to inputs of dependent tasks.</span>
 
@@ -670,15 +670,15 @@
             <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">refidx</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">refidx</span><span class="p">[:,</span> <span class="p">[</span><span class="n">jobid</span><span class="p">]]</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span> <span class="n">jobid</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
 
-    <span class="k">def</span> <span class="nf">_generate_dependency_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_dependency_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate a dependency list for a list of graphs.&quot;&quot;&quot;</span>
-        <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-        <span class="kn">from</span> <span class="nn">nipype.pipeline.engine.utils</span> <span class="kn">import</span> <span class="n">topological_sort</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.pipeline.engine.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">topological_sort</span>
 
         <span class="k">try</span><span class="p">:</span>
-            <span class="kn">from</span> <span class="nn">networkx</span> <span class="kn">import</span> <span class="n">to_scipy_sparse_array</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_scipy_sparse_array</span>
         <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>  <span class="c1"># NetworkX &lt; 2.7</span>
-            <span class="kn">from</span> <span class="nn">networkx</span> <span class="kn">import</span> <span class="n">to_scipy_sparse_matrix</span> <span class="k">as</span> <span class="n">to_scipy_sparse_array</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_scipy_sparse_matrix</span> <span class="k">as</span> <span class="n">to_scipy_sparse_array</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">procs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">topological_sort</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">depidx</span> <span class="o">=</span> <span class="n">to_scipy_sparse_array</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">nodelist</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">procs</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;lil&#39;</span><span class="p">)</span>
@@ -686,8 +686,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">proc_done</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">procs</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">proc_pending</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">procs</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_remove_node_deps</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">crashfile</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
-        <span class="kn">import</span> <span class="nn">networkx</span> <span class="k">as</span> <span class="nn">nx</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_remove_node_deps</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobid</span><span class="p">,</span> <span class="n">crashfile</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="n">dfs_preorder</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">dfs_preorder</span>
@@ -700,11 +700,11 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">proc_pending</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;node&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">procs</span><span class="p">[</span><span class="n">jobid</span><span class="p">],</span> <span class="s1">&#39;dependents&#39;</span><span class="p">:</span> <span class="n">subnodes</span><span class="p">,</span> <span class="s1">&#39;crashfile&#39;</span><span class="p">:</span> <span class="n">crashfile</span><span class="p">}</span>
 
-    <span class="k">def</span> <span class="nf">_remove_node_dirs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_remove_node_dirs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove directories whose outputs have already been used up.&quot;&quot;&quot;</span>
-        <span class="kn">from</span> <span class="nn">shutil</span> <span class="kn">import</span> <span class="n">rmtree</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">shutil</span><span class="w"> </span><span class="kn">import</span> <span class="n">rmtree</span>
 
-        <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
         <span class="k">if</span> <span class="n">str2bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="s1">&#39;execution&#39;</span><span class="p">][</span><span class="s1">&#39;remove_node_directories&#39;</span><span class="p">]):</span>
             <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">refidx</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">__array__</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span>
@@ -720,7 +720,7 @@
 
 <div class="viewcode-block" id="MultiProcPlugin">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.plugin.html#niworkflows.engine.plugin.MultiProcPlugin">[docs]</a>
-<span class="k">class</span> <span class="nc">MultiProcPlugin</span><span class="p">(</span><span class="n">DistributedPluginBase</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultiProcPlugin</span><span class="p">(</span><span class="n">DistributedPluginBase</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    A lightweight re-implementation of NiPype&#39;s MultiProc plugin.</span>
 
@@ -740,7 +740,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">plugin_args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">plugin_args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Initialize the plugin.</span>
 
@@ -775,9 +775,9 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">config</span> <span class="o">=</span> <span class="n">plugin_args</span><span class="p">[</span><span class="s1">&#39;app_config&#39;</span><span class="p">]</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-            <span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">SimpleNamespace</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleNamespace</span>
 
-            <span class="kn">from</span> <span class="nn">nipype.utils.profiler</span> <span class="kn">import</span> <span class="n">get_system_total_memory_gb</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.profiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_system_total_memory_gb</span>
 
             <span class="n">config</span> <span class="o">=</span> <span class="n">SimpleNamespace</span><span class="p">(</span>
                 <span class="n">environment</span><span class="o">=</span><span class="n">SimpleNamespace</span><span class="p">(</span>
@@ -809,17 +809,17 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_stats</span> <span class="o">=</span> <span class="kc">None</span>
 
-    <span class="k">def</span> <span class="nf">_async_callback</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_async_callback</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_taskresult</span><span class="p">[</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;taskid&#39;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">result</span>
 
-    <span class="k">def</span> <span class="nf">_get_result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskresult</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">taskid</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_clear_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clear_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskid</span><span class="p">):</span>
         <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_task_obj</span><span class="p">[</span><span class="n">taskid</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="nf">_submit_job</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_submit_job</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_taskid</span> <span class="o">+=</span> <span class="mi">1</span>
 
         <span class="c1"># Don&#39;t allow streaming outputs</span>
@@ -831,9 +831,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_task_obj</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_taskid</span><span class="p">]</span> <span class="o">=</span> <span class="n">result_future</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskid</span>
 
-    <span class="k">def</span> <span class="nf">_prerun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_prerun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if any node exceeds the available resources.&quot;&quot;&quot;</span>
-        <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
         <span class="n">tasks_mem_gb</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">tasks_num_th</span> <span class="o">=</span> <span class="p">[]</span>
@@ -847,10 +847,10 @@
         <span class="p">):</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">&#39;Insufficient resources available for job&#39;</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_postrun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_postrun_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pool</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
 
-    <span class="k">def</span> <span class="nf">_check_resources</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">running_tasks</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_resources</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">running_tasks</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Make sure there are resources available.&quot;&quot;&quot;</span>
         <span class="n">free_memory_gb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">memory_gb</span>
         <span class="n">free_processors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">processors</span>
@@ -860,9 +860,9 @@
 
         <span class="k">return</span> <span class="n">free_memory_gb</span><span class="p">,</span> <span class="n">free_processors</span>
 
-    <span class="k">def</span> <span class="nf">_send_procs_to_workers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_send_procs_to_workers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">updatehash</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Submit tasks to workers when system resources are available.&quot;&quot;&quot;</span>
-        <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
         <span class="c1"># Check to see if a job is available (jobs with all dependencies run)</span>
         <span class="c1"># See https://github.com/nipy/nipype/pull/2200#discussion_r141605722</span>
@@ -965,7 +965,7 @@
             <span class="c1"># Display stats next loop</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_stats</span> <span class="o">=</span> <span class="kc">None</span>
 
-    <span class="k">def</span> <span class="nf">_sort_jobs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobids</span><span class="p">,</span> <span class="n">scheduler</span><span class="o">=</span><span class="s1">&#39;tsort&#39;</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sort_jobs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobids</span><span class="p">,</span> <span class="n">scheduler</span><span class="o">=</span><span class="s1">&#39;tsort&#39;</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">scheduler</span> <span class="o">==</span> <span class="s1">&#39;mem_thread&#39;</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span>
                 <span class="n">jobids</span><span class="p">,</span>

@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.utils.testing - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -322,16 +322,16 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for niworkflows.utils.testing</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">from</span> <span class="nn">copy</span> <span class="kn">import</span> <span class="n">deepcopy</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">import</span> <span class="nn">yaml</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
 
 
 <div class="viewcode-block" id="generate_bids_skeleton">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.testing.html#niworkflows.utils.testing.generate_bids_skeleton">[docs]</a>
-<span class="k">def</span> <span class="nf">generate_bids_skeleton</span><span class="p">(</span><span class="n">target_path</span><span class="p">,</span> <span class="n">bids_config</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_bids_skeleton</span><span class="p">(</span><span class="n">target_path</span><span class="p">,</span> <span class="n">bids_config</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Converts a BIDS directory in dictionary form to a file structure.</span>
 
@@ -418,7 +418,7 @@
 
 <div class="viewcode-block" id="to_json">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.testing.html#niworkflows.utils.testing.to_json">[docs]</a>
-<span class="k">def</span> <span class="nf">to_json</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_json</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
     <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="n">filename</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">filename</span></div>
@@ -427,7 +427,7 @@
 
 <div class="viewcode-block" id="combine_entities">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.testing.html#niworkflows.utils.testing.combine_entities">[docs]</a>
-<span class="k">def</span> <span class="nf">combine_entities</span><span class="p">(</span><span class="o">**</span><span class="n">entities</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">combine_entities</span><span class="p">(</span><span class="o">**</span><span class="n">entities</span><span class="p">):</span>
     <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;_</span><span class="si">{</span><span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">lab</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">entities</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">if</span> <span class="n">entities</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span></div>
 
 </pre></div>

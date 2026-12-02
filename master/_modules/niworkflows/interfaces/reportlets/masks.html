@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.interfaces.reportlets.masks - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -346,46 +346,46 @@
 <span class="c1">#</span>
 <span class="sd">&quot;&quot;&quot;ReportCapableInterfaces for masks tools.&quot;&quot;&quot;</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-<span class="kn">import</span> <span class="nn">nibabel</span> <span class="k">as</span> <span class="nn">nb</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">nipype.algorithms</span> <span class="kn">import</span> <span class="n">confounds</span>
-<span class="kn">from</span> <span class="nn">nipype.interfaces</span> <span class="kn">import</span> <span class="n">ants</span><span class="p">,</span> <span class="n">fsl</span>
-<span class="kn">from</span> <span class="nn">nipype.interfaces.base</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.algorithms</span><span class="w"> </span><span class="kn">import</span> <span class="n">confounds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">ants</span><span class="p">,</span> <span class="n">fsl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">File</span><span class="p">,</span>
     <span class="n">InputMultiPath</span><span class="p">,</span>
     <span class="n">Str</span><span class="p">,</span>
     <span class="n">isdefined</span><span class="p">,</span>
     <span class="n">traits</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span> <span class="nn">nipype.interfaces.mixins</span> <span class="kn">import</span> <span class="n">reporting</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">reporting</span>
 
-<span class="kn">from</span> <span class="nn">...</span> <span class="kn">import</span> <span class="n">NIWORKFLOWS_LOG</span>
-<span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">base</span> <span class="k">as</span> <span class="n">nrb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...</span><span class="w"> </span><span class="kn">import</span> <span class="n">NIWORKFLOWS_LOG</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">base</span> <span class="k">as</span> <span class="n">nrb</span>
 
 
-<span class="k">class</span> <span class="nc">_BETInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">BETInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_BETInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">BETInputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
-<span class="k">class</span> <span class="nc">_BETOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">BETOutputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_BETOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">preprocess</span><span class="o">.</span><span class="n">BETOutputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="BETRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.masks.html#niworkflows.interfaces.reportlets.masks.BETRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">BETRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">BET</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BETRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">BET</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_BETInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_BETOutputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_report</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">mask</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_run_interface</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing slices from each axis of an arbitrary</span>
 <span class="sd">        volume of in_file, with the resulting binary brain mask overlaid&quot;&quot;&quot;</span>
 
@@ -404,13 +404,13 @@
 
 
 
-<span class="k">class</span> <span class="nc">_BrainExtractionInputSpecRPT</span><span class="p">(</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_BrainExtractionInputSpecRPT</span><span class="p">(</span>
     <span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">ants</span><span class="o">.</span><span class="n">segmentation</span><span class="o">.</span><span class="n">BrainExtractionInputSpec</span>
 <span class="p">):</span>
     <span class="k">pass</span>
 
 
-<span class="k">class</span> <span class="nc">_BrainExtractionOutputSpecRPT</span><span class="p">(</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_BrainExtractionOutputSpecRPT</span><span class="p">(</span>
     <span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">ants</span><span class="o">.</span><span class="n">segmentation</span><span class="o">.</span><span class="n">BrainExtractionOutputSpec</span>
 <span class="p">):</span>
     <span class="k">pass</span>
@@ -418,11 +418,11 @@
 
 <div class="viewcode-block" id="BrainExtractionRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.masks.html#niworkflows.interfaces.reportlets.masks.BrainExtractionRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">BrainExtractionRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">ants</span><span class="o">.</span><span class="n">segmentation</span><span class="o">.</span><span class="n">BrainExtraction</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BrainExtractionRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">ants</span><span class="o">.</span><span class="n">segmentation</span><span class="o">.</span><span class="n">BrainExtraction</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_BrainExtractionInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_BrainExtractionOutputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing slices from each axis&quot;&quot;&quot;</span>
 
         <span class="n">brain_extraction_mask</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aggregate_outputs</span><span class="p">(</span><span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">)</span><span class="o">.</span><span class="n">BrainExtractionMask</span>
@@ -445,21 +445,21 @@
 
 
 
-<span class="k">class</span> <span class="nc">_ACompCorInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">CompCorInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ACompCorInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">CompCorInputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
-<span class="k">class</span> <span class="nc">_ACompCorOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">CompCorOutputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ACompCorOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">CompCorOutputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="ACompCorRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.masks.html#niworkflows.interfaces.reportlets.masks.ACompCorRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">ACompCorRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">ACompCor</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ACompCorRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">ACompCor</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ACompCorInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ACompCorOutputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing slices from each axis&quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">mask_files</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
@@ -482,21 +482,21 @@
 
 
 
-<span class="k">class</span> <span class="nc">_TCompCorInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">TCompCorInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_TCompCorInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">TCompCorInputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
-<span class="k">class</span> <span class="nc">_TCompCorOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">TCompCorOutputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_TCompCorOutputSpecRPT</span><span class="p">(</span><span class="n">reporting</span><span class="o">.</span><span class="n">ReportCapableOutputSpec</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">TCompCorOutputSpec</span><span class="p">):</span>
     <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="TCompCorRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.masks.html#niworkflows.interfaces.reportlets.masks.TCompCorRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">TCompCorRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">TCompCor</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TCompCorRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">confounds</span><span class="o">.</span><span class="n">TCompCor</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_TCompCorInputSpecRPT</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_TCompCorOutputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing slices from each axis&quot;&quot;&quot;</span>
 
         <span class="n">high_variance_masks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aggregate_outputs</span><span class="p">(</span><span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">)</span><span class="o">.</span><span class="n">high_variance_masks</span>
@@ -521,17 +521,17 @@
 
 
 
-<span class="k">class</span> <span class="nc">_SimpleShowMaskInputSpec</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_SimpleShowMaskInputSpec</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">):</span>
     <span class="n">background_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;file before&#39;</span><span class="p">)</span>
     <span class="n">mask_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;file before&#39;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="SimpleShowMaskRPT">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.masks.html#niworkflows.interfaces.reportlets.masks.SimpleShowMaskRPT">[docs]</a>
-<span class="k">class</span> <span class="nc">SimpleShowMaskRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">nrb</span><span class="o">.</span><span class="n">ReportingInterface</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleShowMaskRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">SegmentationRC</span><span class="p">,</span> <span class="n">nrb</span><span class="o">.</span><span class="n">ReportingInterface</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_SimpleShowMaskInputSpec</span>
 
-    <span class="k">def</span> <span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_anat_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">background_file</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mask_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">mask_file</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_seg_files</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">mask_file</span><span class="p">]</span>
@@ -541,7 +541,7 @@
 
 
 
-<span class="k">class</span> <span class="nc">_ROIsPlotInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ROIsPlotInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">):</span>
     <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;the volume where ROIs are defined&#39;</span><span class="p">)</span>
     <span class="n">in_rois</span> <span class="o">=</span> <span class="n">InputMultiPath</span><span class="p">(</span>
         <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;a list of regions to be plotted&#39;</span>
@@ -562,13 +562,13 @@
 
 <div class="viewcode-block" id="ROIsPlot">
 <a class="viewcode-back" href="../../../../api/niworkflows.interfaces.reportlets.masks.html#niworkflows.interfaces.reportlets.masks.ROIsPlot">[docs]</a>
-<span class="k">class</span> <span class="nc">ROIsPlot</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">ReportingInterface</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ROIsPlot</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">ReportingInterface</span><span class="p">):</span>
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ROIsPlotInputSpecRPT</span>
 
-    <span class="k">def</span> <span class="nf">_generate_report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">seaborn</span> <span class="kn">import</span> <span class="n">color_palette</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_palette</span>
 
-        <span class="kn">from</span> <span class="nn">niworkflows.viz.utils</span> <span class="kn">import</span> <span class="n">compose_view</span><span class="p">,</span> <span class="n">plot_segs</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">niworkflows.viz.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">compose_view</span><span class="p">,</span> <span class="n">plot_segs</span>
 
         <span class="n">seg_files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_rois</span>
         <span class="n">mask_file</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">isdefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_mask</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_mask</span>

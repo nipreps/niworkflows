@@ -6,7 +6,7 @@
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>niworkflows.utils.bids - niworkflows 0+unknown documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/version-switch.css?v=45d66e8a" />
@@ -346,16 +346,16 @@
 <span class="c1">#</span>
 <span class="sd">&quot;&quot;&quot;Helpers for handling BIDS-like neuroimaging structures.&quot;&quot;&quot;</span>
 
-<span class="kn">import</span> <span class="nn">copy</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">re</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">from</span> <span class="nn">bids</span> <span class="kn">import</span> <span class="n">BIDSLayout</span>
-<span class="kn">from</span> <span class="nn">bids.layout</span> <span class="kn">import</span> <span class="n">Query</span>
-<span class="kn">from</span> <span class="nn">bids.utils</span> <span class="kn">import</span> <span class="n">listify</span>
-<span class="kn">from</span> <span class="nn">packaging.version</span> <span class="kn">import</span> <span class="n">Version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bids</span><span class="w"> </span><span class="kn">import</span> <span class="n">BIDSLayout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bids.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Query</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bids.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">listify</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">packaging.version</span><span class="w"> </span><span class="kn">import</span> <span class="n">Version</span>
 
 <span class="n">DEFAULT_BIDS_QUERIES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;bold&#39;</span><span class="p">:</span> <span class="p">{</span>
@@ -377,8 +377,8 @@
 
 <div class="viewcode-block" id="BIDSError">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.BIDSError">[docs]</a>
-<span class="k">class</span> <span class="nc">BIDSError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">bids_root</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BIDSError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">bids_root</span><span class="p">):</span>
         <span class="n">indent</span> <span class="o">=</span> <span class="mi">10</span>
         <span class="n">header</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{sep}</span><span class="s1"> BIDS root folder: &quot;</span><span class="si">{bids_root}</span><span class="s1">&quot; </span><span class="si">{sep}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="n">bids_root</span><span class="o">=</span><span class="n">bids_root</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s1">&#39;-&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">indent</span><span class="p">)</span>
@@ -396,14 +396,14 @@
 
 <div class="viewcode-block" id="BIDSWarning">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.BIDSWarning">[docs]</a>
-<span class="k">class</span> <span class="nc">BIDSWarning</span><span class="p">(</span><span class="ne">RuntimeWarning</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BIDSWarning</span><span class="p">(</span><span class="ne">RuntimeWarning</span><span class="p">):</span>
     <span class="k">pass</span></div>
 
 
 
 <div class="viewcode-block" id="collect_participants">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.collect_participants">[docs]</a>
-<span class="k">def</span> <span class="nf">collect_participants</span><span class="p">(</span><span class="n">bids_dir</span><span class="p">,</span> <span class="n">participant_label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">bids_validate</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">collect_participants</span><span class="p">(</span><span class="n">bids_dir</span><span class="p">,</span> <span class="n">participant_label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">bids_validate</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    List the participants under the BIDS root and checks that participants</span>
 <span class="sd">    designated with the participant_label argument exist in that folder.</span>
@@ -500,7 +500,7 @@
 
 <div class="viewcode-block" id="collect_data">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.collect_data">[docs]</a>
-<span class="k">def</span> <span class="nf">collect_data</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">collect_data</span><span class="p">(</span>
     <span class="n">bids_dir</span><span class="p">,</span>
     <span class="n">participant_label</span><span class="p">,</span>
     <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -642,7 +642,7 @@
 
 <div class="viewcode-block" id="get_metadata_for_nifti">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.get_metadata_for_nifti">[docs]</a>
-<span class="k">def</span> <span class="nf">get_metadata_for_nifti</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">bids_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_metadata_for_nifti</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">bids_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Fetch metadata for a given NIfTI file.</span>
 
@@ -663,7 +663,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">_init_layout</span><span class="p">(</span><span class="n">in_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bids_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">database_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_init_layout</span><span class="p">(</span><span class="n">in_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bids_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">database_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bids_dir</span><span class="p">,</span> <span class="n">BIDSLayout</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">bids_dir</span>
 
@@ -687,7 +687,7 @@
 
 <div class="viewcode-block" id="group_multiecho">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.group_multiecho">[docs]</a>
-<span class="k">def</span> <span class="nf">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Multiplex multi-echo EPIs into arrays.</span>
 
@@ -763,9 +763,9 @@
 <span class="sd">    3</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">itertools</span> <span class="kn">import</span> <span class="n">groupby</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">groupby</span>
 
-    <span class="k">def</span> <span class="nf">_grp_echos</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_grp_echos</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
         <span class="k">if</span> <span class="s1">&#39;_echo-&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">x</span>
         <span class="n">echo</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;_echo-\d*&#39;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -783,7 +783,7 @@
 
 <div class="viewcode-block" id="relative_to_root">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.relative_to_root">[docs]</a>
-<span class="k">def</span> <span class="nf">relative_to_root</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">relative_to_root</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Calculate the BIDS root folder given one file path&#39;s.</span>
 
@@ -826,7 +826,7 @@
 
 <div class="viewcode-block" id="check_pipeline_version">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.bids.html#niworkflows.utils.bids.check_pipeline_version">[docs]</a>
-<span class="k">def</span> <span class="nf">check_pipeline_version</span><span class="p">(</span><span class="n">cvers</span><span class="p">,</span> <span class="n">data_desc</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_pipeline_version</span><span class="p">(</span><span class="n">cvers</span><span class="p">,</span> <span class="n">data_desc</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Search for existing BIDS pipeline output and compares against current pipeline version.</span>
 
@@ -869,7 +869,7 @@
 
 
 
-<span class="k">def</span> <span class="nf">_find_nearest_path</span><span class="p">(</span><span class="n">path_dict</span><span class="p">,</span> <span class="n">input_path</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_nearest_path</span><span class="p">(</span><span class="n">path_dict</span><span class="p">,</span> <span class="n">input_path</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Find the nearest relative path from an input path to a dictionary of paths.</span>
 
 <span class="sd">    If ``input_path`` is not relative to any of the paths in ``path_dict``,</span>
