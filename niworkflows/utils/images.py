@@ -213,7 +213,7 @@ def resample_by_spacing(in_file, zooms, order=3, clip=True, smooth=False):
     """Regrid the input image to match the new zooms.
 
     Round the field-of-view ratios up after accounting for the precision of
-    the source header's voxel sizes.
+    the supplied voxel sizes.
     """
     from pathlib import Path
 
@@ -230,6 +230,9 @@ def resample_by_spacing(in_file, zooms, order=3, clip=True, smooth=False):
 
     hdr = in_file.header.copy()
     zooms = np.array(zooms)
+    if np.issubdtype(zooms.dtype, np.integer):
+        # The output affine may need a fractional offset even with integer zooms.
+        zooms = zooms.astype(float)
 
     # Calculate the factors to normalize voxel size to the specific zooms
     pre_zooms = np.array(in_file.header.get_zooms()[:3])
@@ -242,7 +245,12 @@ def resample_by_spacing(in_file, zooms, order=3, clip=True, smooth=False):
     # Cover the FoV with the new grid
     size = extent / zooms
     nearest = np.rint(size)
-    close_to_integer = np.isclose(size, nearest, rtol=np.finfo(pre_zooms.dtype).eps, atol=0)
+    rtol = np.finfo(pre_zooms.dtype).eps
+    if np.issubdtype(zooms.dtype, np.floating) and np.finfo(zooms.dtype).eps > rtol:
+        # A coarser target header may round a spacing down by half a storage step.
+        target_step = np.spacing(zooms).astype(size.dtype)
+        rtol = rtol + target_step / (2 * zooms.astype(size.dtype))
+    close_to_integer = np.isclose(size, nearest, rtol=rtol, atol=0)
     new_size = np.ceil(np.where(close_to_integer, nearest, size)).astype(int)
     offset = (extent - np.diag(zooms).dot(new_size)) * 0.5
     new_card = nb.affines.from_matvec(np.diag(zooms), card[:3, 3] + offset)
