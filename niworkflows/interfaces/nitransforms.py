@@ -111,7 +111,12 @@ class ConvertAffine(SimpleInterface):
 
 
 class _ConcatenateXFMsInputSpec(BaseInterfaceInputSpec):
-    in_xfms = InputMultiObject(File(exists=True), desc='input transform piles')
+    in_xfms = InputMultiObject(
+        File(exists=True),
+        desc='input transforms, in the order they map points from the reference space '
+        '(e.g., [fsnative-to-T1w, bold-to-fsnative] for bold-to-T1w), which is the reverse '
+        'of the order they are applied to the moving image',
+    )
     inverse = traits.Bool(False, usedefault=True, desc='generate inverse')
     out_fmt = traits.Enum('itk', 'fs', usedefault=True, desc='output format')
     reference = File(
@@ -158,7 +163,12 @@ class ConcatenateXFMs(SimpleInterface):
 
 
 def concatenate_xfms(in_files, out_file, out_inv=None, reference=None, moving=None, fmt='itk'):
-    """Concatenate linear transforms."""
+    """Concatenate linear transforms, given in the order they map reference points.
+
+    As in :class:`~nitransforms.manip.TransformChain`, the first transform is the one
+    closest to the reference (e.g., ``[fsnative-to-T1w, bold-to-fsnative]`` for a
+    bold-to-T1w transform).
+    """
     from nitransforms.linear import load as load_affine
     from nitransforms.manip import TransformChain
 
