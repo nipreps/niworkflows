@@ -44,15 +44,17 @@ from ..misc import (
 
 
 def test_check_deps():
-    command = 'niworkflows_nonexistent_test_executable --option'
+    first = 'niworkflows_nonexistent_test_executable_a --option'
+    last = 'niworkflows_nonexistent_test_executable_z --other-option'
     workflow = SimpleNamespace(
         _get_all_nodes=lambda: [
             SimpleNamespace(interface=SimpleNamespace(_cmd=sys.executable)),
-            SimpleNamespace(interface=SimpleNamespace(_cmd=command)),
+            SimpleNamespace(interface=SimpleNamespace(_cmd=last)),
+            SimpleNamespace(interface=SimpleNamespace(_cmd=first)),
             SimpleNamespace(interface=object()),
         ]
     )
-    assert check_deps(workflow) == [('SimpleNamespace', command)]
+    assert check_deps(workflow) == [('SimpleNamespace', first), ('SimpleNamespace', last)]
 
 
 def test_fmt_subjects_sessions():
@@ -63,12 +65,21 @@ def test_fmt_subjects_sessions():
     )
 
 
+def test_fmt_subjects_sessions_non_default_limit():
+    subjects = [('05', []), ('06', ['B', 'A']), ('07', ['A', 'B', 'C'])]
+    assert (
+        fmt_subjects_sessions(subjects, concat_limit=2)
+        == 'sub-05, sub-06 ses-B, sub-07 (3 sessions)'
+    )
+
+
 @pytest.mark.parametrize(('shape', 'nvolumes'), [((2, 3, 4), 1), ((2, 3, 4, 110), 110)])
 def test_estimate_image_mem_usage(tmp_path, shape, nvolumes):
     path = tmp_path / 'image.nii.gz'
     nb.Nifti1Image(np.zeros(shape, dtype=np.uint8), np.eye(4)).to_filename(path)
 
     count, sizes = estimate_image_mem_usage(path)
+    assert estimate_image_mem_usage(str(path)) == (count, sizes)
     expected_size = 8 * np.prod(shape) / 1024**3
     assert count == nvolumes
     assert sizes == pytest.approx(
