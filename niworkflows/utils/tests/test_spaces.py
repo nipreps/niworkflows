@@ -27,6 +27,22 @@ import pytest
 from ..spaces import OutputReferencesAction, Reference, SpatialReferences
 
 
+def test_spatial_references_repr():
+    empty = SpatialReferences()
+    assert repr(empty) == 'SpatialReferences(spaces=[], cached=None)'
+    assert str(empty) == 'Spatial References: <none>.'
+
+    spaces = SpatialReferences([('MNIPediatricAsym', {'res': 2, 'cohort': 1}), 'func'])
+    spaces.checkpoint()
+    spaces.append('anat')
+    assert repr(spaces) == (
+        "SpatialReferences(spaces=['MNIPediatricAsym:cohort-1:res-2', 'func', 'anat'], "
+        "cached=['MNIPediatricAsym:cohort-1:res-2', 'func'])"
+    )
+    assert str(spaces) == 'Spatial References: MNIPediatricAsym:cohort-1:res-2, func, anat'
+    assert spaces.cached.references == spaces.references[:-1]
+
+
 @pytest.fixture
 def parser():
     """Create a parser."""
