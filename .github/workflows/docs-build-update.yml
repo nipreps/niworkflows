@@ -56,7 +56,7 @@ jobs:
             exit 1
         fi
         python docs/prefix_inventory.py "$HOME/docs/$CURBRANCH/objects.inv" \
-          "$HOME/docs/root-objects.inv" "https://www.nipreps.org/niworkflows/${MAJOR_MINOR}/"
+          "$HOME/docs/root-objects.inv" "${MAJOR_MINOR}"
         git checkout -b gh-pages origin/gh-pages
         git rm -r ${MAJOR_MINOR}/ || true
         # It is fundamental that the directory does not exist at all.
