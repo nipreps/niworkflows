@@ -137,6 +137,26 @@ def test_resample_by_spacing():
     assert np.allclose(resampled.affine, rot.dot(new_affine))
 
 
+@pytest.mark.parametrize(
+    ('shape', 'zooms', 'expected_shape'),
+    [
+        ((208, 300, 320), (1.6, 1.6, 1.6), (104, 150, 160)),
+        ((8, 9, 10), (1.599999, 1.6, 1.6), (5, 5, 5)),
+    ],
+)
+def test_resample_by_spacing_rounding(shape, zooms, expected_shape):
+    affine = nb.affines.from_matvec(np.diag([0.8] * 3), (-3, 4, 8))
+    image = nb.Nifti1Image(np.zeros(shape, dtype=np.uint8), affine)
+    result = resample_by_spacing(image, zooms, order=0)
+
+    assert result.shape == expected_shape
+    np.testing.assert_allclose(result.header.get_zooms(), zooms)
+    np.testing.assert_allclose(
+        nb.affines.apply_affine(result.affine, np.asarray(result.shape) / 2),
+        nb.affines.apply_affine(image.affine, np.asarray(shape) / 2),
+    )
+
+
 @pytest.mark.parametrize('endianness', ['<', '>'])
 def test_unsafe_write_nifti_header_and_data_endianness(tmp_path, endianness):
     """The data is written in the byte order the header advertises."""

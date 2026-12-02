@@ -210,7 +210,11 @@ def dseg_label(in_seg, label, newpath=None):
 
 
 def resample_by_spacing(in_file, zooms, order=3, clip=True, smooth=False):
-    """Regrid the input image to match the new zooms."""
+    """Regrid the input image to match the new zooms.
+
+    Round the field-of-view ratios up after accounting for the precision of
+    the source header's voxel sizes.
+    """
     from pathlib import Path
 
     import nibabel as nb
@@ -236,7 +240,10 @@ def resample_by_spacing(in_file, zooms, order=3, clip=True, smooth=False):
     card[:3, 3] = -0.5 * extent
 
     # Cover the FoV with the new grid
-    new_size = np.ceil(extent / zooms).astype(int)
+    size = extent / zooms
+    nearest = np.rint(size)
+    close_to_integer = np.isclose(size, nearest, rtol=np.finfo(pre_zooms.dtype).eps, atol=0)
+    new_size = np.ceil(np.where(close_to_integer, nearest, size)).astype(int)
     offset = (extent - np.diag(zooms).dot(new_size)) * 0.5
     new_card = nb.affines.from_matvec(np.diag(zooms), card[:3, 3] + offset)
 
