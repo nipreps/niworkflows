@@ -154,6 +154,7 @@ def test_conform_set_zooms(tmpdir):
     assert np.allclose(out_img.header.get_zooms(), conform.inputs.target_zooms)
 
 
+@pytest.mark.afni
 @pytest.mark.skipif(not has_afni, reason='Needs AFNI')
 @pytest.mark.parametrize(
     'shape',

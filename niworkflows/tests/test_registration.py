@@ -60,6 +60,7 @@ def test_FLIRTRPT(reference, moving):
     _smoke_test_report(flirt_rpt, 'testFLIRT.svg')
 
 
+@pytest.mark.freesurfer
 @pytest.mark.skipif(not has_freesurfer, reason='No FreeSurfer')
 def test_MRICoregRPT(monkeypatch, reference, moving, nthreads, datadir):
     """the MRICoreg report capable test"""
@@ -119,6 +120,7 @@ def test_FLIRTRPT_w_BBR(reference, reference_mask, moving):
     _smoke_test_report(flirt_rpt, 'testFLIRTRPTBBR.svg')
 
 
+@pytest.mark.freesurfer
 @pytest.mark.skipif(not has_freesurfer, reason='No FreeSurfer')
 def test_BBRegisterRPT(monkeypatch, moving, datadir):
     """the BBRegister report capable test"""

@@ -33,6 +33,7 @@ from ..itk import MCFLIRT2ITK, _applytfms
 from .data import load_test_data
 
 
+@pytest.mark.ants
 @pytest.mark.skipif(Info.version() is None, reason='Missing ANTs')
 @pytest.mark.parametrize('ext', ['.nii', '.nii.gz'])
 @pytest.mark.parametrize('copy_dtype', [True, False])

@@ -190,6 +190,12 @@ testpaths = ["niworkflows"]
 log_level = "INFO"
 xfail_strict = true
 norecursedirs = [".git"]
+markers = [
+  "afni: requires AFNI",
+  "ants: requires ANTs",
+  "freesurfer: requires FreeSurfer",
+  "reportlet: runs in the separate reportlet CI job",
+]
 addopts = [
   "-svx",
   "-ra",

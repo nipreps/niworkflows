@@ -236,6 +236,7 @@ def test_FASTRPT(monkeypatch, segments, reference, reference_mask, datadir):
     _smoke_test_report(fast_rpt, 'testFAST_%ssegments.svg' % ('no' * int(not segments)))
 
 
+@pytest.mark.freesurfer
 @pytest.mark.skipif(not has_freesurfer, reason='No FreeSurfer')
 def test_ReconAllRPT(monkeypatch):
     # Patch the _run_interface method
