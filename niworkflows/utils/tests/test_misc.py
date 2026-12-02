@@ -24,13 +24,60 @@
 
 import os
 import shutil
+import sys
+from types import SimpleNamespace
 from unittest import mock
 
+import nibabel as nb
+import numpy as np
 import pytest
 
 from niworkflows.testing import has_freesurfer
 
-from ..misc import check_valid_fs_license, pass_dummy_scans
+from ..misc import (
+    check_deps,
+    check_valid_fs_license,
+    estimate_image_mem_usage,
+    fmt_subjects_sessions,
+    pass_dummy_scans,
+)
+
+
+def test_check_deps():
+    command = 'niworkflows_nonexistent_test_executable --option'
+    workflow = SimpleNamespace(
+        _get_all_nodes=lambda: [
+            SimpleNamespace(interface=SimpleNamespace(_cmd=sys.executable)),
+            SimpleNamespace(interface=SimpleNamespace(_cmd=command)),
+            SimpleNamespace(interface=object()),
+        ]
+    )
+    assert check_deps(workflow) == [('SimpleNamespace', command)]
+
+
+def test_fmt_subjects_sessions():
+    subjects = [('01', 'A'), ('02', ['A', 'B']), ('03', None), ('04', ['A'])]
+    assert (
+        fmt_subjects_sessions(subjects)
+        == 'sub-01 ses-A, sub-02 (2 sessions), sub-03, sub-04 ses-A'
+    )
+
+
+@pytest.mark.parametrize(('shape', 'nvolumes'), [((2, 3, 4), 1), ((2, 3, 4, 110), 110)])
+def test_estimate_image_mem_usage(tmp_path, shape, nvolumes):
+    path = tmp_path / 'image.nii.gz'
+    nb.Nifti1Image(np.zeros(shape, dtype=np.uint8), np.eye(4)).to_filename(path)
+
+    count, sizes = estimate_image_mem_usage(path)
+    expected_size = 8 * np.prod(shape) / 1024**3
+    assert count == nvolumes
+    assert sizes == pytest.approx(
+        {
+            'filesize': expected_size,
+            'resampled': expected_size * 4,
+            'largemem': expected_size * (max(nvolumes / 100, 1) + 4),
+        }
+    )
 
 
 @pytest.mark.parametrize(
