@@ -52,6 +52,7 @@ def _smoke_test_report(report_interface, artifact_name):
         assert os.path.isfile(out_report), f'Report "{out_report}" does not exist'
 
 
+@pytest.mark.fsl
 @pytest.mark.skipif(not has_fsl, reason='No FSL')
 def test_BETRPT(moving):
     """the BET report capable test"""
@@ -199,6 +200,7 @@ def test_BrainExtractionRPT(monkeypatch, moving, nthreads, datadir):
     _smoke_test_report(bex_rpt, 'testANTSBrainExtraction.svg')
 
 
+@pytest.mark.fsl
 @pytest.mark.skipif(not has_fsl, reason='No FSL')
 @pytest.mark.parametrize('segments', [True, False])
 def test_FASTRPT(monkeypatch, segments, reference, reference_mask, datadir):

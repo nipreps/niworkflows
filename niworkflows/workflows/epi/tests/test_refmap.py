@@ -25,10 +25,13 @@
 import os
 import unittest
 
+import pytest
+
 from ....testing import has_afni
 from ..refmap import init_epi_reference_wf
 
 
+@pytest.mark.afni
 @unittest.skipUnless(has_afni, 'Needs AFNI')
 def test_reference(tmpdir, ds000030_dir, workdir, outdir):
     """Exercise the EPI reference workflow."""

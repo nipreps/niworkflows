@@ -53,6 +53,7 @@ def _smoke_test_report(report_interface, artifact_name):
         assert os.path.isfile(out_report), 'Report does not exist'
 
 
+@pytest.mark.fsl
 @pytest.mark.skipif(not has_fsl, reason='No FSL')
 def test_FLIRTRPT(reference, moving):
     """the FLIRT report capable test"""
@@ -84,6 +85,7 @@ def test_MRICoregRPT(monkeypatch, reference, moving, nthreads, datadir):
     _smoke_test_report(mri_coreg_rpt, 'testMRICoreg.svg')
 
 
+@pytest.mark.fsl
 @pytest.mark.skipif(not has_fsl, reason='No FSL')
 def test_ApplyXFMRPT(reference, moving):
     """the ApplyXFM report capable test"""
@@ -99,6 +101,7 @@ def test_ApplyXFMRPT(reference, moving):
     _smoke_test_report(applyxfm_rpt, 'testApplyXFM.svg')
 
 
+@pytest.mark.fsl
 @pytest.mark.skipif(not has_fsl, reason='No FSL')
 def test_SimpleBeforeAfterRPT(reference, moving):
     """the SimpleBeforeAfterRPT report capable test"""
@@ -110,6 +113,7 @@ def test_SimpleBeforeAfterRPT(reference, moving):
     _smoke_test_report(ba_rpt, 'test_SimpleBeforeAfterRPT.svg')
 
 
+@pytest.mark.fsl
 @pytest.mark.skipif(not has_fsl, reason='No FSL')
 def test_FLIRTRPT_w_BBR(reference, reference_mask, moving):
     """test FLIRTRPT with input `wm_seg` set.

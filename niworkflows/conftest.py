@@ -38,6 +38,19 @@ from . import load_resource
 os.environ['NO_ET'] = '1'
 
 
+def pytest_configure(config):
+    """Register markers when pytest collects tests from an installed wheel."""
+    for marker in (
+        'afni: requires AFNI',
+        'ants: requires ANTs',
+        'freesurfer: requires FreeSurfer',
+        'fsl: requires FSL',
+        'regression: requires external fMRIPrep regression data',
+        'reportlet: runs in the separate reportlet CI job',
+    ):
+        config.addinivalue_line('markers', marker)
+
+
 def pytest_collection_modifyitems(items):
     """Mark the package-level suite reserved for the reportlet CI job."""
     reportlet_tests = Path(__file__).parent / 'tests'
