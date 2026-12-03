@@ -12,3 +12,6 @@ fmriprep.egg-info/**/*
 fmriprep.egg-info
 .eggs/**/*
 .eggs
+
+# pixi environments
+.pixi/
