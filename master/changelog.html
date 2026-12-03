@@ -330,6 +330,20 @@
         <article role="main" id="furo-main-content">
           <section id="what-s-new">
 <h1>What’s new?<a class="headerlink" href="#what-s-new" title="Link to this heading">¶</a></h1>
+<section id="december-1-2026">
+<h2>1.16.0 (December 1, 2026)<a class="headerlink" href="#december-1-2026" title="Link to this heading">¶</a></h2>
+<p>New feature release in the 1.16.x series.</p>
+<p>This release reports <code class="docutils literal notranslate"><span class="pre">FSLMotionParams</span></code> on RAS+ axes and splits the premasking
+steps out of <code class="docutils literal notranslate"><span class="pre">enhance_and_skullstrip_bold_wf</span></code> into a reusable workflow.
+The unused <code class="docutils literal notranslate"><span class="pre">num_threads</span></code> input of <code class="docutils literal notranslate"><span class="pre">MCFLIRT2ITK</span></code> has been removed.</p>
+<ul class="simple">
+<li><p>ENH: Report <code class="docutils literal notranslate"><span class="pre">FSLMotionParams</span></code> on RAS+ axes (#1071)</p></li>
+<li><p>RF: Split premask workflow out of <code class="docutils literal notranslate"><span class="pre">enhance_and_skullstrip_bold_wf</span></code> (#1001)</p></li>
+<li><p>FIX: Return a builtin bool from <code class="docutils literal notranslate"><span class="pre">compare_xforms</span></code> (#1062)</p></li>
+<li><p>FIX: Space-separate workflow descriptions in <code class="docutils literal notranslate"><span class="pre">visit_desc</span></code> (#1059)</p></li>
+<li><p>MNT: Drop the dead <code class="docutils literal notranslate"><span class="pre">num_threads</span></code> input from <code class="docutils literal notranslate"><span class="pre">MCFLIRT2ITK</span></code> (#1060)</p></li>
+</ul>
+</section>
 <section id="october-26-2026">
 <h2>1.15.4 (October 26, 2026)<a class="headerlink" href="#october-26-2026" title="Link to this heading">¶</a></h2>
 <p>Patch release in the 1.15.x series.</p>
@@ -2165,6 +2179,7 @@ used with the nonlinear-asym-09c template for the carpetplot</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">What’s new?</a><ul>
+<li><a class="reference internal" href="#december-1-2026">1.16.0 (December 1, 2026)</a></li>
 <li><a class="reference internal" href="#october-26-2026">1.15.4 (October 26, 2026)</a></li>
 <li><a class="reference internal" href="#october-02-2026">1.15.3 (October 02, 2026)</a></li>
 <li><a class="reference internal" href="#september-28-2026">1.15.2 (September 28, 2026)</a></li>
