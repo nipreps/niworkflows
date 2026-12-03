@@ -6,7 +6,6 @@ import zlib
 from argparse import ArgumentParser
 from pathlib import Path
 
-
 ENTRY = re.compile(r'^(.+?\s+\S+:\S+\s+-?\d+\s+)(\S*)(\s+.*)$')
 
 
