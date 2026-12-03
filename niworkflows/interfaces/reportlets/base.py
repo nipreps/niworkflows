@@ -22,6 +22,7 @@
 #
 """class mixin and utilities for enabling reports for nipype interfaces."""
 
+import nibabel as nb
 from nipype.interfaces.base import File, traits
 from nipype.interfaces.mixins import reporting
 
@@ -80,7 +81,7 @@ class RegistrationRC(reporting.ReportCapableInterface):
             )
             mask_nii = load_img(self._fixed_image_mask)
         else:
-            mask_nii = threshold_img(fixed_image_nii, 1e-3)
+            mask_nii = threshold_img(nb.Nifti1Image.from_image(fixed_image_nii), 1e-3)
 
         n_cuts = 7
         if not self._fixed_image_mask and contour_nii:
@@ -157,7 +158,7 @@ class SurfaceSegmentationRC(reporting.ReportCapableInterface):
             anat = unmask(apply_mask(anat, self._mask_file), self._mask_file)
             mask_nii = load_img(self._mask_file)
         else:
-            mask_nii = threshold_img(anat, 1e-3)
+            mask_nii = threshold_img(nb.Nifti1Image.from_image(anat), 1e-3)
 
         n_cuts = 7
         if not self._mask_file and contour_nii:
