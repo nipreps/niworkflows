@@ -1,13 +1,10 @@
-name: Tox
+name: Test
 
 on:
   push:
     branches: [ master, main, 'maint/*' ]
     tags: [ '*' ]
   pull_request:
-
-  schedule:
-    - cron: '0 0 * * *'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  # Force tox and pytest to use color
+  # Force pytest to use color
   FORCE_COLOR: true
 
 jobs:
@@ -82,22 +79,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.12", "3.13", "3.14"]
-        dependencies: [latest]
-        include:
-          - python-version: "3.12"
-            dependencies: min
-
-    env:
-      DEPENDS: ${{ matrix.dependencies }}
+        environment: [dev, min, py314]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
           fetch-depth: 0
-      - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
       - name: Load test data cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: stanford-crn
@@ -108,23 +96,16 @@ jobs:
         with:
           path: ~/.cache/templateflow
           key: templateflow-v1
-      - name: Install dependencies
-        run: |
-          sudo apt update
-          sudo apt install -y --no-install-recommends graphviz
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
-          python-version: ${{ matrix.python-version }}
-      - name: Display Python version
-        run: python -c "import sys; print(sys.version)"
-      - name: Install tox
-        run: |
-          uv tool install tox --with=tox-uv --with=tox-gh-actions
-      - name: Show tox config
-        run: tox c
-      - name: Run tox
-        run: tox -v --exit-and-dump-after 1200
+          pixi-version: v0.85.0
+          environments: ${{ matrix.environment }}
+          locked: true
+      - name: Display niworkflows version
+        run: pixi run -e ${{ matrix.environment }} python -c "import niworkflows; print(niworkflows.__version__)"
+      - name: Run test suite
+        run: pixi run -e ${{ matrix.environment }} test
+        timeout-minutes: 30
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
