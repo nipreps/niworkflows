@@ -137,18 +137,21 @@ niworkflows/
 ### Preferred: pixi (linux-64)
 
 ```bash
-pixi install
-pixi run -e test pytest niworkflows/
+pixi run -e dev test    # Python 3.15; fetches templates first
+pixi run -e min test    # Python 3.13, lowest-direct dependencies
+pixi run -e py314 test  # Python 3.14, no conda tools
+pixi run -e docs docs   # Build docs (e.g. `docs SPHINXOPTS=-W`)
 ```
 
-The pixi configuration is in `pyproject.toml` under `[tool.pixi.*]` sections.
-It pins Python 3.12 and includes conda packages for ANTs, FSL tools, and
-system libraries.
+The pixi configuration is in `pyproject.toml` under `[tool.pixi.*]` sections,
+and `pixi.lock` is committed. `dev` includes conda packages for ANTs, FSL
+tools, and graphviz. Never edit `pixi.lock` by hand; CI regenerates a stale
+lock on PRs.
 
 ### Alternative: pip editable install
 
 ```bash
-python -m pip install -e ".[tests]"
+python -m pip install -e . --group test  # pip >= 25.1
 ```
 
 ### Environment variables
@@ -175,7 +178,8 @@ datalad get -J 2 -r ds000003 ds000030/sub-10228/func
 
 ### Fetching TemplateFlow templates
 
-Before running tests, pre-cache required templates:
+The pixi `test` task does this automatically. Otherwise, pre-cache required
+templates:
 
 ```bash
 python docker/fetch_templates.py
@@ -204,22 +208,22 @@ ruff format niworkflows/
 
 Configured in `.pre-commit-config.yaml`:
 - trailing-whitespace, end-of-file-fixer, check-yaml/json/toml, check-added-large-files
+- rst-backticks, rst-directive-colons, rst-inline-touching-normal
 - ruff check + ruff format
+- codespell
+- zizmor (GitHub Actions workflows)
+
+Run all hooks with `uvx pre-commit run --all-files`.
 
 Data files are excluded from pre-commit (`exclude: ".*/data/.*"`).
 
-### Codespell
+### tox (pre-release only)
+
+tox is used only to test against pre-release dependencies
+(`[tool.tox]` in `pyproject.toml`):
 
 ```bash
-codespell . --skip="*/data/*,*/docs/_build/*,./examples/viz-report.*"
-```
-
-### tox environments
-
-```bash
-tox -e style       # Check style (ruff check + ruff format --diff)
-tox -e style-fix   # Auto-fix style
-tox -e spellcheck   # Run codespell
+tox -e py314-pre   # also py313-pre, py315-pre
 ```
 
 ## Testing
@@ -240,8 +244,8 @@ pytest niworkflows/interfaces/tests/test_bids.py::test_name -svx
 # To run just doctests for a module:
 pytest --doctest-modules niworkflows/utils/connections.py
 
-# Via tox (fetches templates first)
-tox
+# Via pixi (fetches templates first)
+pixi run -e dev test
 ```
 
 ### Pytest configuration
@@ -476,20 +480,20 @@ These are designed for inline use in Nipype connections:
 
 ## CI/CD
 
-### GitHub Actions (`.github/workflows/tox.yml`)
+### GitHub Actions (`.github/workflows/`)
 
-Primary CI pipeline:
-- **build**: builds sdist/wheel, checks with twine
-- **get_data**: fetches test data via DataLad (cached)
-- **test**: matrix of Python 3.12-3.14 x {min, latest, pre} deps
-- **checks**: ruff style + codespell
+- `test.yml`: build (sdist/wheel, twine check), get_data (DataLad, cached),
+  and a test matrix over the pixi `dev`, `min`, and `py314` environments
+  (locked)
+- `prerelease.yml`: weekly tox `py31X-pre` runs; opens an issue on failure
+- `docs.yml`: builds docs from the pixi `docs` environment; deploys to
+  gh-pages on `main` and tags
+- `pixi-lock.yml`, `pixi-lock-push.yml`: regenerate a stale `pixi.lock` on PRs
 
 ### CircleCI (`.circleci/config.yml`)
 
-Docker-based integration tests with full neuroimaging tool stack:
-- Builds Docker image with ANTs, FSL, FreeSurfer
-- Runs integration tests against real neuroimaging data
-- Tests that require external tools run here (not in GitHub Actions)
+Docker image (built from the pixi `dev` environment), tests run in the image,
+and PyPI/Docker Hub deploys. No docs job.
 
 ### codecov
 
@@ -540,11 +544,11 @@ automatically.
 - **Build backend**: hatchling with hatch-vcs (version from git tags)
 - **Version scheme**: release-branch-semver
 - **Version file**: `niworkflows/_version.py` (auto-generated, do not edit)
-- **Python support**: >= 3.12
+- **Python support**: >= 3.13
 
 ## Git conventions
 
-- **Main branch**: `master`
+- **Main branch**: `main`
 - **Feature branches**: `enh/<description>`, `fix/<description>`,
   `maint/<description>`, `doc/<description>`
 - **Release tags**: standard semver (e.g., `1.14.4`)

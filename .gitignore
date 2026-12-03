@@ -94,3 +94,6 @@ ENV/
 *.swp
 
 _version.py
+
+# pixi environments
+.pixi/

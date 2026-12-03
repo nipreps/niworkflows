@@ -335,37 +335,6 @@ jobs:
             docker push nipreps/niworkflows:latest
             docker push nipreps/niworkflows:$CIRCLE_TAG
 
-  build_docs:
-    <<: *python_defaults
-    environment:
-      - FSLOUTPUTTYPE: NIFTI
-      - SUBJECTS_DIR: /tmp/subjects
-    steps:
-      - checkout
-      - run:
-          name: Create subjects folder
-          command: mkdir -p $SUBJECTS_DIR
-      - run:
-          name: Install Graphviz
-          command: sudo apt update && sudo apt -y install graphviz
-      - run:
-          name: Install deps
-          command: |
-            python -m pip install --no-cache-dir -U "pip>=20.3"
-            python -m pip install --no-cache-dir -r docs/requirements.txt
-            eval "$(pyenv init -)"
-      - run:
-          name: Install Niworkflows
-          command: |
-            python -m pip install .
-      - run:
-          name: Build only this commit
-          command: |
-            BRANCH=$( echo $CIRCLE_BRANCH | sed 's+/+_+g' )
-            make -C docs SPHINXOPTS="-W" BUILDDIR="$HOME/docs" OUTDIR=${CIRCLE_TAG:-$BRANCH} html
-      - store_artifacts:
-          path: ~/docs
-
 workflows:
   version: 2
   build_test_deploy:
@@ -411,7 +380,6 @@ workflows:
           requires:
             - test_pytest
             - test_package
-            - build_docs
           filters:
             branches:
               ignore: /.*/
@@ -426,15 +394,5 @@ workflows:
           filters:
             branches:
               ignore: /.*/
-            tags:
-              only: /.*/
-
-      - build_docs:
-          filters:
-            branches:
-              ignore:
-                - /tests?\/.*/
-                - /ds005\/.*/
-                - /ds054\/.*/
             tags:
               only: /.*/

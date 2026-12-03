@@ -5,8 +5,8 @@ NeuroImaging workflows (NiWorkflows): robust processing tools for MRI data
   :target: https://circleci.com/gh/nipreps/niworkflows/tree/main
   :alt: CI status
 
-.. image:: https://github.com/nipreps/niworkflows/actions/workflows/tox.yml/badge.svg
-  :target: https://github.com/nipreps/niworkflows/actions/workflows/tox.yml
+.. image:: https://github.com/nipreps/niworkflows/actions/workflows/test.yml/badge.svg
+  :target: https://github.com/nipreps/niworkflows/actions/workflows/test.yml
   :alt: GitHub Actions
 
 .. image:: https://codecov.io/gh/nipreps/niworkflows/branch/main/graph/badge.svg
