@@ -20,9 +20,6 @@ jobs:
   get_data:
     if: github.repository == 'nipreps/niworkflows'
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        shell: bash -l {0}
     steps:
     - name: Create test data directory
       run: mkdir -p $HOME/.cache/stanford-crn
@@ -35,20 +32,11 @@ jobs:
         restore-keys: |
           data-v0-${{ github.ref_name }}-
           data-v0-
-    - name: Setup conda
-      uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
-      with:
-        auto-activate-base: true
-        activate-environment: ""
-    - name: Verify environment
-      run: |
-        conda info
-        which python
+    - name: Install the latest version of uv
+      uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
     - name: Install datalad
       run: |
-        python -m pip install datalad-installer
-        datalad-installer --sudo ok git-annex
-        python -m pip install datalad datalad-osf
+        uv tool install --with-executables-from=git-annex,datalad-osf,datalad-next datalad
         datalad wtf
     - name: Pacify git
       run: |
