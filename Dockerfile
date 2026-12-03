@@ -26,14 +26,28 @@
 ARG BASE_IMAGE=ubuntu:jammy-20240125
 
 #
-# Build wheel
+# Build the pixi environment
 #
-FROM python:slim AS src
-RUN pip install build
+FROM ghcr.io/prefix-dev/pixi:0.85.0 AS build
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends git
-COPY . /src
-RUN python -m build /src
+    apt-get install -y --no-install-recommends \
+                    ca-certificates \
+                    git && \
+    apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+# Run post-link scripts during install, but use global to keep out of source tree
+RUN pixi config set --global run-post-link-scripts insecure
+
+# Install dependencies before the package itself to leverage caching
+RUN mkdir /app
+COPY pixi.lock pyproject.toml /app/
+WORKDIR /app
+RUN --mount=type=cache,target=/root/.cache/rattler pixi install -e dev --frozen --skip niworkflows
+# Note that PATH gets hard-coded. Remove it and re-apply in final image
+RUN pixi shell-hook -e dev --as-is | grep -v PATH > /shell-hook.sh
+
+# Finally, install the package (editable, with .git so hatch-vcs finds the version)
+COPY . /app
+RUN --mount=type=cache,target=/root/.cache/rattler pixi install -e dev --frozen
 
 #
 # Download stages
@@ -78,27 +92,6 @@ RUN mkdir -p /opt/afni-latest \
         -name "3dUnifize" -or \
         -name "3dAutomask" -or \
         -name "3dvolreg" \) -delete
-
-# Micromamba
-FROM downloader as micromamba
-
-# Install a C compiler to build extensions when needed.
-# traits<6.4 wheels are not available for Python 3.11+, but build easily.
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends build-essential && \
-    apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-
-WORKDIR /
-# Bump the date to current to force update micromamba
-RUN echo "2024.03.08"
-RUN curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba
-
-ENV MAMBA_ROOT_PREFIX="/opt/conda"
-COPY env.yml /tmp/env.yml
-COPY requirements.txt /tmp/requirements.txt
-WORKDIR /tmp
-RUN micromamba create -y -f /tmp/env.yml && \
-    micromamba clean -y -a
 
 #
 # Main stage
@@ -189,15 +182,12 @@ WORKDIR /home/niworkflows
 ENV HOME="/home/niworkflows" \
     LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
 
-COPY --from=micromamba /bin/micromamba /bin/micromamba
-COPY --from=micromamba /opt/conda/envs/niworkflows /opt/conda/envs/niworkflows
-
-ENV MAMBA_ROOT_PREFIX="/opt/conda"
-RUN micromamba shell init -s bash && \
-    echo "micromamba activate niworkflows" >> $HOME/.bashrc
-ENV PATH="/opt/conda/envs/niworkflows/bin:$PATH" \
-    CPATH="/opt/conda/envs/niworkflows/include:$CPATH" \
-    LD_LIBRARY_PATH="/opt/conda/envs/niworkflows/lib:$LD_LIBRARY_PATH"
+COPY --from=build /app/.pixi/envs/dev /app/.pixi/envs/dev
+# The editable install maps niworkflows to /app/niworkflows
+COPY --from=build /app/niworkflows /app/niworkflows
+COPY --from=build /shell-hook.sh /shell-hook.sh
+RUN cat /shell-hook.sh >> $HOME/.bashrc
+ENV PATH="/app/.pixi/envs/dev/bin:$PATH"
 
 COPY docker/fetch_templates.py /tmp/fetch_templates.py
 RUN python /tmp/fetch_templates.py && \
@@ -209,7 +199,7 @@ RUN python /tmp/fetch_templates.py && \
 ENV LANG="C.UTF-8" \
     LC_ALL="C.UTF-8" \
     PYTHONNOUSERSITE=1 \
-    FSLDIR="/opt/conda/envs/fmriprep" \
+    FSLDIR="/app/.pixi/envs/dev" \
     FSLOUTPUTTYPE="NIFTI_GZ" \
     FSLMULTIFILEQUIT="TRUE" \
     FSLLOCKDIR="" \
@@ -222,10 +212,6 @@ ENV LANG="C.UTF-8" \
 ENV MKL_NUM_THREADS=1 \
     OMP_NUM_THREADS=1
 
-# Installing niworkflows
-COPY --from=src /src/dist/*.whl .
-RUN pip install --no-cache-dir $( ls *.whl )[all]
-
 COPY docker/files/nipype.cfg /home/niworkflows/.nipype/nipype.cfg
 
 # Cleanup and ensure perms.
@@ -237,6 +223,7 @@ RUN rm -rf $HOME/.npm $HOME/.conda $HOME/.empty && \
 WORKDIR /tmp
 ARG BUILD_DATE
 ARG VCS_REF
+ARG VERSION
 LABEL org.label-schema.build-date=$BUILD_DATE \
       org.label-schema.name="niworkflows" \
       org.label-schema.description="niworkflows - NeuroImaging workflows" \
