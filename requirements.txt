@@ -13,7 +13,7 @@ bids-validator==1.14.7.post0
     # via pybids
 bidsschematools==1.0.3
     # via bids-validator
-certifi==2025.1.31
+certifi==2026.10.18
     # via requests
 charset-normalizer==3.4.1
     # via requests
