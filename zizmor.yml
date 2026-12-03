@@ -1,0 +1,6 @@
+rules:
+  # pixi-lock-push.yml runs on workflow_run but executes no PR code, and
+  # validates its artifact before pushing it.
+  dangerous-triggers:
+    ignore:
+      - pixi-lock-push.yml
