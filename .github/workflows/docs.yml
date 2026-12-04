@@ -20,7 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Determine current branch/tag name
@@ -68,12 +67,13 @@ jobs:
     concurrency:
       group: gh-pages
       cancel-in-progress: false
+    permissions:
+      contents: write
     env:
       CURBRANCH: ${{ needs.build.outputs.curbranch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: # zizmor: ignore[artipacked] git push needs the deploy key; no artifacts uploaded
-          ssh-key: ${{ secrets.NIPREPS_DEPLOY }}
           fetch-depth: 0
 
       - name: Set up git author
