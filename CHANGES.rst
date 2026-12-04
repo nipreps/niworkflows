@@ -146,7 +146,7 @@ This release adjusts the build process to reduce the size of the installed packa
 =====================
 Patch release in the 1.13.x series.
 
-This release adds the ``niworkflows.engine.splicer`` module, to facilitate sugery on workflows.
+This release adds the ``niworkflows.engine.splicer`` module, to facilitate surgery on workflows.
 
 * FIX: Allow passing arguments through tag decorator (#939)
 * ENH: Workflow splicer module (#938)
@@ -1554,7 +1554,7 @@ With thanks to @mgxd for the new atlas.
   used with the nonlinear-asym-09c template for the carpetplot
 * Add headmask and normalize tpms in mni_icbm152_nlin_asym_09c
 * Update MNI ICBM152 templates (linear and nonlinear-asym)
-* Add MNI152 2009c nonlinear-symetric template (LAS)
+* Add MNI152 2009c nonlinear-symmetric template (LAS)
 * Add MNI152 nonlinear-symmetric template
 * Add MNI EPI template and parcellation
 * Switch data downloads from GDrive to OSF
