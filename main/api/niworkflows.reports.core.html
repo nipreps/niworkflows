@@ -5,8 +5,8 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="niworkflows.utils package" href="niworkflows.utils.html"><link rel="prev" title="niworkflows.reports package" href="niworkflows.reports.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.reports.core module - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.reports.core module - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,14 +183,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -334,26 +334,26 @@
 <p>Generalizes report generation across BIDS-Apps</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.reports.core.Element">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Element</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Element"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Element" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Element</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Element"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Element" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Just a basic component of a report</p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.reports.core.Report">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_uuid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'report.html'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">packagename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reportlets_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Report" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_uuid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'report.html'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">packagename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reportlets_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Report" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>The full report object. This object maintains a BIDSLayout to index
 all reportlets.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">robj</span> <span class="o">=</span> <span class="n">Report</span><span class="p">(</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;madeoutuuid&#39;</span><span class="p">,</span> <span class="n">subject_id</span><span class="o">=</span><span class="s1">&#39;01&#39;</span><span class="p">,</span> <span class="n">packagename</span><span class="o">=</span><span class="s1">&#39;fmriprep&#39;</span><span class="p">,</span>
-<span class="gp">... </span>              <span class="n">reportlets_dir</span><span class="o">=</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">&#39;work&#39;</span> <span class="o">/</span> <span class="s1">&#39;reportlets&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">robj</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">subject</span><span class="o">=</span><span class="s1">&#39;01&#39;</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;reconall&#39;</span><span class="p">)</span>  
-<span class="go">[&lt;BIDSFile filename=&#39;.../figures/sub-01_desc-reconall_T1w.svg&#39;&gt;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">robj</span> <span class="o">=</span> <span class="n">Report</span><span class="p">(</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">'out'</span><span class="p">,</span> <span class="s1">'madeoutuuid'</span><span class="p">,</span> <span class="n">subject_id</span><span class="o">=</span><span class="s1">'01'</span><span class="p">,</span> <span class="n">packagename</span><span class="o">=</span><span class="s1">'fmriprep'</span><span class="p">,</span>
+<span class="gp">... </span>              <span class="n">reportlets_dir</span><span class="o">=</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">'work'</span> <span class="o">/</span> <span class="s1">'reportlets'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">robj</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">subject</span><span class="o">=</span><span class="s1">'01'</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'reconall'</span><span class="p">)</span>
+<span class="go">[&lt;BIDSFile filename='.../figures/sub-01_desc-reconall_T1w.svg'&gt;]</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">robj</span><span class="o">.</span><span class="n">generate_report</span><span class="p">()</span>
 <span class="go">0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">((</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">&#39;out&#39;</span> <span class="o">/</span> <span class="s1">&#39;fmriprep&#39;</span> <span class="o">/</span> <span class="s1">&#39;sub-01.html&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">((</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">'out'</span> <span class="o">/</span> <span class="s1">'fmriprep'</span> <span class="o">/</span> <span class="s1">'sub-01.html'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
 <span class="go">36713</span>
 </pre></div>
 </div>
@@ -379,48 +379,48 @@ all reportlets.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.reports.core.Reportlet">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Reportlet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Reportlet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Reportlet" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Reportlet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Reportlet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Reportlet" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#niworkflows.reports.core.Element" title="niworkflows.reports.core.Element"><code class="xref py py-class docutils literal notranslate"><span class="pre">Element</span></code></a></p>
 <p>A reportlet has title, description and a list of components with either an
 HTML fragment or a path to an SVG file, and possibly a caption. This is a
 factory class to generate Reportlets reusing the layout from a <code class="docutils literal notranslate"><span class="pre">Report</span></code>
 object.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bl</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">subject</span><span class="o">=</span><span class="s1">&#39;01&#39;</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;reconall&#39;</span><span class="p">)</span> 
-<span class="go">[&lt;BIDSFile filename=&#39;.../fmriprep/sub-01/figures/sub-01_desc-reconall_T1w.svg&#39;&gt;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bl</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">subject</span><span class="o">=</span><span class="s1">'01'</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'reconall'</span><span class="p">)</span>
+<span class="go">[&lt;BIDSFile filename='.../fmriprep/sub-01/figures/sub-01_desc-reconall_T1w.svg'&gt;]</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">bl</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">subject</span><span class="o">=</span><span class="s1">&#39;01&#39;</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s1">&#39;.*&#39;</span><span class="p">,</span> <span class="n">regex_search</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">bl</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">subject</span><span class="o">=</span><span class="s1">'01'</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s1">'.*'</span><span class="p">,</span> <span class="n">regex_search</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="go">2</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">Reportlet</span><span class="p">(</span><span class="n">bl</span><span class="p">,</span> <span class="n">out_figs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span>
-<span class="gp">... </span>    <span class="s1">&#39;title&#39;</span><span class="p">:</span> <span class="s1">&#39;Some Title&#39;</span><span class="p">,</span> <span class="s1">&#39;bids&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;datatype&#39;</span><span class="p">:</span> <span class="s1">&#39;figures&#39;</span><span class="p">,</span> <span class="s1">&#39;desc&#39;</span><span class="p">:</span> <span class="s1">&#39;reconall&#39;</span><span class="p">},</span>
-<span class="gp">... </span>    <span class="s1">&#39;description&#39;</span><span class="p">:</span> <span class="s1">&#39;Some description&#39;</span><span class="p">})</span>
+<span class="gp">... </span>    <span class="s1">'title'</span><span class="p">:</span> <span class="s1">'Some Title'</span><span class="p">,</span> <span class="s1">'bids'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'datatype'</span><span class="p">:</span> <span class="s1">'figures'</span><span class="p">,</span> <span class="s1">'desc'</span><span class="p">:</span> <span class="s1">'reconall'</span><span class="p">},</span>
+<span class="gp">... </span>    <span class="s1">'description'</span><span class="p">:</span> <span class="s1">'Some description'</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;datatype-figures_desc-reconall&#39;</span>
+<span class="go">'datatype-figures_desc-reconall'</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&lt;img&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'&lt;img'</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">Reportlet</span><span class="p">(</span><span class="n">bl</span><span class="p">,</span> <span class="n">out_figs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span>
-<span class="gp">... </span>    <span class="s1">&#39;title&#39;</span><span class="p">:</span> <span class="s1">&#39;Some Title&#39;</span><span class="p">,</span> <span class="s1">&#39;bids&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;datatype&#39;</span><span class="p">:</span> <span class="s1">&#39;figures&#39;</span><span class="p">,</span> <span class="s1">&#39;desc&#39;</span><span class="p">:</span> <span class="s1">&#39;reconall&#39;</span><span class="p">},</span>
-<span class="gp">... </span>    <span class="s1">&#39;description&#39;</span><span class="p">:</span> <span class="s1">&#39;Some description&#39;</span><span class="p">,</span> <span class="s1">&#39;static&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+<span class="gp">... </span>    <span class="s1">'title'</span><span class="p">:</span> <span class="s1">'Some Title'</span><span class="p">,</span> <span class="s1">'bids'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'datatype'</span><span class="p">:</span> <span class="s1">'figures'</span><span class="p">,</span> <span class="s1">'desc'</span><span class="p">:</span> <span class="s1">'reconall'</span><span class="p">},</span>
+<span class="gp">... </span>    <span class="s1">'description'</span><span class="p">:</span> <span class="s1">'Some description'</span><span class="p">,</span> <span class="s1">'static'</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;datatype-figures_desc-reconall&#39;</span>
+<span class="go">'datatype-figures_desc-reconall'</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&lt;object&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'&lt;object'</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">Reportlet</span><span class="p">(</span><span class="n">bl</span><span class="p">,</span> <span class="n">out_figs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span>
-<span class="gp">... </span>    <span class="s1">&#39;title&#39;</span><span class="p">:</span> <span class="s1">&#39;Some Title&#39;</span><span class="p">,</span> <span class="s1">&#39;bids&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;datatype&#39;</span><span class="p">:</span> <span class="s1">&#39;figures&#39;</span><span class="p">,</span> <span class="s1">&#39;desc&#39;</span><span class="p">:</span> <span class="s1">&#39;summary&#39;</span><span class="p">},</span>
-<span class="gp">... </span>    <span class="s1">&#39;description&#39;</span><span class="p">:</span> <span class="s1">&#39;Some description&#39;</span><span class="p">})</span>
+<span class="gp">... </span>    <span class="s1">'title'</span><span class="p">:</span> <span class="s1">'Some Title'</span><span class="p">,</span> <span class="s1">'bids'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'datatype'</span><span class="p">:</span> <span class="s1">'figures'</span><span class="p">,</span> <span class="s1">'desc'</span><span class="p">:</span> <span class="s1">'summary'</span><span class="p">},</span>
+<span class="gp">... </span>    <span class="s1">'description'</span><span class="p">:</span> <span class="s1">'Some description'</span><span class="p">})</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&lt;h3&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'&lt;h3'</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -429,21 +429,21 @@ object.</p>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">Reportlet</span><span class="p">(</span><span class="n">bl</span><span class="p">,</span> <span class="n">out_figs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span>
-<span class="gp">... </span>    <span class="s1">&#39;title&#39;</span><span class="p">:</span> <span class="s1">&#39;Some Title&#39;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s1">&#39;bids&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;datatype&#39;</span><span class="p">:</span> <span class="s1">&#39;figures&#39;</span><span class="p">,</span> <span class="s1">&#39;space&#39;</span><span class="p">:</span> <span class="s1">&#39;.*&#39;</span><span class="p">,</span> <span class="s1">&#39;regex_search&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-<span class="gp">... </span>    <span class="s1">&#39;caption&#39;</span><span class="p">:</span> <span class="s1">&#39;Some description </span><span class="si">{space}</span><span class="s1">&#39;</span><span class="p">})</span>
+<span class="gp">... </span>    <span class="s1">'title'</span><span class="p">:</span> <span class="s1">'Some Title'</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s1">'bids'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'datatype'</span><span class="p">:</span> <span class="s1">'figures'</span><span class="p">,</span> <span class="s1">'space'</span><span class="p">:</span> <span class="s1">'.*'</span><span class="p">,</span> <span class="s1">'regex_search'</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<span class="gp">... </span>    <span class="s1">'caption'</span><span class="p">:</span> <span class="s1">'Some description </span><span class="si">{space}</span><span class="s1">'</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
-<span class="go">&#39;Some description MNI152NLin2009cAsym&#39;</span>
+<span class="go">'Some description MNI152NLin2009cAsym'</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">components</span><span class="p">)[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
-<span class="go">&#39;Some description MNI152NLin6Asym&#39;</span>
+<span class="go">'Some description MNI152NLin6Asym'</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">Reportlet</span><span class="p">(</span><span class="n">bl</span><span class="p">,</span> <span class="n">out_figs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span>
-<span class="gp">... </span>    <span class="s1">&#39;title&#39;</span><span class="p">:</span> <span class="s1">&#39;Some Title&#39;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s1">&#39;bids&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;datatype&#39;</span><span class="p">:</span> <span class="s1">&#39;fmap&#39;</span><span class="p">,</span> <span class="s1">&#39;space&#39;</span><span class="p">:</span> <span class="s1">&#39;.*&#39;</span><span class="p">,</span> <span class="s1">&#39;regex_search&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-<span class="gp">... </span>    <span class="s1">&#39;caption&#39;</span><span class="p">:</span> <span class="s1">&#39;Some description </span><span class="si">{space}</span><span class="s1">&#39;</span><span class="p">})</span>
+<span class="gp">... </span>    <span class="s1">'title'</span><span class="p">:</span> <span class="s1">'Some Title'</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s1">'bids'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'datatype'</span><span class="p">:</span> <span class="s1">'fmap'</span><span class="p">,</span> <span class="s1">'space'</span><span class="p">:</span> <span class="s1">'.*'</span><span class="p">,</span> <span class="s1">'regex_search'</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<span class="gp">... </span>    <span class="s1">'caption'</span><span class="p">:</span> <span class="s1">'Some description </span><span class="si">{space}</span><span class="s1">'</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">is_empty</span><span class="p">()</span>
 <span class="go">True</span>
 </pre></div>
@@ -457,12 +457,12 @@ object.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.reports.core.Smallest">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Smallest</span></span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Smallest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Smallest" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">Smallest</span></span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#Smallest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.Smallest" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>An object that always evaluates smaller than anything else, for sorting</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Smallest</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">1</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Smallest</span><span class="p">()</span> <span class="o">&lt;</span> <span class="s2">&quot;epsilon&quot;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Smallest</span><span class="p">()</span> <span class="o">&lt;</span> <span class="s2">"epsilon"</span>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Smallest</span><span class="p">())</span>
 <span class="go">[None, 1, 2]</span>
@@ -472,7 +472,7 @@ object.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.reports.core.SubReport">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">SubReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isnested</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reportlets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#SubReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.SubReport" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">SubReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isnested</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reportlets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#SubReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.SubReport" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#niworkflows.reports.core.Element" title="niworkflows.reports.core.Element"><code class="xref py py-class docutils literal notranslate"><span class="pre">Element</span></code></a></p>
 <p>SubReports are sections within a Report.</p>
 </dd></dl>
@@ -487,8 +487,8 @@ object.</p>
 <dt class="sig sig-object py" id="niworkflows.reports.core.run_reports">
 <span class="sig-prename descclassname"><span class="pre">niworkflows.reports.core.</span></span><span class="sig-name descname"><span class="pre">run_reports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject_label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_uuid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reportlets_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">packagename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/reports/core.html#run_reports"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.reports.core.run_reports" title="Link to this definition">¶</a></dt>
 <dd><p>Run the reports.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">run_reports</span><span class="p">(</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;01&#39;</span><span class="p">,</span> <span class="s1">&#39;madeoutuuid&#39;</span><span class="p">,</span> <span class="n">packagename</span><span class="o">=</span><span class="s1">&#39;fmriprep&#39;</span><span class="p">,</span>
-<span class="gp">... </span>            <span class="n">reportlets_dir</span><span class="o">=</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">&#39;work&#39;</span> <span class="o">/</span> <span class="s1">&#39;reportlets&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">run_reports</span><span class="p">(</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">'out'</span><span class="p">,</span> <span class="s1">'01'</span><span class="p">,</span> <span class="s1">'madeoutuuid'</span><span class="p">,</span> <span class="n">packagename</span><span class="o">=</span><span class="s1">'fmriprep'</span><span class="p">,</span>
+<span class="gp">... </span>            <span class="n">reportlets_dir</span><span class="o">=</span><span class="n">testdir</span> <span class="o">/</span> <span class="s1">'work'</span> <span class="o">/</span> <span class="s1">'reportlets'</span><span class="p">)</span>
 <span class="go">0</span>
 </pre></div>
 </div>
@@ -578,9 +578,9 @@ object.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/js/version-switch.js?v=84132a83"></script>
     </body>

@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.viz.utils - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.viz.utils - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Helper tools for visualization purposes.&quot;&quot;&quot;</span>
+<span class="sd">"""Helper tools for visualization purposes."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -362,37 +362,37 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">NIWORKFLOWS_LOG</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..utils.images</span><span class="w"> </span><span class="kn">import</span> <span class="n">rotate_affine</span><span class="p">,</span> <span class="n">rotation2canonical</span>
 
-<span class="n">SVGNS</span> <span class="o">=</span> <span class="s1">&#39;http://www.w3.org/2000/svg&#39;</span>
+<span class="n">SVGNS</span> <span class="o">=</span> <span class="s1">'http://www.w3.org/2000/svg'</span>
 
 
 <div class="viewcode-block" id="robust_set_limits">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.utils.html#niworkflows.viz.utils.robust_set_limits">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">robust_set_limits</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">plot_params</span><span class="p">,</span> <span class="n">percentiles</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mf">99.8</span><span class="p">)):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Set (vmax, vmin) based on percentiles of the data.&quot;&quot;&quot;</span>
-    <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;vmin&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;vmin&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">percentiles</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-    <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;vmax&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;vmax&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">percentiles</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+<span class="w">    </span><span class="sd">"""Set (vmax, vmin) based on percentiles of the data."""</span>
+    <span class="n">plot_params</span><span class="p">[</span><span class="s1">'vmin'</span><span class="p">]</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'vmin'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">percentiles</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">plot_params</span><span class="p">[</span><span class="s1">'vmax'</span><span class="p">]</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'vmax'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">percentiles</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
     <span class="k">return</span> <span class="n">plot_params</span></div>
 
 
 
 <div class="viewcode-block" id="svg_compress">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.utils.html#niworkflows.viz.utils.svg_compress">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">svg_compress</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate a blob SVG from a matplotlib figure, may perform compression.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">svg_compress</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Generate a blob SVG from a matplotlib figure, may perform compression."""</span>
     <span class="c1"># Check availability of svgo and cwebp</span>
-    <span class="n">has_compress</span> <span class="o">=</span> <span class="nb">all</span><span class="p">((</span><span class="n">which</span><span class="p">(</span><span class="s1">&#39;svgo&#39;</span><span class="p">),</span> <span class="n">which</span><span class="p">(</span><span class="s1">&#39;cwebp&#39;</span><span class="p">)))</span>
+    <span class="n">has_compress</span> <span class="o">=</span> <span class="nb">all</span><span class="p">((</span><span class="n">which</span><span class="p">(</span><span class="s1">'svgo'</span><span class="p">),</span> <span class="n">which</span><span class="p">(</span><span class="s1">'cwebp'</span><span class="p">)))</span>
     <span class="k">if</span> <span class="n">compress</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">has_compress</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">&#39;Compression is required, but svgo or cwebp are not installed&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Compression is required, but svgo or cwebp are not installed'</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">compress</span> <span class="o">=</span> <span class="p">(</span><span class="n">compress</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">or</span> <span class="n">compress</span> <span class="o">==</span> <span class="s1">&#39;auto&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">has_compress</span>
+        <span class="n">compress</span> <span class="o">=</span> <span class="p">(</span><span class="n">compress</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">or</span> <span class="n">compress</span> <span class="o">==</span> <span class="s1">'auto'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">has_compress</span>
 
     <span class="c1"># Compress the SVG file using SVGO</span>
     <span class="k">if</span> <span class="n">compress</span><span class="p">:</span>
-        <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;svgo -i - -o - -q -p 3 --pretty&#39;</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s1">'svgo -i - -o - -q -p 3 --pretty'</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">pout</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>  <span class="c1"># noqa: S602</span>
                 <span class="n">cmd</span><span class="p">,</span>
-                <span class="nb">input</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">),</span>
+                <span class="nb">input</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">),</span>
                 <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span>
                 <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -404,27 +404,27 @@
             <span class="k">if</span> <span class="n">compress</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">errno</span> <span class="o">==</span> <span class="n">ENOENT</span><span class="p">:</span>
                 <span class="k">raise</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">image</span> <span class="o">=</span> <span class="n">pout</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+            <span class="n">image</span> <span class="o">=</span> <span class="n">pout</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span>
 
     <span class="c1"># Convert all of the rasters inside the SVG file with 80% compressed WEBP</span>
     <span class="k">if</span> <span class="n">compress</span><span class="p">:</span>
         <span class="n">new_lines</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">with</span> <span class="n">StringIO</span><span class="p">(</span><span class="n">image</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fp</span><span class="p">:</span>
-                <span class="k">if</span> <span class="s1">&#39;image/png&#39;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+                <span class="k">if</span> <span class="s1">'image/png'</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                     <span class="n">tmp_lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span><span class="p">]</span>
-                    <span class="k">while</span> <span class="s1">&#39;/&gt;&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+                    <span class="k">while</span> <span class="s1">'/&gt;'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                         <span class="n">line</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
                         <span class="n">tmp_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
-                    <span class="n">content</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmp_lines</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;,  &#39;</span><span class="p">,</span> <span class="s1">&#39;,&#39;</span><span class="p">)</span>
+                    <span class="n">content</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmp_lines</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">',  '</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span>
 
-                    <span class="n">left</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;base64,&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39;base64,&#39;</span>
-                    <span class="n">left</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;image/png&#39;</span><span class="p">,</span> <span class="s1">&#39;image/webp&#39;</span><span class="p">)</span>
-                    <span class="n">right</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;base64,&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
-                    <span class="n">png_b64</span> <span class="o">=</span> <span class="n">right</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-                    <span class="n">right</span> <span class="o">=</span> <span class="s1">&#39;&quot;&#39;</span> <span class="o">+</span> <span class="s1">&#39;&quot;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">right</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:])</span>
+                    <span class="n">left</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'base64,'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'base64,'</span>
+                    <span class="n">left</span> <span class="o">=</span> <span class="n">left</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'image/png'</span><span class="p">,</span> <span class="s1">'image/webp'</span><span class="p">)</span>
+                    <span class="n">right</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'base64,'</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+                    <span class="n">png_b64</span> <span class="o">=</span> <span class="n">right</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="n">right</span> <span class="o">=</span> <span class="s1">'"'</span> <span class="o">+</span> <span class="s1">'"'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">right</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)[</span><span class="mi">1</span><span class="p">:])</span>
 
-                    <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;cwebp -quiet -noalpha -q 80 -o - -- -&#39;</span>
+                    <span class="n">cmd</span> <span class="o">=</span> <span class="s1">'cwebp -quiet -noalpha -q 80 -o - -- -'</span>
                     <span class="n">pout</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>  <span class="c1"># noqa: S602</span>
                         <span class="n">cmd</span><span class="p">,</span>
                         <span class="nb">input</span><span class="o">=</span><span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">png_b64</span><span class="p">),</span>
@@ -433,7 +433,7 @@
                         <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                         <span class="n">close_fds</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                     <span class="p">)</span><span class="o">.</span><span class="n">stdout</span>
-                    <span class="n">webpimg</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">pout</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+                    <span class="n">webpimg</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">pout</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span>
                     <span class="n">new_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">webpimg</span> <span class="o">+</span> <span class="n">right</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">new_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
@@ -443,24 +443,24 @@
 
     <span class="n">svg_start</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
-        <span class="k">if</span> <span class="s1">&#39;&lt;svg &#39;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s1">'&lt;svg '</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
             <span class="n">svg_start</span> <span class="o">=</span> <span class="n">i</span>
             <span class="k">continue</span>
 
     <span class="n">image_svg</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">svg_start</span><span class="p">:]</span>  <span class="c1"># strip out extra DOCTYPE, etc headers</span>
-    <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_svg</span><span class="p">)</span>  <span class="c1"># straight up giant string</span></div>
+    <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_svg</span><span class="p">)</span>  <span class="c1"># straight up giant string</span></div>
 
 
 
 <div class="viewcode-block" id="svg2str">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.utils.html#niworkflows.viz.utils.svg2str">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">svg2str</span><span class="p">(</span><span class="n">display_object</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Serialize a nilearn display object to string.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Serialize a nilearn display object to string."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">StringIO</span>
 
     <span class="n">image_buf</span> <span class="o">=</span> <span class="n">StringIO</span><span class="p">()</span>
     <span class="n">display_object</span><span class="o">.</span><span class="n">frame_axes</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span>
-        <span class="n">image_buf</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">dpi</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;svg&#39;</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;k&#39;</span>
+        <span class="n">image_buf</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">dpi</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'svg'</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'k'</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">image_buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span></div>
 
@@ -468,22 +468,22 @@
 
 <div class="viewcode-block" id="extract_svg">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.utils.html#niworkflows.viz.utils.extract_svg">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">extract_svg</span><span class="p">(</span><span class="n">display_object</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove the preamble of the svg files generated with nilearn.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_svg</span><span class="p">(</span><span class="n">display_object</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Remove the preamble of the svg files generated with nilearn."""</span>
     <span class="n">image_svg</span> <span class="o">=</span> <span class="n">svg2str</span><span class="p">(</span><span class="n">display_object</span><span class="p">,</span> <span class="n">dpi</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">compress</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">or</span> <span class="n">compress</span> <span class="o">==</span> <span class="s1">&#39;auto&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">compress</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">or</span> <span class="n">compress</span> <span class="o">==</span> <span class="s1">'auto'</span><span class="p">:</span>
         <span class="n">image_svg</span> <span class="o">=</span> <span class="n">svg_compress</span><span class="p">(</span><span class="n">image_svg</span><span class="p">,</span> <span class="n">compress</span><span class="p">)</span>
-    <span class="n">image_svg</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39; height=&quot;[0-9]+[a-z]*&quot;&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">image_svg</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">image_svg</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39; width=&quot;[0-9]+[a-z]*&quot;&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">image_svg</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">image_svg</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">' height="[0-9]+[a-z]*"'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">image_svg</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">image_svg</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">' width="[0-9]+[a-z]*"'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">image_svg</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">image_svg</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span>
-        <span class="sa">r</span><span class="s1">&#39; viewBox&#39;</span><span class="p">,</span> <span class="s1">&#39; preseveAspectRation=&quot;xMidYMid meet&quot; viewBox&#39;</span><span class="p">,</span> <span class="n">image_svg</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+        <span class="sa">r</span><span class="s1">' viewBox'</span><span class="p">,</span> <span class="s1">' preseveAspectRation="xMidYMid meet" viewBox'</span><span class="p">,</span> <span class="n">image_svg</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
     <span class="p">)</span>
-    <span class="n">start_tag</span> <span class="o">=</span> <span class="s1">&#39;&lt;svg &#39;</span>
+    <span class="n">start_tag</span> <span class="o">=</span> <span class="s1">'&lt;svg '</span>
     <span class="n">start_idx</span> <span class="o">=</span> <span class="n">image_svg</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">start_tag</span><span class="p">)</span>
-    <span class="n">end_tag</span> <span class="o">=</span> <span class="s1">&#39;&lt;/svg&gt;&#39;</span>
+    <span class="n">end_tag</span> <span class="o">=</span> <span class="s1">'&lt;/svg&gt;'</span>
     <span class="n">end_idx</span> <span class="o">=</span> <span class="n">image_svg</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="n">end_tag</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">start_idx</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">or</span> <span class="n">end_idx</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
-        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;svg tags not found in extract_svg&#39;</span><span class="p">)</span>
+        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'svg tags not found in extract_svg'</span><span class="p">)</span>
     <span class="c1"># rfind gives the start index of the substr. We want this substr</span>
     <span class="c1"># included in our return value so we add its length to the index.</span>
     <span class="n">end_idx</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">end_tag</span><span class="p">)</span>
@@ -494,7 +494,7 @@
 <div class="viewcode-block" id="cuts_from_bbox">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.utils.html#niworkflows.viz.utils.cuts_from_bbox">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cuts_from_bbox</span><span class="p">(</span><span class="n">mask_nii</span><span class="p">,</span> <span class="n">cuts</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find equi-spaced cuts for presenting images.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Find equi-spaced cuts for presenting images."""</span>
     <span class="n">mask_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">mask_nii</span><span class="o">.</span><span class="n">dataobj</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
 
     <span class="c1"># First, project the number of masked voxels on each axes</span>
@@ -508,7 +508,7 @@
     <span class="c1"># then the value for ijk_counts for the projection to k (ie. ijk_counts[2])</span>
     <span class="c1"># at that element of the orthogonal axes (ijk_counts[2][10]) is</span>
     <span class="c1"># the total number of voxels in that slice (ie. Ni x Nj).</span>
-    <span class="c1"># Here we define some thresholds to consider the plane as &quot;masked&quot;</span>
+    <span class="c1"># Here we define some thresholds to consider the plane as "masked"</span>
     <span class="c1"># The thresholds vary because of the shape of the brain</span>
     <span class="c1"># I have manually found that for the axial view requiring 30%</span>
     <span class="c1"># of the slice elements to be masked drops almost empty boxes</span>
@@ -536,17 +536,17 @@
         <span class="n">vox_coords</span><span class="p">[</span><span class="n">ax</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">smin</span><span class="p">,</span> <span class="n">smax</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="n">cuts</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="n">ras_coords</span> <span class="o">=</span> <span class="n">mask_nii</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">vox_coords</span><span class="p">)[:</span><span class="mi">3</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
-    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">ras_coords</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)}</span></div>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">ras_coords</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)}</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_3d_in_file</span><span class="p">(</span><span class="n">in_file</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;if self.inputs.in_file is 3d, return it.</span>
+<span class="w">    </span><span class="sd">"""if self.inputs.in_file is 3d, return it.</span>
 <span class="sd">    if 4d, pick an arbitrary volume and return that.</span>
 
 <span class="sd">    if in_file is a list of files, return an arbitrary file from</span>
 <span class="sd">    the list, and an arbitrary volume from that file</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">image</span> <span class="k">as</span> <span class="n">nlimage</span>
 
     <span class="n">in_file</span> <span class="o">=</span> <span class="n">filemanip</span><span class="o">.</span><span class="n">filename_to_list</span><span class="p">(</span><span class="n">in_file</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -568,17 +568,17 @@
     <span class="n">bbox_nii</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">masked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">colors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">compress</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span>
+    <span class="n">compress</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span>
     <span class="o">**</span><span class="n">plot_params</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate a static mosaic with ROIs represented by their delimiting contour.</span>
 
 <span class="sd">    Plot segmentation as contours over the image (e.g. anatomical).</span>
 <span class="sd">    seg_niis should be a list of files. mask_nii helps determine the cut</span>
 <span class="sd">    coordinates. plot_params will be passed on to nilearn plot_* functions. If</span>
 <span class="sd">    seg_niis is a list of size one, it behaves as if it was plotting the mask.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">image</span> <span class="k">as</span> <span class="n">nlimage</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">svgutils.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">fromstring</span>
 
@@ -600,34 +600,34 @@
         <span class="n">bbox_nii</span> <span class="o">=</span> <span class="n">nlimage</span><span class="o">.</span><span class="n">threshold_img</span><span class="p">(</span><span class="n">bbox_nii</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">)</span>
 
     <span class="n">cuts</span> <span class="o">=</span> <span class="n">cuts_from_bbox</span><span class="p">(</span><span class="n">bbox_nii</span><span class="p">,</span> <span class="n">cuts</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
-    <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;colors&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">colors</span> <span class="ow">or</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;colors&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">plot_params</span><span class="p">[</span><span class="s1">'colors'</span><span class="p">]</span> <span class="o">=</span> <span class="n">colors</span> <span class="ow">or</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'colors'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="n">out_files</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;dimensions&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">)):</span>
-        <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;display_mode&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span>
-        <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;cut_coords&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cuts</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'dimensions'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'z'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">)):</span>
+        <span class="n">plot_params</span><span class="p">[</span><span class="s1">'display_mode'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span>
+        <span class="n">plot_params</span><span class="p">[</span><span class="s1">'cut_coords'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cuts</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
         <span class="n">svg</span> <span class="o">=</span> <span class="n">_plot_anat_with_contours</span><span class="p">(</span><span class="n">image_nii</span><span class="p">,</span> <span class="n">segs</span><span class="o">=</span><span class="n">seg_niis</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="n">compress</span><span class="p">,</span> <span class="o">**</span><span class="n">plot_params</span><span class="p">)</span>
         <span class="c1"># Find and replace the figure_1 id.</span>
-        <span class="n">svg</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;figure_1&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;segmentation-</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">uuid4</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">svg</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'figure_1'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'segmentation-</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">uuid4</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">out_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fromstring</span><span class="p">(</span><span class="n">svg</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">out_files</span></div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_plot_anat_with_contours</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">segs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">plot_params</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_plot_anat_with_contours</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">segs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="o">**</span><span class="n">plot_params</span><span class="p">):</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_anat</span>
 
     <span class="n">nsegs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">segs</span> <span class="ow">or</span> <span class="p">[])</span>
     <span class="n">plot_params</span> <span class="o">=</span> <span class="n">plot_params</span> <span class="ow">or</span> <span class="p">{}</span>
-    <span class="c1"># plot_params&#39; values can be None, however they MUST NOT</span>
+    <span class="c1"># plot_params' values can be None, however they MUST NOT</span>
     <span class="c1"># be None for colors and levels from this point on.</span>
-    <span class="n">colors</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;colors&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
-    <span class="n">levels</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;levels&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'colors'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'levels'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
     <span class="n">missing</span> <span class="o">=</span> <span class="n">nsegs</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">missing</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># missing may be negative</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_palette</span>
 
-        <span class="n">colors</span> <span class="o">=</span> <span class="n">colors</span> <span class="o">+</span> <span class="n">color_palette</span><span class="p">(</span><span class="s1">&#39;husl&#39;</span><span class="p">,</span> <span class="n">missing</span><span class="p">)</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">colors</span> <span class="o">+</span> <span class="n">color_palette</span><span class="p">(</span><span class="s1">'husl'</span><span class="p">,</span> <span class="n">missing</span><span class="p">)</span>
 
     <span class="n">colors</span> <span class="o">=</span> <span class="p">[[</span><span class="n">c</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">]</span>
 
@@ -635,19 +635,19 @@
         <span class="n">levels</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">0.5</span><span class="p">]]</span> <span class="o">*</span> <span class="n">nsegs</span>
 
     <span class="c1"># nilearn 0.12.0 changed the colorbar default to True</span>
-    <span class="n">plot_params</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">&#39;colorbar&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">plot_params</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'colorbar'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
     <span class="c1"># anatomical</span>
     <span class="n">display</span> <span class="o">=</span> <span class="n">plot_anat</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="o">**</span><span class="n">plot_params</span><span class="p">)</span>
 
     <span class="c1"># remove plot_anat -specific parameters</span>
-    <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;display_mode&#39;</span><span class="p">)</span>
-    <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;cut_coords&#39;</span><span class="p">)</span>
-    <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;colorbar&#39;</span><span class="p">)</span>
+    <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'display_mode'</span><span class="p">)</span>
+    <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'cut_coords'</span><span class="p">)</span>
+    <span class="n">plot_params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'colorbar'</span><span class="p">)</span>
 
-    <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;linewidths&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">plot_params</span><span class="p">[</span><span class="s1">'linewidths'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nsegs</span><span class="p">)):</span>
-        <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;colors&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">plot_params</span><span class="p">[</span><span class="s1">'colors'</span><span class="p">]</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
         <span class="n">display</span><span class="o">.</span><span class="n">add_contours</span><span class="p">(</span><span class="n">segs</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="o">**</span><span class="n">plot_params</span><span class="p">)</span>
 
     <span class="n">svg</span> <span class="o">=</span> <span class="n">extract_svg</span><span class="p">(</span><span class="n">display</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="n">compress</span><span class="p">)</span>
@@ -661,18 +661,18 @@
     <span class="n">anat_nii</span><span class="p">,</span>
     <span class="n">div_id</span><span class="p">,</span>
     <span class="n">plot_params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">),</span>
+    <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="s1">'z'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">),</span>
     <span class="n">cuts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">estimate_brightness</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">contour</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">compress</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span>
+    <span class="n">compress</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span>
     <span class="n">dismiss_affine</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Plots the foreground and background views</span>
 <span class="sd">    Default order is: axial, coronal, sagittal</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">image</span> <span class="k">as</span> <span class="n">nlimage</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_anat</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">svgutils.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">fromstring</span>
@@ -691,7 +691,7 @@
         <span class="n">plot_params</span> <span class="o">=</span> <span class="n">robust_set_limits</span><span class="p">(</span><span class="n">anat_nii</span><span class="o">.</span><span class="n">get_fdata</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">plot_params</span><span class="p">)</span>
 
     <span class="c1"># nilearn 0.12.0 changed the colorbar default to True</span>
-    <span class="n">plot_params</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">&#39;colorbar&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">plot_params</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'colorbar'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
     <span class="c1"># FreeSurfer ribbon.mgz</span>
     <span class="k">if</span> <span class="n">contour</span><span class="p">:</span>
@@ -717,27 +717,27 @@
 
     <span class="c1"># Plot each cut axis</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">mode</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">order</span><span class="p">)):</span>
-        <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;display_mode&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">mode</span>
-        <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;cut_coords&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cuts</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span>
+        <span class="n">plot_params</span><span class="p">[</span><span class="s1">'display_mode'</span><span class="p">]</span> <span class="o">=</span> <span class="n">mode</span>
+        <span class="n">plot_params</span><span class="p">[</span><span class="s1">'cut_coords'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cuts</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
+            <span class="n">plot_params</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">plot_params</span><span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">plot_params</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Generate nilearn figure</span>
         <span class="n">display</span> <span class="o">=</span> <span class="n">plot_anat</span><span class="p">(</span><span class="n">anat_nii</span><span class="p">,</span> <span class="o">**</span><span class="n">plot_params</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ribbon</span><span class="p">:</span>
-            <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;levels&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="s1">&#39;linewidths&#39;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
-            <span class="n">display</span><span class="o">.</span><span class="n">add_contours</span><span class="p">(</span><span class="n">white</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-            <span class="n">display</span><span class="o">.</span><span class="n">add_contours</span><span class="p">(</span><span class="n">pial</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'levels'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="s1">'linewidths'</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
+            <span class="n">display</span><span class="o">.</span><span class="n">add_contours</span><span class="p">(</span><span class="n">white</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'b'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="n">display</span><span class="o">.</span><span class="n">add_contours</span><span class="p">(</span><span class="n">pial</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">contour</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">display</span><span class="o">.</span><span class="n">add_contours</span><span class="p">(</span><span class="n">contour</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="n">display</span><span class="o">.</span><span class="n">add_contours</span><span class="p">(</span><span class="n">contour</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
         <span class="n">svg</span> <span class="o">=</span> <span class="n">extract_svg</span><span class="p">(</span><span class="n">display</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="n">compress</span><span class="p">)</span>
         <span class="n">display</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
         <span class="c1"># Find and replace the figure_1 id.</span>
-        <span class="n">svg</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;figure_1&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">div_id</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">uuid4</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">svg</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'figure_1'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">div_id</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">uuid4</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">out_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fromstring</span><span class="p">(</span><span class="n">svg</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">out_files</span></div>
@@ -746,10 +746,10 @@
 
 <div class="viewcode-block" id="compose_view">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.utils.html#niworkflows.viz.utils.compose_view">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">compose_view</span><span class="p">(</span><span class="n">bg_svgs</span><span class="p">,</span> <span class="n">fg_svgs</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="s1">&#39;report.svg&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compose the input svgs into one standalone svg with CSS flickering animation.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compose_view</span><span class="p">(</span><span class="n">bg_svgs</span><span class="p">,</span> <span class="n">fg_svgs</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="s1">'report.svg'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compose the input svgs into one standalone svg with CSS flickering animation."""</span>
     <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span>
-    <span class="n">out_file</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_compose_view</span><span class="p">(</span><span class="n">bg_svgs</span><span class="p">,</span> <span class="n">fg_svgs</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="n">ref</span><span class="p">)))</span>
+    <span class="n">out_file</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_compose_view</span><span class="p">(</span><span class="n">bg_svgs</span><span class="p">,</span> <span class="n">fg_svgs</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="n">ref</span><span class="p">)))</span>
     <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span></div>
 
 
@@ -768,7 +768,7 @@
     <span class="c1"># Query the size of each</span>
     <span class="n">sizes</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">svgs</span><span class="p">:</span>
-        <span class="n">viewbox</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;viewBox&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)]</span>
+        <span class="n">viewbox</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'viewBox'</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">' '</span><span class="p">)]</span>
         <span class="n">width</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">viewbox</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
         <span class="n">height</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">viewbox</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
         <span class="n">sizes</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">))</span>
@@ -783,7 +783,7 @@
 
     <span class="c1"># Compose the views panel: total size is the width of</span>
     <span class="c1"># any element (used the first here) and the sum of heights</span>
-    <span class="n">fig</span> <span class="o">=</span> <span class="n">SVGFigure</span><span class="p">(</span><span class="n">Unit</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s1">px&#39;</span><span class="p">),</span> <span class="n">Unit</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">heights</span><span class="p">[:</span><span class="n">nsvgs</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s1">px&#39;</span><span class="p">))</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">SVGFigure</span><span class="p">(</span><span class="n">Unit</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s1">px'</span><span class="p">),</span> <span class="n">Unit</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">heights</span><span class="p">[:</span><span class="n">nsvgs</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s1">px'</span><span class="p">))</span>
 
     <span class="n">yoffset</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">roots</span><span class="p">):</span>
@@ -796,36 +796,36 @@
     <span class="c1"># Group background and foreground panels in two groups</span>
     <span class="k">if</span> <span class="n">fg_svgs</span><span class="p">:</span>
         <span class="n">newroots</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">GroupElement</span><span class="p">(</span><span class="n">roots</span><span class="p">[:</span><span class="n">nsvgs</span><span class="p">],</span> <span class="p">{</span><span class="s1">&#39;class&#39;</span><span class="p">:</span> <span class="s1">&#39;background-svg&#39;</span><span class="p">}),</span>
-            <span class="n">GroupElement</span><span class="p">(</span><span class="n">roots</span><span class="p">[</span><span class="n">nsvgs</span><span class="p">:],</span> <span class="p">{</span><span class="s1">&#39;class&#39;</span><span class="p">:</span> <span class="s1">&#39;foreground-svg&#39;</span><span class="p">}),</span>
+            <span class="n">GroupElement</span><span class="p">(</span><span class="n">roots</span><span class="p">[:</span><span class="n">nsvgs</span><span class="p">],</span> <span class="p">{</span><span class="s1">'class'</span><span class="p">:</span> <span class="s1">'background-svg'</span><span class="p">}),</span>
+            <span class="n">GroupElement</span><span class="p">(</span><span class="n">roots</span><span class="p">[</span><span class="n">nsvgs</span><span class="p">:],</span> <span class="p">{</span><span class="s1">'class'</span><span class="p">:</span> <span class="s1">'foreground-svg'</span><span class="p">}),</span>
         <span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">newroots</span> <span class="o">=</span> <span class="n">roots</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">newroots</span><span class="p">)</span>
-    <span class="n">fig</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;width&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">fig</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;height&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">fig</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s1">&#39;preserveAspectRatio&#39;</span><span class="p">,</span> <span class="s1">&#39;xMidYMid meet&#39;</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'width'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'height'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s1">'preserveAspectRatio'</span><span class="p">,</span> <span class="s1">'xMidYMid meet'</span><span class="p">)</span>
 
     <span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdirname</span><span class="p">:</span>
-        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmpdirname</span><span class="p">)</span> <span class="o">/</span> <span class="s1">&#39;tmp.svg&#39;</span>
+        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmpdirname</span><span class="p">)</span> <span class="o">/</span> <span class="s1">'tmp.svg'</span>
         <span class="n">fig</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">))</span>
         <span class="c1"># Post processing</span>
         <span class="n">svg</span> <span class="o">=</span> <span class="n">out_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
 
     <span class="c1"># Remove &lt;?xml... line</span>
-    <span class="k">if</span> <span class="n">svg</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&lt;?xml&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">svg</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'&lt;?xml'</span><span class="p">):</span>
         <span class="n">svg</span> <span class="o">=</span> <span class="n">svg</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
 
     <span class="c1"># Add styles for the flicker animation</span>
     <span class="k">if</span> <span class="n">fg_svgs</span><span class="p">:</span>
         <span class="n">svg</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span>
             <span class="mi">2</span><span class="p">,</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;\</span>
-<span class="sd">&lt;style type=&quot;text/css&quot;&gt;</span>
+<span class="w">            </span><span class="sd">"""\</span>
+<span class="sd">&lt;style type="text/css"&gt;</span>
 <span class="sd">@keyframes {0} {{ 0% {{opacity: 1;}} 100% {{ opacity: 0; }}}}</span>
 <span class="sd">.foreground-svg {{ animation: 1s ease-in-out 0s alternate none infinite paused {0};}}</span>
 <span class="sd">.foreground-svg:hover {{ animation-play-state: running;}}</span>
-<span class="sd">&lt;/style&gt;&quot;&quot;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;flickerAnimation</span><span class="si">{</span><span class="n">uuid4</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+<span class="sd">&lt;/style&gt;"""</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="sa">f</span><span class="s1">'flickerAnimation</span><span class="si">{</span><span class="n">uuid4</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">),</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">svg</span>
@@ -834,10 +834,10 @@
 <div class="viewcode-block" id="transform_to_2d">
 <a class="viewcode-back" href="../../../api/niworkflows.viz.utils.html#niworkflows.viz.utils.transform_to_2d">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">transform_to_2d</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">max_axis</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Projects 3d data cube along one axis using maximum intensity with</span>
 <span class="sd">    preservation of the signs. Adapted from nilearn.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
     <span class="c1"># get the shape of the array we are projecting to</span>
@@ -864,12 +864,12 @@
     <span class="n">melodic_dir</span><span class="p">,</span>
     <span class="n">in_file</span><span class="p">,</span>
     <span class="n">tr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">out_file</span><span class="o">=</span><span class="s1">&#39;melodic_reportlet.svg&#39;</span><span class="p">,</span>
-    <span class="n">compress</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span>
+    <span class="n">out_file</span><span class="o">=</span><span class="s1">'melodic_reportlet.svg'</span><span class="p">,</span>
+    <span class="n">compress</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span>
     <span class="n">report_mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">noise_components_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Plots the spatiotemporal components extracted by FSL MELODIC</span>
 <span class="sd">    from functional MRI data.</span>
 
@@ -886,8 +886,8 @@
 <span class="sd">        Repetition time in seconds</span>
 <span class="sd">    out_file : str</span>
 <span class="sd">        Path where the resulting SVG file will be stored</span>
-<span class="sd">    compress : ``&#39;auto&#39;`` or bool</span>
-<span class="sd">        Whether SVG should be compressed. If ``&#39;auto&#39;``, compression</span>
+<span class="sd">    compress : ``'auto'`` or bool</span>
+<span class="sd">        Whether SVG should be compressed. If ``'auto'``, compression</span>
 <span class="sd">        will be executed if dependencies are installed (SVGO)</span>
 <span class="sd">    report_mask : str</span>
 <span class="sd">        Path to a brain mask corresponding to ``in_file``</span>
@@ -900,7 +900,7 @@
 <span class="sd">        When all or none of the components are in the file, a warning</span>
 <span class="sd">        is printed at the top.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
@@ -910,23 +910,23 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.gridspec</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSpec</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.image</span><span class="w"> </span><span class="kn">import</span> <span class="n">index_img</span><span class="p">,</span> <span class="n">iter_img</span>
 
-    <span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s1">&#39;white&#39;</span><span class="p">)</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s1">'white'</span><span class="p">)</span>
     <span class="n">current_palette</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">color_palette</span><span class="p">()</span>
     <span class="n">in_nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_file</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">tr</span><span class="p">:</span>
         <span class="n">tr</span> <span class="o">=</span> <span class="n">in_nii</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_zooms</span><span class="p">()[</span><span class="mi">3</span><span class="p">]</span>
         <span class="n">units</span> <span class="o">=</span> <span class="n">in_nii</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_xyzt_units</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">units</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">units</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;msec&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">units</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'msec'</span><span class="p">:</span>
                 <span class="n">tr</span> <span class="o">=</span> <span class="n">tr</span> <span class="o">/</span> <span class="mf">1000.0</span>
-            <span class="k">elif</span> <span class="n">units</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;usec&#39;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">units</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'usec'</span><span class="p">:</span>
                 <span class="n">tr</span> <span class="o">=</span> <span class="n">tr</span> <span class="o">/</span> <span class="mf">1000000.0</span>
-            <span class="k">elif</span> <span class="n">units</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">&#39;sec&#39;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">units</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'sec'</span><span class="p">:</span>
                 <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="s1">&#39;Unknown repetition time units specified - assuming seconds&#39;</span>
+                    <span class="s1">'Unknown repetition time units specified - assuming seconds'</span>
                 <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;Repetition time units not specified - assuming seconds&#39;</span><span class="p">)</span>
+            <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'Repetition time units not specified - assuming seconds'</span><span class="p">)</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.maskers</span><span class="w"> </span><span class="kn">import</span> <span class="n">NiftiMasker</span>
@@ -935,7 +935,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">cm</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">report_mask</span><span class="p">:</span>
-        <span class="n">nifti_masker</span> <span class="o">=</span> <span class="n">NiftiMasker</span><span class="p">(</span><span class="n">mask_strategy</span><span class="o">=</span><span class="s1">&#39;epi&#39;</span><span class="p">)</span>
+        <span class="n">nifti_masker</span> <span class="o">=</span> <span class="n">NiftiMasker</span><span class="p">(</span><span class="n">mask_strategy</span><span class="o">=</span><span class="s1">'epi'</span><span class="p">)</span>
         <span class="n">nifti_masker</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">index_img</span><span class="p">(</span><span class="n">in_nii</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
         <span class="n">mask_img</span> <span class="o">=</span> <span class="n">nifti_masker</span><span class="o">.</span><span class="n">mask_img_</span>
     <span class="k">else</span><span class="p">:</span>
@@ -943,16 +943,16 @@
 
     <span class="n">mask_sl</span> <span class="o">=</span> <span class="p">[</span><span class="n">transform_to_2d</span><span class="p">(</span><span class="n">mask_img</span><span class="o">.</span><span class="n">get_fdata</span><span class="p">(),</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
 
-    <span class="n">timeseries</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">&#39;melodic_mix&#39;</span><span class="p">))</span>
-    <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">&#39;melodic_FTmix&#39;</span><span class="p">))</span>
-    <span class="n">stats</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">&#39;melodic_ICstats&#39;</span><span class="p">))</span>
+    <span class="n">timeseries</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">'melodic_mix'</span><span class="p">))</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">'melodic_FTmix'</span><span class="p">))</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">'melodic_ICstats'</span><span class="p">))</span>
     <span class="n">n_components</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">Fs</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">tr</span>
     <span class="n">Ny</span> <span class="o">=</span> <span class="n">Fs</span> <span class="o">/</span> <span class="mi">2</span>
     <span class="n">f</span> <span class="o">=</span> <span class="n">Ny</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">power</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))))</span> <span class="o">/</span> <span class="p">(</span><span class="n">power</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
     <span class="c1"># Set default colors</span>
-    <span class="n">color_title</span> <span class="o">=</span> <span class="s1">&#39;k&#39;</span>
+    <span class="n">color_title</span> <span class="o">=</span> <span class="s1">'k'</span>
     <span class="n">color_time</span> <span class="o">=</span> <span class="n">current_palette</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">color_power</span> <span class="o">=</span> <span class="n">current_palette</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">classified_colors</span> <span class="o">=</span> <span class="kc">None</span>
@@ -961,10 +961,10 @@
     <span class="c1"># Only if the components file has been provided, a warning banner will</span>
     <span class="c1"># be issued if all or none of the components were classified as noise</span>
     <span class="k">if</span> <span class="n">noise_components_file</span><span class="p">:</span>
-        <span class="n">noise_components</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">noise_components_file</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">,</span> <span class="n">ndmin</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">noise_components</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">noise_components_file</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">,</span> <span class="n">ndmin</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
         <span class="c1"># Activate warning row if pertinent</span>
         <span class="n">warning_row</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">noise_components</span><span class="o">.</span><span class="n">size</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_components</span><span class="p">))</span>
-        <span class="n">classified_colors</span> <span class="o">=</span> <span class="p">{</span><span class="kc">True</span><span class="p">:</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">:</span> <span class="s1">&#39;g&#39;</span><span class="p">}</span>
+        <span class="n">classified_colors</span> <span class="o">=</span> <span class="p">{</span><span class="kc">True</span><span class="p">:</span> <span class="s1">'r'</span><span class="p">,</span> <span class="kc">False</span><span class="p">:</span> <span class="s1">'g'</span><span class="p">}</span>
 
     <span class="n">n_rows</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">n_components</span> <span class="o">+</span> <span class="p">(</span><span class="n">n_components</span> <span class="o">%</span> <span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
     <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">,</span> <span class="p">(</span><span class="n">n_rows</span> <span class="o">+</span> <span class="n">warning_row</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.85</span><span class="p">))</span>
@@ -977,24 +977,24 @@
 
     <span class="k">if</span> <span class="n">warning_row</span><span class="p">:</span>
         <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:])</span>
-        <span class="n">ncomps</span> <span class="o">=</span> <span class="s1">&#39;NONE of the&#39;</span>
+        <span class="n">ncomps</span> <span class="o">=</span> <span class="s1">'NONE of the'</span>
         <span class="k">if</span> <span class="n">noise_components</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="n">n_components</span><span class="p">:</span>
-            <span class="n">ncomps</span> <span class="o">=</span> <span class="s1">&#39;ALL&#39;</span>
+            <span class="n">ncomps</span> <span class="o">=</span> <span class="s1">'ALL'</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s1">&#39;WARNING: </span><span class="si">{</span><span class="n">ncomps</span><span class="si">}</span><span class="s1"> components were classified as noise&#39;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s1">'WARNING: </span><span class="si">{</span><span class="n">ncomps</span><span class="si">}</span><span class="s1"> components were classified as noise'</span><span class="p">,</span>
             <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
-            <span class="n">xycoords</span><span class="o">=</span><span class="s1">&#39;axes fraction&#39;</span><span class="p">,</span>
+            <span class="n">xycoords</span><span class="o">=</span><span class="s1">'axes fraction'</span><span class="p">,</span>
             <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
-            <span class="n">textcoords</span><span class="o">=</span><span class="s1">&#39;axes fraction&#39;</span><span class="p">,</span>
+            <span class="n">textcoords</span><span class="o">=</span><span class="s1">'axes fraction'</span><span class="p">,</span>
             <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="s1">&#39;#ea8800&#39;</span><span class="p">,</span>
-            <span class="n">bbox</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;boxstyle&#39;</span><span class="p">:</span> <span class="s1">&#39;round&#39;</span><span class="p">,</span> <span class="s1">&#39;fc&#39;</span><span class="p">:</span> <span class="s1">&#39;#f7dcb7&#39;</span><span class="p">,</span> <span class="s1">&#39;ec&#39;</span><span class="p">:</span> <span class="s1">&#39;#FC990E&#39;</span><span class="p">},</span>
+            <span class="n">color</span><span class="o">=</span><span class="s1">'#ea8800'</span><span class="p">,</span>
+            <span class="n">bbox</span><span class="o">=</span><span class="p">{</span><span class="s1">'boxstyle'</span><span class="p">:</span> <span class="s1">'round'</span><span class="p">,</span> <span class="s1">'fc'</span><span class="p">:</span> <span class="s1">'#f7dcb7'</span><span class="p">,</span> <span class="s1">'ec'</span><span class="p">:</span> <span class="s1">'#FC990E'</span><span class="p">},</span>
         <span class="p">)</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">axes</span><span class="o">.</span><span class="n">get_xaxis</span><span class="p">()</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">axes</span><span class="o">.</span><span class="n">get_yaxis</span><span class="p">()</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
-    <span class="n">titlefmt</span> <span class="o">=</span> <span class="s1">&#39;C</span><span class="si">{id:d}{noise}</span><span class="s1">: Tot. var. expl. </span><span class="si">{var:.2g}</span><span class="s1">%&#39;</span><span class="o">.</span><span class="n">format</span>
-    <span class="n">ICs</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">&#39;melodic_IC.nii.gz&#39;</span><span class="p">))</span>
+    <span class="n">titlefmt</span> <span class="o">=</span> <span class="s1">'C</span><span class="si">{id:d}{noise}</span><span class="s1">: Tot. var. expl. </span><span class="si">{var:.2g}</span><span class="s1">%'</span><span class="o">.</span><span class="n">format</span>
+    <span class="n">ICs</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melodic_dir</span><span class="p">,</span> <span class="s1">'melodic_IC.nii.gz'</span><span class="p">))</span>
     <span class="c1"># Ensure 4D</span>
     <span class="k">if</span> <span class="n">ICs</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
         <span class="n">ICs</span> <span class="o">=</span> <span class="n">ICs</span><span class="o">.</span><span class="n">slicer</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
@@ -1014,18 +1014,18 @@
             <span class="n">ax1</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="n">l_row</span> <span class="p">:</span> <span class="n">l_row</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="n">col</span> <span class="o">*</span> <span class="mi">5</span><span class="p">])</span>
             <span class="n">sl</span> <span class="o">=</span> <span class="n">transform_to_2d</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
             <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sl</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-            <span class="n">ax1</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">sl</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="n">m</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=+</span><span class="n">m</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cm</span><span class="o">.</span><span class="n">cold_white_hot</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">&#39;nearest&#39;</span><span class="p">)</span>
-            <span class="n">ax1</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">mask_sl</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">colors</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">&#39;off&#39;</span><span class="p">)</span>
-            <span class="n">ax1</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">(</span><span class="s1">&#39;tight&#39;</span><span class="p">)</span>
+            <span class="n">ax1</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">sl</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="n">m</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=+</span><span class="n">m</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cm</span><span class="o">.</span><span class="n">cold_white_hot</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">'nearest'</span><span class="p">)</span>
+            <span class="n">ax1</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">mask_sl</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+            <span class="n">ax1</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">(</span><span class="s1">'tight'</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
-                    <span class="n">titlefmt</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="s1">&#39; [noise]&#39;</span> <span class="o">*</span> <span class="n">is_noise</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">stats</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>
+                    <span class="n">titlefmt</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="s1">' [noise]'</span> <span class="o">*</span> <span class="n">is_noise</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">stats</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>
                     <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
                     <span class="n">y</span><span class="o">=</span><span class="mf">1.18</span><span class="p">,</span>
                     <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
-                    <span class="n">horizontalalignment</span><span class="o">=</span><span class="s1">&#39;left&#39;</span><span class="p">,</span>
-                    <span class="n">verticalalignment</span><span class="o">=</span><span class="s1">&#39;top&#39;</span><span class="p">,</span>
+                    <span class="n">horizontalalignment</span><span class="o">=</span><span class="s1">'left'</span><span class="p">,</span>
+                    <span class="n">verticalalignment</span><span class="o">=</span><span class="s1">'top'</span><span class="p">,</span>
                     <span class="n">color</span><span class="o">=</span><span class="n">color_title</span><span class="p">,</span>
                 <span class="p">)</span>
 
@@ -1040,8 +1040,8 @@
         <span class="p">)</span>
         <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">timeseries</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">tr</span><span class="p">])</span>
         <span class="n">ax2</span><span class="o">.</span><span class="n">axes</span><span class="o">.</span><span class="n">get_yaxis</span><span class="p">()</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">ax2</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">(</span><span class="s1">&#39;tight&#39;</span><span class="p">)</span>
-        <span class="n">ax2</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">&#39;major&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">ax2</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">(</span><span class="s1">'tight'</span><span class="p">)</span>
+        <span class="n">ax2</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'both'</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">'major'</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">sns</span><span class="o">.</span><span class="n">despine</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">ax2</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">get_majorticklabels</span><span class="p">():</span>
             <span class="n">label</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
@@ -1055,8 +1055,8 @@
         <span class="p">)</span>
         <span class="n">ax3</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">f</span><span class="o">.</span><span class="n">max</span><span class="p">()])</span>
         <span class="n">ax3</span><span class="o">.</span><span class="n">axes</span><span class="o">.</span><span class="n">get_yaxis</span><span class="p">()</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">ax3</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">(</span><span class="s1">&#39;tight&#39;</span><span class="p">)</span>
-        <span class="n">ax3</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">&#39;major&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">ax3</span><span class="o">.</span><span class="n">autoscale_view</span><span class="p">(</span><span class="s1">'tight'</span><span class="p">)</span>
+        <span class="n">ax3</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'both'</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">'major'</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">ax3</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">get_majorticklabels</span><span class="p">():</span>
             <span class="n">label</span><span class="o">.</span><span class="n">set_fontsize</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
             <span class="n">label</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">color_power</span><span class="p">)</span>
@@ -1066,9 +1066,9 @@
     <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span>
         <span class="n">out_file</span><span class="p">,</span>
         <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
-        <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;svg&#39;</span><span class="p">,</span>
+        <span class="nb">format</span><span class="o">=</span><span class="s1">'svg'</span><span class="p">,</span>
         <span class="n">transparent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">&#39;tight&#39;</span><span class="p">,</span>
+        <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">,</span>
         <span class="n">pad_inches</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span></div>
@@ -1105,9 +1105,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

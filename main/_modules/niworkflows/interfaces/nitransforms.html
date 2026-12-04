@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.interfaces.nitransforms - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.interfaces.nitransforms - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Wrappers of NiTransforms.&quot;&quot;&quot;</span>
+<span class="sd">"""Wrappers of NiTransforms."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
@@ -360,31 +360,31 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.filemanip</span><span class="w"> </span><span class="kn">import</span> <span class="n">fname_presuffix</span>
 
 <span class="n">XFM_FMT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;.lta&#39;</span><span class="p">:</span> <span class="s1">&#39;fs&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;.txt&#39;</span><span class="p">:</span> <span class="s1">&#39;itk&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;.mat&#39;</span><span class="p">:</span> <span class="s1">&#39;itk&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;.tfm&#39;</span><span class="p">:</span> <span class="s1">&#39;itk&#39;</span><span class="p">,</span>
+    <span class="s1">'.lta'</span><span class="p">:</span> <span class="s1">'fs'</span><span class="p">,</span>
+    <span class="s1">'.txt'</span><span class="p">:</span> <span class="s1">'itk'</span><span class="p">,</span>
+    <span class="s1">'.mat'</span><span class="p">:</span> <span class="s1">'itk'</span><span class="p">,</span>
+    <span class="s1">'.tfm'</span><span class="p">:</span> <span class="s1">'itk'</span><span class="p">,</span>
 <span class="p">}</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ConvertAffineInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_xfm</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input transform piles&#39;</span><span class="p">)</span>
-    <span class="n">inverse</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;generate inverse&#39;</span><span class="p">)</span>
-    <span class="n">in_fmt</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="s1">&#39;itk&#39;</span><span class="p">,</span> <span class="s1">&#39;fs&#39;</span><span class="p">,</span> <span class="s1">&#39;fsl&#39;</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input format&#39;</span><span class="p">)</span>
-    <span class="n">out_fmt</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">&#39;itk&#39;</span><span class="p">,</span> <span class="s1">&#39;fs&#39;</span><span class="p">,</span> <span class="s1">&#39;fsl&#39;</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output format&#39;</span><span class="p">)</span>
-    <span class="n">reference</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;reference file&#39;</span><span class="p">)</span>
-    <span class="n">moving</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;moving file&#39;</span><span class="p">)</span>
+    <span class="n">in_xfm</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input transform piles'</span><span class="p">)</span>
+    <span class="n">inverse</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'generate inverse'</span><span class="p">)</span>
+    <span class="n">in_fmt</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">'auto'</span><span class="p">,</span> <span class="s1">'itk'</span><span class="p">,</span> <span class="s1">'fs'</span><span class="p">,</span> <span class="s1">'fsl'</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input format'</span><span class="p">)</span>
+    <span class="n">out_fmt</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">'itk'</span><span class="p">,</span> <span class="s1">'fs'</span><span class="p">,</span> <span class="s1">'fsl'</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output format'</span><span class="p">)</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'reference file'</span><span class="p">)</span>
+    <span class="n">moving</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'moving file'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ConvertAffineOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_xfm</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output, combined transform&#39;</span><span class="p">)</span>
-    <span class="n">out_inv</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output, combined transform&#39;</span><span class="p">)</span>
+    <span class="n">out_xfm</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output, combined transform'</span><span class="p">)</span>
+    <span class="n">out_inv</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output, combined transform'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="ConvertAffine">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.nitransforms.html#niworkflows.interfaces.nitransforms.ConvertAffine">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConvertAffine</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write a single, flattened transform file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Write a single, flattened transform file."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ConvertAffineInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ConvertAffineOutputSpec</span>
@@ -393,17 +393,17 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">nitransforms.linear</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span> <span class="k">as</span> <span class="n">load_affine</span>
 
         <span class="n">ext</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;fs&#39;</span><span class="p">:</span> <span class="s1">&#39;lta&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;itk&#39;</span><span class="p">:</span> <span class="s1">&#39;txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;fsl&#39;</span><span class="p">:</span> <span class="s1">&#39;mat&#39;</span><span class="p">,</span>
+            <span class="s1">'fs'</span><span class="p">:</span> <span class="s1">'lta'</span><span class="p">,</span>
+            <span class="s1">'itk'</span><span class="p">:</span> <span class="s1">'txt'</span><span class="p">,</span>
+            <span class="s1">'fsl'</span><span class="p">:</span> <span class="s1">'mat'</span><span class="p">,</span>
         <span class="p">}[</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_fmt</span><span class="p">]</span>
 
         <span class="n">in_fmt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_fmt</span>
-        <span class="k">if</span> <span class="n">in_fmt</span> <span class="o">==</span> <span class="s1">&#39;auto&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">in_fmt</span> <span class="o">==</span> <span class="s1">'auto'</span><span class="p">:</span>
             <span class="n">in_fmt</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s1">&#39;.lta&#39;</span><span class="p">:</span> <span class="s1">&#39;fs&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;.mat&#39;</span><span class="p">:</span> <span class="s1">&#39;fsl&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;.txt&#39;</span><span class="p">:</span> <span class="s1">&#39;itk&#39;</span><span class="p">,</span>
+                <span class="s1">'.lta'</span><span class="p">:</span> <span class="s1">'fs'</span><span class="p">,</span>
+                <span class="s1">'.mat'</span><span class="p">:</span> <span class="s1">'fsl'</span><span class="p">,</span>
+                <span class="s1">'.txt'</span><span class="p">:</span> <span class="s1">'itk'</span><span class="p">,</span>
             <span class="p">}[</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_xfm</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="p">]</span>
 
         <span class="n">reference</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">reference</span> <span class="ow">or</span> <span class="kc">None</span>
@@ -412,11 +412,11 @@
 
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_xfm</span><span class="p">,</span>
-            <span class="n">suffix</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;_fwd.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+            <span class="n">suffix</span><span class="o">=</span><span class="sa">f</span><span class="s1">'_fwd.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
             <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span>
             <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_xfm&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_xfm'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="n">affine</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="n">moving</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_fmt</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">inverse</span><span class="p">:</span>
@@ -426,11 +426,11 @@
 
             <span class="n">out_inv</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_xfm</span><span class="p">,</span>
-                <span class="n">suffix</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;_inv.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+                <span class="n">suffix</span><span class="o">=</span><span class="sa">f</span><span class="s1">'_inv.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
                 <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span>
                 <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_inv&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_inv</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_inv'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_inv</span>
             <span class="n">inv_affine</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_inv</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="n">reference</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_fmt</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">runtime</span></div>
@@ -440,45 +440,45 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">_ConcatenateXFMsInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
     <span class="n">in_xfms</span> <span class="o">=</span> <span class="n">InputMultiObject</span><span class="p">(</span>
         <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input transforms, in the order they map points from the reference space &#39;</span>
-        <span class="s1">&#39;(e.g., [fsnative-to-T1w, bold-to-fsnative] for bold-to-T1w), which is the reverse &#39;</span>
-        <span class="s1">&#39;of the order they are applied to the moving image&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'input transforms, in the order they map points from the reference space '</span>
+        <span class="s1">'(e.g., [fsnative-to-T1w, bold-to-fsnative] for bold-to-T1w), which is the reverse '</span>
+        <span class="s1">'of the order they are applied to the moving image'</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">inverse</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;generate inverse&#39;</span><span class="p">)</span>
-    <span class="n">out_fmt</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">&#39;itk&#39;</span><span class="p">,</span> <span class="s1">&#39;fs&#39;</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output format&#39;</span><span class="p">)</span>
+    <span class="n">inverse</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'generate inverse'</span><span class="p">)</span>
+    <span class="n">out_fmt</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">'itk'</span><span class="p">,</span> <span class="s1">'fs'</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output format'</span><span class="p">)</span>
     <span class="n">reference</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
         <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;reference file (only for writing LTA format, if not concatenating another LTA).&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'reference file (only for writing LTA format, if not concatenating another LTA).'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">moving</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
         <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;moving file (only for writing LTA format, if not concatenating another LTA).&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'moving file (only for writing LTA format, if not concatenating another LTA).'</span><span class="p">,</span>
     <span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ConcatenateXFMsOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_xfm</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output, combined transform&#39;</span><span class="p">)</span>
-    <span class="n">out_inv</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output, combined transform&#39;</span><span class="p">)</span>
+    <span class="n">out_xfm</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output, combined transform'</span><span class="p">)</span>
+    <span class="n">out_inv</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output, combined transform'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="ConcatenateXFMs">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.nitransforms.html#niworkflows.interfaces.nitransforms.ConcatenateXFMs">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConcatenateXFMs</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write a single, flattened transform file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Write a single, flattened transform file."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ConcatenateXFMsInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ConcatenateXFMsOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
-        <span class="n">out_ext</span> <span class="o">=</span> <span class="s1">&#39;lta&#39;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_fmt</span> <span class="o">==</span> <span class="s1">&#39;fs&#39;</span> <span class="k">else</span> <span class="s1">&#39;tfm&#39;</span>
+        <span class="n">out_ext</span> <span class="o">=</span> <span class="s1">'lta'</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_fmt</span> <span class="o">==</span> <span class="s1">'fs'</span> <span class="k">else</span> <span class="s1">'tfm'</span>
         <span class="n">reference</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">reference</span> <span class="k">if</span> <span class="n">isdefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">reference</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="n">moving</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">moving</span> <span class="k">if</span> <span class="n">isdefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">moving</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">&#39;out_fwd.</span><span class="si">{</span><span class="n">out_ext</span><span class="si">}</span><span class="s1">&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_xfm&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
+        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'out_fwd.</span><span class="si">{</span><span class="n">out_ext</span><span class="si">}</span><span class="s1">'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_xfm'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
         <span class="n">out_inv</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">inverse</span><span class="p">:</span>
-            <span class="n">out_inv</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">&#39;out_inv.</span><span class="si">{</span><span class="n">out_ext</span><span class="si">}</span><span class="s1">&#39;</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_inv&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_inv</span><span class="p">)</span>
+            <span class="n">out_inv</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'out_inv.</span><span class="si">{</span><span class="n">out_ext</span><span class="si">}</span><span class="s1">'</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_inv'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_inv</span><span class="p">)</span>
 
         <span class="n">concatenate_xfms</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_xfms</span><span class="p">,</span>
@@ -494,13 +494,13 @@
 
 <div class="viewcode-block" id="concatenate_xfms">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.nitransforms.html#niworkflows.interfaces.nitransforms.concatenate_xfms">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">concatenate_xfms</span><span class="p">(</span><span class="n">in_files</span><span class="p">,</span> <span class="n">out_file</span><span class="p">,</span> <span class="n">out_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;itk&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Concatenate linear transforms, given in the order they map reference points.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">concatenate_xfms</span><span class="p">(</span><span class="n">in_files</span><span class="p">,</span> <span class="n">out_file</span><span class="p">,</span> <span class="n">out_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">'itk'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Concatenate linear transforms, given in the order they map reference points.</span>
 
 <span class="sd">    As in :class:`~nitransforms.manip.TransformChain`, the first transform is the one</span>
 <span class="sd">    closest to the reference (e.g., ``[fsnative-to-T1w, bold-to-fsnative]`` for a</span>
 <span class="sd">    bold-to-T1w transform).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nitransforms.linear</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span> <span class="k">as</span> <span class="n">load_affine</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nitransforms.manip</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformChain</span>
 
@@ -550,9 +550,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

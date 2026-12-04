@@ -3,8 +3,8 @@ niworkflows.reports package
 
 .. automodule:: niworkflows.reports
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------

@@ -5,8 +5,8 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="niworkflows.utils.connections module" href="niworkflows.utils.connections.html"><link rel="prev" title="niworkflows.utils package" href="niworkflows.utils.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.utils.bids module - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.utils.bids module - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,14 +183,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -333,13 +333,13 @@
 <p>Helpers for handling BIDS-like neuroimaging structures.</p>
 <dl class="py exception">
 <dt class="sig sig-object py" id="niworkflows.utils.bids.BIDSError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">niworkflows.utils.bids.</span></span><span class="sig-name descname"><span class="pre">BIDSError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bids_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/utils/bids.html#BIDSError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.bids.BIDSError" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.utils.bids.</span></span><span class="sig-name descname"><span class="pre">BIDSError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bids_root</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/utils/bids.html#BIDSError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.bids.BIDSError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="niworkflows.utils.bids.BIDSWarning">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">niworkflows.utils.bids.</span></span><span class="sig-name descname"><span class="pre">BIDSWarning</span></span><a class="reference internal" href="../_modules/niworkflows/utils/bids.html#BIDSWarning"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.bids.BIDSWarning" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.utils.bids.</span></span><span class="sig-name descname"><span class="pre">BIDSWarning</span></span><a class="reference internal" href="../_modules/niworkflows/utils/bids.html#BIDSWarning"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.bids.BIDSWarning" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeWarning</span></code></a></p>
 </dd></dl>
 
@@ -356,11 +356,11 @@
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">check_pipeline_version</span><span class="p">(</span><span class="s1">&#39;1.1.1rc5&#39;</span><span class="p">,</span> <span class="s1">&#39;sample_dataset_description.json&#39;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">check_pipeline_version</span><span class="p">(</span><span class="s1">'1.1.1rc5'</span><span class="p">,</span> <span class="s1">'sample_dataset_description.json'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">check_pipeline_version</span><span class="p">(</span><span class="s1">&#39;1.1.1rc5+129.gbe0e5158&#39;</span><span class="p">,</span> <span class="s1">&#39;sample_dataset_description.json&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">check_pipeline_version</span><span class="p">(</span><span class="s1">&#39;1.2&#39;</span><span class="p">,</span> <span class="s1">&#39;sample_dataset_description.json&#39;</span><span class="p">)</span>  
-<span class="go">&#39;Previous output generated ...&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">check_pipeline_version</span><span class="p">(</span><span class="s1">'1.1.1rc5+129.gbe0e5158'</span><span class="p">,</span> <span class="s1">'sample_dataset_description.json'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">check_pipeline_version</span><span class="p">(</span><span class="s1">'1.2'</span><span class="p">,</span> <span class="s1">'sample_dataset_description.json'</span><span class="p">)</span>
+<span class="go">'Previous output generated ...'</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -392,44 +392,44 @@ If specified, BIDS filters may only select sessions among these.</p></li>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">collect_data</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds054&#39;</span><span class="p">),</span> <span class="s1">&#39;100185&#39;</span><span class="p">,</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">collect_data</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds054'</span><span class="p">),</span> <span class="s1">'100185'</span><span class="p">,</span>
 <span class="gp">... </span>                            <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">&#39;fmap&#39;</span><span class="p">]</span>  
-<span class="go">[&#39;.../ds054/sub-100185/fmap/sub-100185_magnitude1.nii.gz&#39;, &#39;.../ds054/sub-100185/fmap/sub-100185_magnitude2.nii.gz&#39;, &#39;.../ds054/sub-100185/fmap/sub-100185_phasediff.nii.gz&#39;]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">&#39;bold&#39;</span><span class="p">]</span>  
-<span class="go">[&#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-01_bold.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-02_bold.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-03_bold.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-04_bold.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-05_bold.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-06_bold.nii.gz&#39;]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">&#39;sbref&#39;</span><span class="p">]</span>  
-<span class="go">[&#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-01_sbref.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-02_sbref.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-03_sbref.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-04_sbref.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-05_sbref.nii.gz&#39;, &#39;.../ds054/sub-100185/func/sub-100185_task-machinegame_run-06_sbref.nii.gz&#39;]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">&#39;t1w&#39;</span><span class="p">]</span>  
-<span class="go">[&#39;.../ds054/sub-100185/anat/sub-100185_T1w.nii.gz&#39;]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">&#39;t2w&#39;</span><span class="p">]</span>  
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">'fmap'</span><span class="p">]</span>
+<span class="go">['.../ds054/sub-100185/fmap/sub-100185_magnitude1.nii.gz', '.../ds054/sub-100185/fmap/sub-100185_magnitude2.nii.gz', '.../ds054/sub-100185/fmap/sub-100185_phasediff.nii.gz']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">'bold'</span><span class="p">]</span>
+<span class="go">['.../ds054/sub-100185/func/sub-100185_task-machinegame_run-01_bold.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-02_bold.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-03_bold.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-04_bold.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-05_bold.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-06_bold.nii.gz']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">'sbref'</span><span class="p">]</span>
+<span class="go">['.../ds054/sub-100185/func/sub-100185_task-machinegame_run-01_sbref.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-02_sbref.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-03_sbref.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-04_sbref.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-05_sbref.nii.gz', '.../ds054/sub-100185/func/sub-100185_task-machinegame_run-06_sbref.nii.gz']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">'t1w'</span><span class="p">]</span>
+<span class="go">['.../ds054/sub-100185/anat/sub-100185_T1w.nii.gz']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">'t2w'</span><span class="p">]</span>
 <span class="go">[]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">collect_data</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds051&#39;</span><span class="p">),</span> <span class="s1">&#39;01&#39;</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">collect_data</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds051'</span><span class="p">),</span> <span class="s1">'01'</span><span class="p">,</span>
 <span class="gp">... </span>                            <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="gp">... </span>                            <span class="n">bids_filters</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;t1w&#39;</span><span class="p">:{</span><span class="s1">&#39;run&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;session&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">&#39;t1w&#39;</span><span class="p">]</span>  
-<span class="go">[&#39;.../ds051/sub-01/anat/sub-01_run-01_T1w.nii.gz&#39;]</span>
+<span class="gp">... </span>                            <span class="n">bids_filters</span><span class="o">=</span><span class="p">{</span><span class="s1">'t1w'</span><span class="p">:{</span><span class="s1">'run'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'session'</span><span class="p">:</span> <span class="kc">None</span><span class="p">}})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">'t1w'</span><span class="p">]</span>
+<span class="go">['.../ds051/sub-01/anat/sub-01_run-01_T1w.nii.gz']</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">collect_data</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds114&#39;</span><span class="p">),</span>
-<span class="gp">... </span>    <span class="s1">&#39;01&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds114'</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="s1">'01'</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">session_id</span><span class="o">=</span><span class="s1">&#39;retest&#39;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">bids_filters</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;bold&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;session&#39;</span><span class="p">:</span> <span class="s1">&#39;madeup&#39;</span><span class="p">}})</span>  
+<span class="gp">... </span>    <span class="n">session_id</span><span class="o">=</span><span class="s1">'retest'</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">bids_filters</span><span class="o">=</span><span class="p">{</span><span class="s1">'bold'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'session'</span><span class="p">:</span> <span class="s1">'madeup'</span><span class="p">}})</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">ValueError</span>: <span class="n">Conflicting entities for &quot;session&quot; found: madeup // retest</span>
+<span class="gr">ValueError</span>: <span class="n">Conflicting entities for "session" found: madeup // retest</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">collect_data</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds114&#39;</span><span class="p">),</span>
-<span class="gp">... </span>    <span class="s1">&#39;01&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds114'</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="s1">'01'</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">bids_filters</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;t1w&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;session&#39;</span><span class="p">:</span> <span class="s1">&#39;retest&#39;</span><span class="p">}})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">&#39;t1w&#39;</span><span class="p">]</span>  
-<span class="go">[&#39;.../ds114/sub-01/ses-retest/anat/sub-01_ses-retest_T1w.nii.gz&#39;]</span>
+<span class="gp">... </span>    <span class="n">bids_filters</span><span class="o">=</span><span class="p">{</span><span class="s1">'t1w'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'session'</span><span class="p">:</span> <span class="s1">'retest'</span><span class="p">}})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bids_root</span><span class="p">[</span><span class="s1">'t1w'</span><span class="p">]</span>
+<span class="go">['.../ds114/sub-01/ses-retest/anat/sub-01_ses-retest_T1w.nii.gz']</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -442,29 +442,29 @@ designated with the participant_label argument exist in that folder.
 Returns the list of participants to be finally processed.
 Requesting all subjects in a BIDS directory root:</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds114&#39;</span><span class="p">),</span> <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">[&#39;01&#39;, &#39;02&#39;, &#39;03&#39;, &#39;04&#39;, &#39;05&#39;, &#39;06&#39;, &#39;07&#39;, &#39;08&#39;, &#39;09&#39;, &#39;10&#39;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds114'</span><span class="p">),</span> <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">['01', '02', '03', '04', '05', '06', '07', '08', '09', '10']</span>
 </pre></div>
 </div>
 <p>Requesting two subjects, given their IDs:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds114&#39;</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;02&#39;</span><span class="p">,</span> <span class="s1">&#39;04&#39;</span><span class="p">],</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds114'</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">'02'</span><span class="p">,</span> <span class="s1">'04'</span><span class="p">],</span>
 <span class="gp">... </span>                     <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">[&#39;02&#39;, &#39;04&#39;]</span>
+<span class="go">['02', '04']</span>
 </pre></div>
 </div>
 <p>Requesting two subjects, given their IDs (works with ‘sub-’ prefixes):</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds114&#39;</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;sub-02&#39;</span><span class="p">,</span> <span class="s1">&#39;sub-04&#39;</span><span class="p">],</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds114'</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">'sub-02'</span><span class="p">,</span> <span class="s1">'sub-04'</span><span class="p">],</span>
 <span class="gp">... </span>                     <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">[&#39;02&#39;, &#39;04&#39;]</span>
+<span class="go">['02', '04']</span>
 </pre></div>
 </div>
 <p>Requesting two subjects, but one does not exist:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds114&#39;</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;02&#39;</span><span class="p">,</span> <span class="s1">&#39;14&#39;</span><span class="p">],</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds114'</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">'02'</span><span class="p">,</span> <span class="s1">'14'</span><span class="p">],</span>
 <span class="gp">... </span>                     <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">[&#39;02&#39;]</span>
+<span class="go">['02']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">collect_participants</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds114&#39;</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;02&#39;</span><span class="p">,</span> <span class="s1">&#39;14&#39;</span><span class="p">],</span>
-<span class="gp">... </span>    <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  
+<span class="gp">... </span>    <span class="nb">str</span><span class="p">(</span><span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds114'</span><span class="p">),</span> <span class="n">participant_label</span><span class="o">=</span><span class="p">[</span><span class="s1">'02'</span><span class="p">,</span> <span class="s1">'14'</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bids_validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="gr">BIDSError</span><span class="w">:</span>
 <span class="x">...</span>
@@ -478,10 +478,10 @@ Requesting all subjects in a BIDS directory root:</p>
 <dd><p>Fetch metadata for a given NIfTI file.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">metadata</span> <span class="o">=</span> <span class="n">get_metadata_for_nifti</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">datadir</span> <span class="o">/</span> <span class="s1">&#39;ds054&#39;</span> <span class="o">/</span> <span class="s1">&#39;sub-100185&#39;</span> <span class="o">/</span> <span class="s1">&#39;fmap&#39;</span> <span class="o">/</span> <span class="s1">&#39;sub-100185_phasediff.nii.gz&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">datadir</span> <span class="o">/</span> <span class="s1">'ds054'</span> <span class="o">/</span> <span class="s1">'sub-100185'</span> <span class="o">/</span> <span class="s1">'fmap'</span> <span class="o">/</span> <span class="s1">'sub-100185_phasediff.nii.gz'</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">validate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;Manufacturer&#39;</span><span class="p">]</span>
-<span class="go">&#39;SIEMENS&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">metadata</span><span class="p">[</span><span class="s1">'Manufacturer'</span><span class="p">]</span>
+<span class="go">'SIEMENS'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -492,68 +492,68 @@ Requesting all subjects in a BIDS directory root:</p>
 <dd><p>Multiplex multi-echo EPIs into arrays.</p>
 <p>Dual-echo is a special case of multi-echo, which is treated as single-echo data.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sub-01_task-rest_echo-1_run-01_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s2">&quot;sub-01_task-rest_echo-2_run-01_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s2">&quot;sub-01_task-rest_echo-1_run-02_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s2">&quot;sub-01_task-rest_echo-2_run-02_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s2">&quot;sub-01_task-rest_echo-3_run-02_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s2">&quot;sub-01_task-rest_run-03_bold.nii.gz&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span>  
-<span class="go">[&#39;sub-01_task-rest_echo-1_run-01_bold.nii.gz&#39;,</span>
-<span class="go"> &#39;sub-01_task-rest_echo-2_run-01_bold.nii.gz&#39;,</span>
-<span class="go">[&#39;sub-01_task-rest_echo-1_run-02_bold.nii.gz&#39;,</span>
-<span class="go"> &#39;sub-01_task-rest_echo-2_run-02_bold.nii.gz&#39;,</span>
-<span class="go"> &#39;sub-01_task-rest_echo-3_run-02_bold.nii.gz&#39;],</span>
-<span class="go"> &#39;sub-01_task-rest_run-03_bold.nii.gz&#39;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sub-01_task-rest_echo-1_run-01_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s2">"sub-01_task-rest_echo-2_run-01_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s2">"sub-01_task-rest_echo-1_run-02_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s2">"sub-01_task-rest_echo-2_run-02_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s2">"sub-01_task-rest_echo-3_run-02_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s2">"sub-01_task-rest_run-03_bold.nii.gz"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span>
+<span class="go">['sub-01_task-rest_echo-1_run-01_bold.nii.gz',</span>
+<span class="go"> 'sub-01_task-rest_echo-2_run-01_bold.nii.gz',</span>
+<span class="go">['sub-01_task-rest_echo-1_run-02_bold.nii.gz',</span>
+<span class="go"> 'sub-01_task-rest_echo-2_run-02_bold.nii.gz',</span>
+<span class="go"> 'sub-01_task-rest_echo-3_run-02_bold.nii.gz'],</span>
+<span class="go"> 'sub-01_task-rest_run-03_bold.nii.gz']</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;sub-01_task-rest_echo-3_run-01_bold.nii.gz&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span>  
-<span class="go">[[&#39;sub-01_task-rest_echo-1_run-01_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-2_run-01_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-3_run-01_bold.nii.gz&#39;],</span>
-<span class="go"> [&#39;sub-01_task-rest_echo-1_run-02_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-2_run-02_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-3_run-02_bold.nii.gz&#39;],</span>
-<span class="go">  &#39;sub-01_task-rest_run-03_bold.nii.gz&#39;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"sub-01_task-rest_echo-3_run-01_bold.nii.gz"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span>
+<span class="go">[['sub-01_task-rest_echo-1_run-01_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-2_run-01_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-3_run-01_bold.nii.gz'],</span>
+<span class="go"> ['sub-01_task-rest_echo-1_run-02_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-2_run-02_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-3_run-02_bold.nii.gz'],</span>
+<span class="go">  'sub-01_task-rest_run-03_bold.nii.gz']</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;sub-01_task-beh_echo-1_run-01_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>              <span class="s2">&quot;sub-01_task-beh_echo-2_run-01_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>              <span class="s2">&quot;sub-01_task-beh_echo-1_run-02_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>              <span class="s2">&quot;sub-01_task-beh_echo-2_run-02_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>              <span class="s2">&quot;sub-01_task-beh_echo-3_run-02_bold.nii.gz&quot;</span><span class="p">,</span>
-<span class="gp">... </span>              <span class="s2">&quot;sub-01_task-beh_run-03_bold.nii.gz&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span>  
-<span class="go">[[&#39;sub-01_task-rest_echo-1_run-01_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-2_run-01_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-3_run-01_bold.nii.gz&#39;],</span>
-<span class="go"> [&#39;sub-01_task-rest_echo-1_run-02_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-2_run-02_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-rest_echo-3_run-02_bold.nii.gz&#39;],</span>
-<span class="go">  &#39;sub-01_task-rest_run-03_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-beh_echo-1_run-01_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-beh_echo-2_run-01_bold.nii.gz&#39;,</span>
-<span class="go"> [&#39;sub-01_task-beh_echo-1_run-02_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-beh_echo-2_run-02_bold.nii.gz&#39;,</span>
-<span class="go">  &#39;sub-01_task-beh_echo-3_run-02_bold.nii.gz&#39;],</span>
-<span class="go">  &#39;sub-01_task-beh_run-03_bold.nii.gz&#39;]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"sub-01_task-beh_echo-1_run-01_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>              <span class="s2">"sub-01_task-beh_echo-2_run-01_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>              <span class="s2">"sub-01_task-beh_echo-1_run-02_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>              <span class="s2">"sub-01_task-beh_echo-2_run-02_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>              <span class="s2">"sub-01_task-beh_echo-3_run-02_bold.nii.gz"</span><span class="p">,</span>
+<span class="gp">... </span>              <span class="s2">"sub-01_task-beh_run-03_bold.nii.gz"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span>
+<span class="go">[['sub-01_task-rest_echo-1_run-01_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-2_run-01_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-3_run-01_bold.nii.gz'],</span>
+<span class="go"> ['sub-01_task-rest_echo-1_run-02_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-2_run-02_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-rest_echo-3_run-02_bold.nii.gz'],</span>
+<span class="go">  'sub-01_task-rest_run-03_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-beh_echo-1_run-01_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-beh_echo-2_run-01_bold.nii.gz',</span>
+<span class="go"> ['sub-01_task-beh_echo-1_run-02_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-beh_echo-2_run-02_bold.nii.gz',</span>
+<span class="go">  'sub-01_task-beh_echo-3_run-02_bold.nii.gz'],</span>
+<span class="go">  'sub-01_task-beh_run-03_bold.nii.gz']</span>
 </pre></div>
 </div>
 <p>Some tests from <a class="reference external" href="https://neurostars.org/t/fmriprep-from-singularity-unboundlocalerror/3299/7">https://neurostars.org/t/fmriprep-from-singularity-unboundlocalerror/3299/7</a></p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;sub-01_task-AudLoc_echo-1_bold.nii&#39;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s1">&#39;sub-01_task-AudLoc_echo-2_bold.nii&#39;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s1">&#39;sub-01_task-FJT_echo-1_bold.nii&#39;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s1">&#39;sub-01_task-FJT_echo-2_bold.nii&#39;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s1">&#39;sub-01_task-LDT_echo-1_bold.nii&#39;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s1">&#39;sub-01_task-LDT_echo-2_bold.nii&#39;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s1">&#39;sub-01_task-MotLoc_echo-1_bold.nii&#39;</span><span class="p">,</span>
-<span class="gp">... </span>             <span class="s1">&#39;sub-01_task-MotLoc_echo-2_bold.nii&#39;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'sub-01_task-AudLoc_echo-1_bold.nii'</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s1">'sub-01_task-AudLoc_echo-2_bold.nii'</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s1">'sub-01_task-FJT_echo-1_bold.nii'</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s1">'sub-01_task-FJT_echo-2_bold.nii'</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s1">'sub-01_task-LDT_echo-1_bold.nii'</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s1">'sub-01_task-LDT_echo-2_bold.nii'</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s1">'sub-01_task-MotLoc_echo-1_bold.nii'</span><span class="p">,</span>
+<span class="gp">... </span>             <span class="s1">'sub-01_task-MotLoc_echo-2_bold.nii'</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span> <span class="o">==</span> <span class="n">bold_sess</span>
 <span class="go">True</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">+=</span> <span class="p">[</span><span class="s1">&#39;sub-01_task-MotLoc_echo-3_bold.nii&#39;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bold_sess</span> <span class="o">+=</span> <span class="p">[</span><span class="s1">'sub-01_task-MotLoc_echo-3_bold.nii'</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">groups</span> <span class="o">=</span> <span class="n">group_multiecho</span><span class="p">(</span><span class="n">bold_sess</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">6</span>
@@ -571,25 +571,25 @@ Requesting all subjects in a BIDS directory root:</p>
 <dd><p>Calculate the BIDS root folder given one file path’s.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">relative_to_root</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="s2">&quot;/sub-03/sourcedata/sub-01/anat/sub-01_T1.nii.gz&quot;</span>
+<span class="gp">... </span>    <span class="s2">"/sub-03/sourcedata/sub-01/anat/sub-01_T1.nii.gz"</span>
 <span class="gp">... </span><span class="p">))</span>
-<span class="go">&#39;sub-01/anat/sub-01_T1.nii.gz&#39;</span>
+<span class="go">'sub-01/anat/sub-01_T1.nii.gz'</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">relative_to_root</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="s2">&quot;/sub-03/anat/sourcedata/sub-01/ses-preop/anat/sub-01_ses-preop_T1.nii.gz&quot;</span>
+<span class="gp">... </span>    <span class="s2">"/sub-03/anat/sourcedata/sub-01/ses-preop/anat/sub-01_ses-preop_T1.nii.gz"</span>
 <span class="gp">... </span><span class="p">))</span>
-<span class="go">&#39;sub-01/ses-preop/anat/sub-01_ses-preop_T1.nii.gz&#39;</span>
+<span class="go">'sub-01/ses-preop/anat/sub-01_ses-preop_T1.nii.gz'</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">relative_to_root</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="s2">&quot;sub-01/anat/sub-01_T1.nii.gz&quot;</span>
+<span class="gp">... </span>    <span class="s2">"sub-01/anat/sub-01_T1.nii.gz"</span>
 <span class="gp">... </span><span class="p">))</span>
-<span class="go">&#39;sub-01/anat/sub-01_T1.nii.gz&#39;</span>
+<span class="go">'sub-01/anat/sub-01_T1.nii.gz'</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">relative_to_root</span><span class="p">(</span><span class="s2">&quot;anat/sub-01_T1.nii.gz&quot;</span><span class="p">))</span>
-<span class="go">&#39;anat/sub-01_T1.nii.gz&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">relative_to_root</span><span class="p">(</span><span class="s2">"anat/sub-01_T1.nii.gz"</span><span class="p">))</span>
+<span class="go">'anat/sub-01_T1.nii.gz'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -671,9 +671,9 @@ Requesting all subjects in a BIDS directory root:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/js/version-switch.js?v=84132a83"></script>
     </body>

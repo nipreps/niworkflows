@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.interfaces.surf - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.interfaces.surf - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Handling surfaces.&quot;&quot;&quot;</span>
+<span class="sd">"""Handling surfaces."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -370,26 +370,26 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.filemanip</span><span class="w"> </span><span class="kn">import</span> <span class="n">fname_presuffix</span>
 
 <span class="n">SECONDARY_ANAT_STRUC</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;smoothwm&#39;</span><span class="p">:</span> <span class="s1">&#39;GrayWhite&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;white&#39;</span><span class="p">:</span> <span class="s1">&#39;GrayWhite&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;pial&#39;</span><span class="p">:</span> <span class="s1">&#39;Pial&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;midthickness&#39;</span><span class="p">:</span> <span class="s1">&#39;GrayMid&#39;</span><span class="p">,</span>
+    <span class="s1">'smoothwm'</span><span class="p">:</span> <span class="s1">'GrayWhite'</span><span class="p">,</span>
+    <span class="s1">'white'</span><span class="p">:</span> <span class="s1">'GrayWhite'</span><span class="p">,</span>
+    <span class="s1">'pial'</span><span class="p">:</span> <span class="s1">'Pial'</span><span class="p">,</span>
+    <span class="s1">'midthickness'</span><span class="p">:</span> <span class="s1">'GrayMid'</span><span class="p">,</span>
 <span class="p">}</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_NormalizeSurfInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Freesurfer-generated GIFTI file&#39;</span><span class="p">)</span>
-    <span class="n">transform_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;FSL or LTA affine transform file&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Freesurfer-generated GIFTI file'</span><span class="p">)</span>
+    <span class="n">transform_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'FSL or LTA affine transform file'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_NormalizeSurfOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output file with re-centered GIFTI coordinates&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output file with re-centered GIFTI coordinates'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="NormalizeSurf">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.NormalizeSurf">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NormalizeSurf</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Normalize a FreeSurfer-generated GIFTI image.</span>
 
 <span class="sd">    FreeSurfer includes an offset to the center of the brain volume that is not</span>
@@ -414,7 +414,7 @@
 <span class="sd">    generated from the ``?h.white``/``?h.smoothwm`` and ``?h.pial`` surfaces,</span>
 <span class="sd">    as well as externally-generated ``?h.midthickness``/``?h.graymid`` files.</span>
 <span class="sd">    In principle, this should apply safely to any other surface, although it is</span>
-<span class="sd">    less relevant to surfaces that don&#39;t describe an anatomical structure.</span>
+<span class="sd">    less relevant to surfaces that don't describe an anatomical structure.</span>
 
 <span class="sd">    .. _AlgorithmSurfaceApplyAffine: https://github.com/Washington-University/workbench\</span>
 <span class="sd">/blob/1b79e56/src/Algorithms/AlgorithmSurfaceApplyAffine.cxx#L73-L91</span>
@@ -423,7 +423,7 @@
 <span class="sd">Pipelines/blob/ae69b9a/PostFreeSurfer/scripts/FreeSurfer2CaretConvertAndRegisterNonlinear.sh\</span>
 <span class="sd">#L147-154</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_NormalizeSurfInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_NormalizeSurfOutputSpec</span>
@@ -432,7 +432,7 @@
         <span class="n">transform_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">transform_file</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">isdefined</span><span class="p">(</span><span class="n">transform_file</span><span class="p">):</span>
             <span class="n">transform_file</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">normalize_surfs</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">normalize_surfs</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">transform_file</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
@@ -440,7 +440,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_Path2BIDSInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input GIFTI file&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input GIFTI file'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_Path2BIDSOutputSpec</span><span class="p">(</span><span class="n">DynamicTraitedSpec</span><span class="p">):</span>
@@ -450,57 +450,57 @@
 <div class="viewcode-block" id="Path2BIDS">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.Path2BIDS">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Path2BIDS</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Extract BIDS entities from paths using a pattern.</span>
 
 <span class="sd">    Default pattern is given for Gifti surfaces.</span>
 
-<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file=&#39;_fix_surfs0/rh.pial.surf.gii&#39;).run().outputs</span>
+<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file='_fix_surfs0/rh.pial.surf.gii').run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    extension = .surf.gii</span>
 <span class="sd">    hemi = R</span>
 <span class="sd">    suffix = pial</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file=&#39;_fix_surfs0/rh.pial.gii&#39;).run().outputs</span>
+<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file='_fix_surfs0/rh.pial.gii').run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    extension = .gii</span>
 <span class="sd">    hemi = R</span>
 <span class="sd">    suffix = pial</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file=&#39;_fix_surfs0/rh.smoothwm_converted.gii&#39;).run().outputs</span>
+<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file='_fix_surfs0/rh.smoothwm_converted.gii').run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    extension = .gii</span>
 <span class="sd">    hemi = R</span>
 <span class="sd">    suffix = smoothwm</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file=&#39;_fix_surfs0/rh.smoothwm_converted.func.gii&#39;).run().outputs</span>
+<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file='_fix_surfs0/rh.smoothwm_converted.func.gii').run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    extension = .func.gii</span>
 <span class="sd">    hemi = R</span>
 <span class="sd">    suffix = smoothwm</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file=&#39;lh.sulc_converted.gii&#39;).run().outputs</span>
+<span class="sd">    &gt;&gt;&gt; Path2BIDS(in_file='lh.sulc_converted.gii').run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    extension = .gii</span>
 <span class="sd">    hemi = L</span>
 <span class="sd">    suffix = sulc</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_Path2BIDSInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_Path2BIDSOutputSpec</span>
     <span class="n">_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
-        <span class="sa">r</span><span class="s1">&#39;(?P&lt;hemi&gt;[lr])h.(?P&lt;suffix&gt;(white|smoothwm|pial|midthickness|&#39;</span>
-        <span class="sa">r</span><span class="s1">&#39;inflated|vinflated|sphere|flat|sulc|curv|thickness))[\w\d_-]*(?P&lt;extprefix&gt;\.\w+)?&#39;</span>
+        <span class="sa">r</span><span class="s1">'(?P&lt;hemi&gt;[lr])h.(?P&lt;suffix&gt;(white|smoothwm|pial|midthickness|'</span>
+        <span class="sa">r</span><span class="s1">'inflated|vinflated|sphere|flat|sulc|curv|thickness))[\w\d_-]*(?P&lt;extprefix&gt;\.\w+)?'</span>
     <span class="p">)</span>
-    <span class="n">_excluded</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;extprefix&#39;</span><span class="p">,)</span>
+    <span class="n">_excluded</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'extprefix'</span><span class="p">,)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">inputs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the interface.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialize the interface."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">pattern</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
@@ -519,33 +519,33 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">in_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span>
-        <span class="n">extension</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">in_file</span><span class="o">.</span><span class="n">suffixes</span><span class="p">[</span><span class="o">-</span><span class="p">((</span><span class="n">in_file</span><span class="o">.</span><span class="n">suffixes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;.gz&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">:])</span>
+        <span class="n">extension</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">in_file</span><span class="o">.</span><span class="n">suffixes</span><span class="p">[</span><span class="o">-</span><span class="p">((</span><span class="n">in_file</span><span class="o">.</span><span class="n">suffixes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'.gz'</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">:])</span>
         <span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">in_file</span><span class="o">.</span><span class="n">name</span><span class="p">[:</span> <span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">extension</span><span class="p">)])</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;extension&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;extprefix&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">None</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="si">}{</span><span class="n">extension</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'extension'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"extprefix"</span><span class="p">,</span><span class="w"> </span><span class="kc">None</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s2">""</span><span class="si">}{</span><span class="n">extension</span><span class="si">}</span><span class="s1">'</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">info</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s1">&#39;hemi&#39;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;hemi&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;hemi&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s1">'hemi'</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'hemi'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'hemi'</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_GiftiNameSourceInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input GIFTI file&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input GIFTI file'</span><span class="p">)</span>
     <span class="n">pattern</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span>
-        <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input file name pattern (must capture named group &quot;LR&quot;)&#39;</span>
+        <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input file name pattern (must capture named group "LR")'</span>
     <span class="p">)</span>
-    <span class="n">template</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output file name template&#39;</span><span class="p">)</span>
-    <span class="n">template_kwargs</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Dict</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;additional template keyword value pairs&#39;</span><span class="p">)</span>
+    <span class="n">template</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output file name template'</span><span class="p">)</span>
+    <span class="n">template_kwargs</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Dict</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'additional template keyword value pairs'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_GiftiNameSourceOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_name</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;(partial) filename formatted according to template&#39;</span><span class="p">)</span>
+    <span class="n">out_name</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'(partial) filename formatted according to template'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="GiftiNameSource">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.GiftiNameSource">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GiftiNameSource</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Construct a new filename for a GIFTI file.</span>
 
 <span class="sd">    Construct a new filename based on an input filename, a matching pattern,</span>
@@ -554,50 +554,50 @@
 <span class="sd">    This interface is intended for use with GIFTI files, to generate names</span>
 <span class="sd">    conforming to Section 9.0 of the `GIFTI Standard`_.</span>
 
-<span class="sd">    Patterns are expected to have named groups, including one named &quot;LR&quot; that</span>
-<span class="sd">    matches &quot;l&quot; or &quot;r&quot;.</span>
+<span class="sd">    Patterns are expected to have named groups, including one named "LR" that</span>
+<span class="sd">    matches "l" or "r".</span>
 <span class="sd">    These groups must correspond to named format elements in the template.</span>
 
 <span class="sd">    .. testsetup::</span>
 
-<span class="sd">       &gt;&gt;&gt; open(&#39;lh.pial.gii&#39;, &#39;w&#39;).close()</span>
-<span class="sd">       &gt;&gt;&gt; open(&#39;rh.fsaverage.gii&#39;, &#39;w&#39;).close()</span>
+<span class="sd">       &gt;&gt;&gt; open('lh.pial.gii', 'w').close()</span>
+<span class="sd">       &gt;&gt;&gt; open('rh.fsaverage.gii', 'w').close()</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; surf_namer = GiftiNameSource()</span>
-<span class="sd">    &gt;&gt;&gt; surf_namer.inputs.pattern = r&#39;(?P&lt;LR&gt;[lr])h.(?P&lt;surf&gt;\w+).gii&#39;</span>
-<span class="sd">    &gt;&gt;&gt; surf_namer.inputs.template = r&#39;{surf}.{LR}.surf&#39;</span>
-<span class="sd">    &gt;&gt;&gt; surf_namer.inputs.in_file = &#39;lh.pial.gii&#39;</span>
+<span class="sd">    &gt;&gt;&gt; surf_namer.inputs.pattern = r'(?P&lt;LR&gt;[lr])h.(?P&lt;surf&gt;\w+).gii'</span>
+<span class="sd">    &gt;&gt;&gt; surf_namer.inputs.template = r'{surf}.{LR}.surf'</span>
+<span class="sd">    &gt;&gt;&gt; surf_namer.inputs.in_file = 'lh.pial.gii'</span>
 <span class="sd">    &gt;&gt;&gt; res = surf_namer.run()</span>
 <span class="sd">    &gt;&gt;&gt; res.outputs.out_name</span>
-<span class="sd">    &#39;pial.L.surf&#39;</span>
+<span class="sd">    'pial.L.surf'</span>
 
 <span class="sd">    &gt;&gt;&gt; func_namer = GiftiNameSource()</span>
-<span class="sd">    &gt;&gt;&gt; func_namer.inputs.pattern = r&#39;(?P&lt;LR&gt;[lr])h.(?P&lt;space&gt;\w+).gii&#39;</span>
-<span class="sd">    &gt;&gt;&gt; func_namer.inputs.template = r&#39;space-{space}.{LR}.func&#39;</span>
-<span class="sd">    &gt;&gt;&gt; func_namer.inputs.in_file = &#39;rh.fsaverage.gii&#39;</span>
+<span class="sd">    &gt;&gt;&gt; func_namer.inputs.pattern = r'(?P&lt;LR&gt;[lr])h.(?P&lt;space&gt;\w+).gii'</span>
+<span class="sd">    &gt;&gt;&gt; func_namer.inputs.template = r'space-{space}.{LR}.func'</span>
+<span class="sd">    &gt;&gt;&gt; func_namer.inputs.in_file = 'rh.fsaverage.gii'</span>
 <span class="sd">    &gt;&gt;&gt; res = func_namer.run()</span>
 <span class="sd">    &gt;&gt;&gt; res.outputs.out_name</span>
-<span class="sd">    &#39;space-fsaverage.R.func&#39;</span>
+<span class="sd">    'space-fsaverage.R.func'</span>
 
 <span class="sd">    &gt;&gt;&gt; namer = GiftiNameSource()</span>
-<span class="sd">    &gt;&gt;&gt; namer.inputs.pattern = r&#39;(?P&lt;LR&gt;[lr])h.(?P&lt;space&gt;\w+).gii&#39;</span>
-<span class="sd">    &gt;&gt;&gt; namer.inputs.template = r&#39;space-{space}_density-{density}_hemi-{LR}.func&#39;</span>
-<span class="sd">    &gt;&gt;&gt; namer.inputs.in_file = &#39;rh.fsaverage.gii&#39;</span>
-<span class="sd">    &gt;&gt;&gt; namer.inputs.template_kwargs = {&#39;density&#39;: &#39;10k&#39;}</span>
+<span class="sd">    &gt;&gt;&gt; namer.inputs.pattern = r'(?P&lt;LR&gt;[lr])h.(?P&lt;space&gt;\w+).gii'</span>
+<span class="sd">    &gt;&gt;&gt; namer.inputs.template = r'space-{space}_density-{density}_hemi-{LR}.func'</span>
+<span class="sd">    &gt;&gt;&gt; namer.inputs.in_file = 'rh.fsaverage.gii'</span>
+<span class="sd">    &gt;&gt;&gt; namer.inputs.template_kwargs = {'density': '10k'}</span>
 <span class="sd">    &gt;&gt;&gt; res = namer.run()</span>
 <span class="sd">    &gt;&gt;&gt; res.outputs.out_name</span>
-<span class="sd">    &#39;space-fsaverage_density-10k_hemi-R.func&#39;</span>
+<span class="sd">    'space-fsaverage_density-10k_hemi-R.func'</span>
 
 <span class="sd">    .. testcleanup::</span>
 
 <span class="sd">    &gt;&gt;&gt; import os</span>
-<span class="sd">    &gt;&gt;&gt; os.unlink(&#39;lh.pial.gii&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; os.unlink(&#39;rh.fsaverage.gii&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; os.unlink('lh.pial.gii')</span>
+<span class="sd">    &gt;&gt;&gt; os.unlink('rh.fsaverage.gii')</span>
 
 <span class="sd">    .. _GIFTI Standard: https://www.nitrc.org/frs/download.php/2871/GIFTI_Surface_Format.pdf</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_GiftiNameSourceInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_GiftiNameSourceOutputSpec</span>
@@ -606,27 +606,27 @@
         <span class="n">in_format</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span>
         <span class="n">in_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span>
         <span class="n">info</span> <span class="o">=</span> <span class="n">in_format</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">in_file</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
-        <span class="n">info</span><span class="p">[</span><span class="s1">&#39;LR&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s1">&#39;LR&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="n">info</span><span class="p">[</span><span class="s1">'LR'</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s1">'LR'</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">template_kwargs</span><span class="p">:</span>
             <span class="n">info</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">template_kwargs</span><span class="p">)</span>
         <span class="n">filefmt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">template</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">filefmt</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">info</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_name'</span><span class="p">]</span> <span class="o">=</span> <span class="n">filefmt</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">info</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_GiftiSetAnatomicalStructureInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;GIFTI file beginning with &quot;lh.&quot; or &quot;rh.&quot;&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'GIFTI file beginning with "lh." or "rh."'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_GiftiSetAnatomicalStructureOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output file with updated AnatomicalStructurePrimary entry&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output file with updated AnatomicalStructurePrimary entry'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="GiftiSetAnatomicalStructure">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.GiftiSetAnatomicalStructure">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GiftiSetAnatomicalStructure</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Set AnatomicalStructurePrimary attribute of GIFTI image based on filename.</span>
 
 <span class="sd">    For files that begin with ``lh.`` or ``rh.``, update the metadata to</span>
@@ -639,43 +639,43 @@
 <span class="sd">    If ``AnatomicalStructurePrimary`` is already set, this function has no</span>
 <span class="sd">    effect.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_GiftiSetAnatomicalStructureInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_GiftiSetAnatomicalStructureOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">nvpair</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;AnatomicalStruturePrimary&#39;</span> <span class="k">for</span> <span class="n">nvpair</span> <span class="ow">in</span> <span class="n">img</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">nvpair</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'AnatomicalStructurePrimary'</span> <span class="k">for</span> <span class="n">nvpair</span> <span class="ow">in</span> <span class="n">img</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">data</span><span class="p">):</span>
             <span class="n">out_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">fname</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;lh.&#39;</span><span class="p">,</span> <span class="s1">&#39;rh.&#39;</span><span class="p">):</span>
-                <span class="n">asp</span> <span class="o">=</span> <span class="s1">&#39;CortexLeft&#39;</span> <span class="k">if</span> <span class="n">fname</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;l&#39;</span> <span class="k">else</span> <span class="s1">&#39;CortexRight&#39;</span>
+            <span class="k">if</span> <span class="n">fname</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'lh.'</span><span class="p">,</span> <span class="s1">'rh.'</span><span class="p">):</span>
+                <span class="n">asp</span> <span class="o">=</span> <span class="s1">'CortexLeft'</span> <span class="k">if</span> <span class="n">fname</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'l'</span> <span class="k">else</span> <span class="s1">'CortexRight'</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;AnatomicalStructurePrimary cannot be derived from filename&#39;</span><span class="p">)</span>
-            <span class="n">img</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">gifti</span><span class="o">.</span><span class="n">GiftiNVPairs</span><span class="p">(</span><span class="s1">&#39;AnatomicalStructurePrimary&#39;</span><span class="p">,</span> <span class="n">asp</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'AnatomicalStructurePrimary cannot be derived from filename'</span><span class="p">)</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">gifti</span><span class="o">.</span><span class="n">GiftiNVPairs</span><span class="p">(</span><span class="s1">'AnatomicalStructurePrimary'</span><span class="p">,</span> <span class="n">asp</span><span class="p">))</span>
             <span class="n">out_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="n">fname</span><span class="p">)</span>
             <span class="n">img</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_GiftiToCSVInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;GIFTI file&#39;</span><span class="p">)</span>
-    <span class="n">itk_lps</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;flip XY axes&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'GIFTI file'</span><span class="p">)</span>
+    <span class="n">itk_lps</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'flip XY axes'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_GiftiToCSVOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output csv file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output csv file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="GiftiToCSV">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.GiftiToCSV">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GiftiToCSV</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts GIfTI files to CSV to make them ammenable to use with</span>
-<span class="sd">    ``antsApplyTransformsToPoints``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Converts GIfTI files to CSV to make them ammenable to use with</span>
+<span class="sd">    ``antsApplyTransformsToPoints``."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_GiftiToCSVInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_GiftiToCSVOutputSpec</span>
@@ -691,70 +691,70 @@
         <span class="n">csvdata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))))</span>
 
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;points.csv&#39;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'points.csv'</span>
         <span class="p">)</span>
         <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span>
             <span class="n">out_file</span><span class="p">,</span>
             <span class="n">csvdata</span><span class="p">,</span>
-            <span class="n">delimiter</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">,</span>
-            <span class="n">header</span><span class="o">=</span><span class="s1">&#39;x,y,z,t,label,comment&#39;</span><span class="p">,</span>
-            <span class="n">fmt</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;</span><span class="si">%.5f</span><span class="s1">&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">,</span>
+            <span class="n">header</span><span class="o">=</span><span class="s1">'x,y,z,t,label,comment'</span><span class="p">,</span>
+            <span class="n">fmt</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="si">%.5f</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'</span><span class="si">%d</span><span class="s1">'</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_CSVToGiftiInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;CSV file&#39;</span><span class="p">)</span>
-    <span class="n">gii_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;reference GIfTI file&#39;</span><span class="p">)</span>
-    <span class="n">itk_lps</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;flip XY axes&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'CSV file'</span><span class="p">)</span>
+    <span class="n">gii_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'reference GIfTI file'</span><span class="p">)</span>
+    <span class="n">itk_lps</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'flip XY axes'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_CSVToGiftiOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output GIfTI file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output GIfTI file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="CSVToGifti">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.CSVToGifti">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CSVToGifti</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts CSV files back to GIfTI, after moving vertices with</span>
-<span class="sd">    ``antsApplyTransformToPoints``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Converts CSV files back to GIfTI, after moving vertices with</span>
+<span class="sd">    ``antsApplyTransformToPoints``."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_CSVToGiftiInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_CSVToGiftiOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">gii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">gii_file</span><span class="p">)</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">usecols</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">usecols</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">itk_lps</span><span class="p">:</span>  <span class="c1"># ITK: flip X and Y around 0</span>
             <span class="n">data</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
 
         <span class="n">gii</span><span class="o">.</span><span class="n">darrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">gii</span><span class="o">.</span><span class="n">darrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">gii_file</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.transformed&#39;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">gii_file</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'.transformed'</span>
         <span class="p">)</span>
         <span class="n">gii</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_SurfacesToPointCloudInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_files</span> <span class="o">=</span> <span class="n">InputMultiPath</span><span class="p">(</span><span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input GIfTI files&#39;</span><span class="p">)</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="s1">&#39;pointcloud.ply&#39;</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output file name&#39;</span><span class="p">)</span>
+    <span class="n">in_files</span> <span class="o">=</span> <span class="n">InputMultiPath</span><span class="p">(</span><span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input GIfTI files'</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="s1">'pointcloud.ply'</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output file name'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_SurfacesToPointCloudOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output pointcloud in PLY format&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output pointcloud in PLY format'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="SurfacesToPointCloud">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.SurfacesToPointCloud">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SurfacesToPointCloud</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts multiple surfaces into a pointcloud with corresponding normals</span>
-<span class="sd">    to then apply Poisson reconstruction&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Converts multiple surfaces into a pointcloud with corresponding normals</span>
+<span class="sd">    to then apply Poisson reconstruction"""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_SurfacesToPointCloudInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_SurfacesToPointCloudOutputSpec</span>
@@ -767,7 +767,7 @@
         <span class="n">norms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">vertex_normals</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">darrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">darrays</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">giis</span><span class="p">])</span>
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_file</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
         <span class="n">pointcloud2ply</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">norms</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="n">out_file</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
@@ -776,49 +776,49 @@
     <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
         <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">argstr</span><span class="o">=</span><span class="s1">&#39;--in </span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input PLY pointcloud (vertices + normals)&#39;</span><span class="p">,</span>
+        <span class="n">argstr</span><span class="o">=</span><span class="s1">'--in </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'input PLY pointcloud (vertices + normals)'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
-        <span class="n">argstr</span><span class="o">=</span><span class="s1">&#39;--out </span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="n">argstr</span><span class="o">=</span><span class="s1">'--out </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span>
         <span class="n">keep_extension</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">name_source</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;in_file&#39;</span><span class="p">],</span>
-        <span class="n">name_template</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">_avg&#39;</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output PLY triangular mesh&#39;</span><span class="p">,</span>
+        <span class="n">name_source</span><span class="o">=</span><span class="p">[</span><span class="s1">'in_file'</span><span class="p">],</span>
+        <span class="n">name_template</span><span class="o">=</span><span class="s1">'</span><span class="si">%s</span><span class="s1">_avg'</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'output PLY triangular mesh'</span><span class="p">,</span>
     <span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_PoissonReconOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output PLY triangular mesh&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output PLY triangular mesh'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="PoissonRecon">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.PoissonRecon">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PoissonRecon</span><span class="p">(</span><span class="n">CommandLine</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Runs Poisson Reconstruction on a cloud of points + normals</span>
+<span class="w">    </span><span class="sd">"""Runs Poisson Reconstruction on a cloud of points + normals</span>
 <span class="sd">    given in PLY format.</span>
 <span class="sd">    See https://github.com/mkazhdan/PoissonRecon</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_PoissonReconInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_PoissonReconOutputSpec</span>
-    <span class="n">_cmd</span> <span class="o">=</span> <span class="s1">&#39;PoissonRecon&#39;</span></div>
+    <span class="n">_cmd</span> <span class="o">=</span> <span class="s1">'PoissonRecon'</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_PLYtoGiftiInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input PLY file&#39;</span><span class="p">)</span>
-    <span class="n">surf_key</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;reference GIfTI file&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input PLY file'</span><span class="p">)</span>
+    <span class="n">surf_key</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'reference GIfTI file'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_PLYtoGiftiOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output GIfTI file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output GIfTI file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="PLYtoGifti">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.PLYtoGifti">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PLYtoGifti</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert surfaces from PLY to GIfTI&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert surfaces from PLY to GIfTI"""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_PLYtoGiftiInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_PLYtoGiftiOutputSpec</span>
@@ -827,58 +827,58 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
         <span class="n">meta</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;GeometricType&#39;</span><span class="p">:</span> <span class="s1">&#39;Anatomical&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomWidth&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomHeight&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomDepth&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomXsize&#39;</span><span class="p">:</span> <span class="s1">&#39;1.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomYsize&#39;</span><span class="p">:</span> <span class="s1">&#39;1.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomZsize&#39;</span><span class="p">:</span> <span class="s1">&#39;1.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomX_R&#39;</span><span class="p">:</span> <span class="s1">&#39;-1.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomX_A&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomX_S&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomY_R&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomY_A&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomY_S&#39;</span><span class="p">:</span> <span class="s1">&#39;-1.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomZ_R&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomZ_A&#39;</span><span class="p">:</span> <span class="s1">&#39;1.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomZ_S&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomC_R&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomC_A&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;VolGeomC_S&#39;</span><span class="p">:</span> <span class="s1">&#39;0.0&#39;</span><span class="p">,</span>
+            <span class="s1">'GeometricType'</span><span class="p">:</span> <span class="s1">'Anatomical'</span><span class="p">,</span>
+            <span class="s1">'VolGeomWidth'</span><span class="p">:</span> <span class="s1">'256'</span><span class="p">,</span>
+            <span class="s1">'VolGeomHeight'</span><span class="p">:</span> <span class="s1">'256'</span><span class="p">,</span>
+            <span class="s1">'VolGeomDepth'</span><span class="p">:</span> <span class="s1">'256'</span><span class="p">,</span>
+            <span class="s1">'VolGeomXsize'</span><span class="p">:</span> <span class="s1">'1.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomYsize'</span><span class="p">:</span> <span class="s1">'1.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomZsize'</span><span class="p">:</span> <span class="s1">'1.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomX_R'</span><span class="p">:</span> <span class="s1">'-1.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomX_A'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomX_S'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomY_R'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomY_A'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomY_S'</span><span class="p">:</span> <span class="s1">'-1.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomZ_R'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomZ_A'</span><span class="p">:</span> <span class="s1">'1.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomZ_S'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomC_R'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomC_A'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
+            <span class="s1">'VolGeomC_S'</span><span class="p">:</span> <span class="s1">'0.0'</span><span class="p">,</span>
         <span class="p">}</span>
-        <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;AnatomicalStructurePrimary&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;Cortex</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span>
-            <span class="s1">&#39;Left&#39;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">surf_key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;lh&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="s1">&#39;Right&#39;</span>
+        <span class="n">meta</span><span class="p">[</span><span class="s1">'AnatomicalStructurePrimary'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Cortex</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span>
+            <span class="s1">'Left'</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">surf_key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'lh'</span><span class="p">)</span> <span class="k">else</span> <span class="s1">'Right'</span>
         <span class="p">)</span>
-        <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;AnatomicalStructureSecondary&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">SECONDARY_ANAT_STRUC</span><span class="p">[</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">surf_key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">meta</span><span class="p">[</span><span class="s1">'AnatomicalStructureSecondary'</span><span class="p">]</span> <span class="o">=</span> <span class="n">SECONDARY_ANAT_STRUC</span><span class="p">[</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">surf_key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="p">]</span>
-        <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;Name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">surf_key</span><span class="si">}</span><span class="s1">_average.gii&#39;</span>
+        <span class="n">meta</span><span class="p">[</span><span class="s1">'Name'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">surf_key</span><span class="si">}</span><span class="s1">_average.gii'</span>
 
-        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span> <span class="o">/</span> <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;Name&#39;</span><span class="p">]</span>
+        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span> <span class="o">/</span> <span class="n">meta</span><span class="p">[</span><span class="s1">'Name'</span><span class="p">]</span>
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">ply2gii</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="n">out_file</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_UnzipJoinedSurfacesInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
     <span class="n">in_files</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span>
-        <span class="n">InputMultiPath</span><span class="p">(</span><span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input GIfTI files&#39;</span><span class="p">)</span>
+        <span class="n">InputMultiPath</span><span class="p">(</span><span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input GIfTI files'</span><span class="p">)</span>
     <span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_UnzipJoinedSurfacesOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
     <span class="n">out_files</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span>
-        <span class="n">OutputMultiPath</span><span class="p">(</span><span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output pointcloud in PLY format&#39;</span><span class="p">)</span>
+        <span class="n">OutputMultiPath</span><span class="p">(</span><span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output pointcloud in PLY format'</span><span class="p">)</span>
     <span class="p">)</span>
-    <span class="n">surf_keys</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;surface identifier keys&#39;</span><span class="p">)</span>
+    <span class="n">surf_keys</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'surface identifier keys'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="UnzipJoinedSurfaces">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.UnzipJoinedSurfaces">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">UnzipJoinedSurfaces</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Unpack surfaces by identifier keys&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Unpack surfaces by identifier keys"""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_UnzipJoinedSurfacesInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_UnzipJoinedSurfacesOutputSpec</span>
@@ -891,39 +891,39 @@
 
         <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">in_files</span><span class="p">:</span>
             <span class="n">bname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-            <span class="n">groups</span><span class="p">[</span><span class="n">bname</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+            <span class="n">groups</span><span class="p">[</span><span class="n">bname</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'_'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_files&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sorted</span><span class="p">(</span><span class="n">els</span><span class="p">)</span> <span class="k">for</span> <span class="n">els</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;surf_keys&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_files'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sorted</span><span class="p">(</span><span class="n">els</span><span class="p">)</span> <span class="k">for</span> <span class="n">els</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'surf_keys'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CreateSurfaceROIInputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">subject_id</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;subject ID&#39;</span><span class="p">)</span>
+    <span class="n">subject_id</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'subject ID'</span><span class="p">)</span>
     <span class="n">hemisphere</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span>
-        <span class="s1">&#39;L&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;R&#39;</span><span class="p">,</span>
+        <span class="s1">'L'</span><span class="p">,</span>
+        <span class="s1">'R'</span><span class="p">,</span>
         <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;hemisphere&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'hemisphere'</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">thickness_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input GIFTI file&#39;</span><span class="p">)</span>
+    <span class="n">thickness_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input GIFTI file'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CreateSurfaceROIOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">roi_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output GIFTI file&#39;</span><span class="p">)</span>
+    <span class="n">roi_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'output GIFTI file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="CreateSurfaceROI">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.CreateSurfaceROI">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CreateSurfaceROI</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Prepare GIFTI shape file for use in cortical masking</span>
+<span class="w">    </span><span class="sd">"""Prepare GIFTI shape file for use in cortical masking</span>
 
 <span class="sd">    Distilled from the FreeSurfer2CaretConvertAndRegisterNonlinear.sh script in</span>
 <span class="sd">    DCAN-HCP PostFreeSurfer scripts (as of commit 9291324). The relevant lines</span>
 <span class="sd">    are 277-290.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">CreateSurfaceROIInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">CreateSurfaceROIOutputSpec</span>
@@ -931,18 +931,18 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">subject</span><span class="p">,</span> <span class="n">hemi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">subject_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">hemisphere</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">isdefined</span><span class="p">(</span><span class="n">subject</span><span class="p">):</span>
-            <span class="n">subject</span> <span class="o">=</span> <span class="s1">&#39;sub-XYZ&#39;</span>
+            <span class="n">subject</span> <span class="o">=</span> <span class="s1">'sub-XYZ'</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">GiftiImage</span><span class="o">.</span><span class="n">from_filename</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">thickness_file</span><span class="p">)</span>
         <span class="c1"># wb_command -set-structure (L282)</span>
-        <span class="n">img</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;AnatomicalStructurePrimary&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;L&#39;</span><span class="p">:</span> <span class="s1">&#39;CortexLeft&#39;</span><span class="p">,</span> <span class="s1">&#39;R&#39;</span><span class="p">:</span> <span class="s1">&#39;CortexRight&#39;</span><span class="p">}[</span><span class="n">hemi</span><span class="p">]</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s1">'AnatomicalStructurePrimary'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'L'</span><span class="p">:</span> <span class="s1">'CortexLeft'</span><span class="p">,</span> <span class="s1">'R'</span><span class="p">:</span> <span class="s1">'CortexRight'</span><span class="p">}[</span><span class="n">hemi</span><span class="p">]</span>
         <span class="n">darray</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">darrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="c1"># wb_command -set-map-names (L284)</span>
         <span class="n">meta</span> <span class="o">=</span> <span class="n">darray</span><span class="o">.</span><span class="n">meta</span>
-        <span class="n">meta</span><span class="p">[</span><span class="s1">&#39;Name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">hemi</span><span class="si">}</span><span class="s1">_ROI&#39;</span>
+        <span class="n">meta</span><span class="p">[</span><span class="s1">'Name'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">hemi</span><span class="si">}</span><span class="s1">_ROI'</span>
         <span class="c1"># wb_command -metric-palette calls (L285, L289) have no effect on ROI files</span>
 
         <span class="c1"># Compiling an odd sequence of math operations (L283, L288, L290) that work out to:</span>
-        <span class="c1"># wb_command -metric-math &quot;abs(var * -1) &gt; 0&quot;</span>
+        <span class="c1"># wb_command -metric-math "abs(var * -1) &gt; 0"</span>
         <span class="n">roi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">darray</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
 
         <span class="n">darray</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">gifti</span><span class="o">.</span><span class="n">GiftiDataArray</span><span class="p">(</span>
@@ -956,9 +956,9 @@
             <span class="n">meta</span><span class="o">=</span><span class="n">meta</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="n">out_filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">hemi</span><span class="si">}</span><span class="s1">.roi.native.shape.gii&#39;</span><span class="p">)</span>
+        <span class="n">out_filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">hemi</span><span class="si">}</span><span class="s1">.roi.native.shape.gii'</span><span class="p">)</span>
         <span class="n">img</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_filename</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;roi_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_filename</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'roi_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_filename</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
@@ -966,7 +966,7 @@
 <div class="viewcode-block" id="normalize_surfs">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.normalize_surfs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize_surfs</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">transform_file</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Re-center GIFTI coordinates to fit align to native T1w space.</span>
 
 <span class="sd">    For midthickness surfaces, add MidThickness metadata</span>
@@ -975,25 +975,25 @@
 <span class="sd">    https://github.com/Washington-University/workbench/blob/1b79e56/src/Algorithms/AlgorithmSurfaceApplyAffine.cxx#L73-L91</span>
 <span class="sd">    and</span>
 <span class="sd">    https://github.com/Washington-University/Pipelines/blob/ae69b9a/PostFreeSurfer/scripts/FreeSurfer2CaretConvertAndRegisterNonlinear.sh#L147</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">img</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_file</span><span class="p">)</span>
     <span class="n">transform</span> <span class="o">=</span> <span class="n">load_transform</span><span class="p">(</span><span class="n">transform_file</span><span class="p">)</span>
-    <span class="n">pointset</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">get_arrays_from_intent</span><span class="p">(</span><span class="s1">&#39;NIFTI_INTENT_POINTSET&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">pointset</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">get_arrays_from_intent</span><span class="p">(</span><span class="s1">'NIFTI_INTENT_POINTSET'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">coords</span> <span class="o">=</span> <span class="n">pointset</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">T</span>
-    <span class="n">c_ras_keys</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;VolGeomC_R&#39;</span><span class="p">,</span> <span class="s1">&#39;VolGeomC_A&#39;</span><span class="p">,</span> <span class="s1">&#39;VolGeomC_S&#39;</span><span class="p">)</span>
+    <span class="n">c_ras_keys</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'VolGeomC_R'</span><span class="p">,</span> <span class="s1">'VolGeomC_A'</span><span class="p">,</span> <span class="s1">'VolGeomC_S'</span><span class="p">)</span>
     <span class="n">ras</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="nb">float</span><span class="p">(</span><span class="n">pointset</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="n">key</span><span class="p">])]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">c_ras_keys</span><span class="p">])</span>
     <span class="n">ones</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">coords</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="c1"># Apply C_RAS translation to coordinates, then transform</span>
     <span class="n">pointset</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">transform</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">coords</span> <span class="o">+</span> <span class="n">ras</span><span class="p">,</span> <span class="n">ones</span><span class="p">)))[:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
 
-    <span class="n">secondary</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">gifti</span><span class="o">.</span><span class="n">GiftiNVPairs</span><span class="p">(</span><span class="s1">&#39;AnatomicalStructureSecondary&#39;</span><span class="p">,</span> <span class="s1">&#39;MidThickness&#39;</span><span class="p">)</span>
-    <span class="n">geom_type</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">gifti</span><span class="o">.</span><span class="n">GiftiNVPairs</span><span class="p">(</span><span class="s1">&#39;GeometricType&#39;</span><span class="p">,</span> <span class="s1">&#39;Anatomical&#39;</span><span class="p">)</span>
+    <span class="n">secondary</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">gifti</span><span class="o">.</span><span class="n">GiftiNVPairs</span><span class="p">(</span><span class="s1">'AnatomicalStructureSecondary'</span><span class="p">,</span> <span class="s1">'MidThickness'</span><span class="p">)</span>
+    <span class="n">geom_type</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">gifti</span><span class="o">.</span><span class="n">GiftiNVPairs</span><span class="p">(</span><span class="s1">'GeometricType'</span><span class="p">,</span> <span class="s1">'Anatomical'</span><span class="p">)</span>
     <span class="n">has_ass</span> <span class="o">=</span> <span class="n">has_geo</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">for</span> <span class="n">nvpair</span> <span class="ow">in</span> <span class="n">pointset</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">data</span><span class="p">:</span>
         <span class="c1"># Remove C_RAS translation from metadata to avoid double-dipping in FreeSurfer</span>
         <span class="k">if</span> <span class="n">nvpair</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">c_ras_keys</span><span class="p">:</span>
-            <span class="n">nvpair</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="s1">&#39;0.000000&#39;</span>
+            <span class="n">nvpair</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="s1">'0.000000'</span>
         <span class="c1"># Check for missing metadata</span>
         <span class="k">elif</span> <span class="n">nvpair</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">secondary</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
             <span class="n">has_ass</span> <span class="o">=</span> <span class="kc">True</span>
@@ -1001,7 +1001,7 @@
             <span class="n">has_geo</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">in_file</span><span class="p">)</span>
     <span class="c1"># Update metadata for MidThickness/graymid surfaces</span>
-    <span class="k">if</span> <span class="s1">&#39;midthickness&#39;</span> <span class="ow">in</span> <span class="n">fname</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">or</span> <span class="s1">&#39;graymid&#39;</span> <span class="ow">in</span> <span class="n">fname</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+    <span class="k">if</span> <span class="s1">'midthickness'</span> <span class="ow">in</span> <span class="n">fname</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">or</span> <span class="s1">'graymid'</span> <span class="ow">in</span> <span class="n">fname</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_ass</span><span class="p">:</span>
             <span class="n">pointset</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">secondary</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_geo</span><span class="p">:</span>
@@ -1018,7 +1018,7 @@
 <div class="viewcode-block" id="load_transform">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.load_transform">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">load_transform</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Load affine transform from file</span>
+<span class="w">    </span><span class="sd">"""Load affine transform from file</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1029,31 +1029,31 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    affine : (4, 4) numpy.ndarray</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">fname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">fname</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.mat&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">fname</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.mat'</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">fname</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.lta&#39;</span><span class="p">):</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">fname</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.lta'</span><span class="p">):</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fobj</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s1">&#39;1 4 4&#39;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s1">'1 4 4'</span><span class="p">):</span>
                     <span class="k">break</span>
             <span class="n">lines</span> <span class="o">=</span> <span class="n">fobj</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">4</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">genfromtxt</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Unknown transform type; pass FSL (.mat) or LTA (.lta)&#39;</span><span class="p">)</span></div>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Unknown transform type; pass FSL (.mat) or LTA (.lta)'</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="vertex_normals">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.vertex_normals">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">vertex_normals</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculates the normals of a triangular mesh&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Calculates the normals of a triangular mesh"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">normalize_v3</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Normalize a numpy array of 3 component vectors shape=(n,3)&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Normalize a numpy array of 3 component vectors shape=(n,3)"""</span>
         <span class="n">lens</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">arr</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">arr</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
         <span class="n">arr</span> <span class="o">/=</span> <span class="n">lens</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
 
@@ -1073,18 +1073,18 @@
 <div class="viewcode-block" id="pointcloud2ply">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.pointcloud2ply">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pointcloud2ply</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">normals</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts the file to PLY format&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Converts the file to PLY format"""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pyntcloud</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyntCloud</span>
 
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">vertices</span><span class="p">,</span> <span class="n">normals</span><span class="p">)))</span>
-    <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="s1">&#39;nx&#39;</span><span class="p">,</span> <span class="s1">&#39;ny&#39;</span><span class="p">,</span> <span class="s1">&#39;nz&#39;</span><span class="p">]</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">,</span> <span class="s1">'nx'</span><span class="p">,</span> <span class="s1">'ny'</span><span class="p">,</span> <span class="s1">'nz'</span><span class="p">]</span>
     <span class="n">cloud</span> <span class="o">=</span> <span class="n">PyntCloud</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">out_file</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pointcloud.ply&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="n">out_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'pointcloud.ply'</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
 
     <span class="n">cloud</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">out_file</span></div>
@@ -1094,7 +1094,7 @@
 <div class="viewcode-block" id="ply2gii">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.surf.html#niworkflows.interfaces.surf.ply2gii">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ply2gii</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert from ply to GIfTI&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert from ply to GIfTI"""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">nibabel.gifti</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -1112,8 +1112,8 @@
     <span class="c1"># Update centroid metadata</span>
     <span class="n">metadata</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
         <span class="nb">zip</span><span class="p">(</span>
-            <span class="p">(</span><span class="s1">&#39;SurfaceCenterX&#39;</span><span class="p">,</span> <span class="s1">&#39;SurfaceCenterY&#39;</span><span class="p">,</span> <span class="s1">&#39;SurfaceCenterZ&#39;</span><span class="p">),</span>
-            <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">surf</span><span class="o">.</span><span class="n">centroid</span><span class="p">],</span>
+            <span class="p">(</span><span class="s1">'SurfaceCenterX'</span><span class="p">,</span> <span class="s1">'SurfaceCenterY'</span><span class="p">,</span> <span class="s1">'SurfaceCenterZ'</span><span class="p">),</span>
+            <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">surf</span><span class="o">.</span><span class="n">centroid</span><span class="p">],</span>
             <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">)</span>
@@ -1121,16 +1121,16 @@
     <span class="c1"># Prepare data arrays</span>
     <span class="n">da</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">GiftiDataArray</span><span class="p">(</span>
-            <span class="n">data</span><span class="o">=</span><span class="n">surf</span><span class="o">.</span><span class="n">xyz</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float32&#39;</span><span class="p">),</span>
-            <span class="n">datatype</span><span class="o">=</span><span class="s1">&#39;NIFTI_TYPE_FLOAT32&#39;</span><span class="p">,</span>
-            <span class="n">intent</span><span class="o">=</span><span class="s1">&#39;NIFTI_INTENT_POINTSET&#39;</span><span class="p">,</span>
+            <span class="n">data</span><span class="o">=</span><span class="n">surf</span><span class="o">.</span><span class="n">xyz</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'float32'</span><span class="p">),</span>
+            <span class="n">datatype</span><span class="o">=</span><span class="s1">'NIFTI_TYPE_FLOAT32'</span><span class="p">,</span>
+            <span class="n">intent</span><span class="o">=</span><span class="s1">'NIFTI_INTENT_POINTSET'</span><span class="p">,</span>
             <span class="n">meta</span><span class="o">=</span><span class="n">GiftiMetaData</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">metadata</span><span class="p">),</span>
             <span class="n">coordsys</span><span class="o">=</span><span class="n">GiftiCoordSystem</span><span class="p">(</span><span class="n">xform</span><span class="o">=</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">xformspace</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
         <span class="p">),</span>
         <span class="n">GiftiDataArray</span><span class="p">(</span>
             <span class="n">data</span><span class="o">=</span><span class="n">surf</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
-            <span class="n">datatype</span><span class="o">=</span><span class="s1">&#39;NIFTI_TYPE_INT32&#39;</span><span class="p">,</span>
-            <span class="n">intent</span><span class="o">=</span><span class="s1">&#39;NIFTI_INTENT_TRIANGLE&#39;</span><span class="p">,</span>
+            <span class="n">datatype</span><span class="o">=</span><span class="s1">'NIFTI_TYPE_INT32'</span><span class="p">,</span>
+            <span class="n">intent</span><span class="o">=</span><span class="s1">'NIFTI_INTENT_TRIANGLE'</span><span class="p">,</span>
             <span class="n">coordsys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">)</span>
@@ -1138,7 +1138,7 @@
 
     <span class="k">if</span> <span class="n">out_file</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
-            <span class="n">in_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.gii&#39;</span><span class="p">,</span> <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+            <span class="n">in_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'.gii'</span><span class="p">,</span> <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
         <span class="p">)</span>
 
     <span class="n">surfgii</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">out_file</span><span class="p">))</span>
@@ -1188,9 +1188,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

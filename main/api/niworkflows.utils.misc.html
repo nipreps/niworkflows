@@ -5,8 +5,8 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="niworkflows.utils.spaces module" href="niworkflows.utils.spaces.html"><link rel="prev" title="niworkflows.utils.images module" href="niworkflows.utils.images.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.utils.misc module - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.utils.misc module - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,14 +183,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -336,9 +336,9 @@
 <span class="sig-prename descclassname"><span class="pre">niworkflows.utils.misc.</span></span><span class="sig-name descname"><span class="pre">add_suffix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/utils/misc.html#add_suffix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.misc.add_suffix" title="Link to this definition">¶</a></dt>
 <dd><p>Wrap nipype’s fname_presuffix to conveniently just add a prefix</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">add_suffix</span><span class="p">([</span>
-<span class="gp">... </span>    <span class="s1">&#39;/path/to/sub-045_ses-test_T1w.nii.gz&#39;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s1">&#39;/path/to/sub-045_ses-retest_T1w.nii.gz&#39;</span><span class="p">],</span> <span class="s1">&#39;_test&#39;</span><span class="p">)</span>
-<span class="go">&#39;sub-045_ses-test_T1w_test.nii.gz&#39;</span>
+<span class="gp">... </span>    <span class="s1">'/path/to/sub-045_ses-test_T1w.nii.gz'</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s1">'/path/to/sub-045_ses-retest_T1w.nii.gz'</span><span class="p">],</span> <span class="s1">'_test'</span><span class="p">)</span>
+<span class="go">'sub-045_ses-test_T1w_test.nii.gz'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -357,14 +357,14 @@
 <span class="sig-prename descclassname"><span class="pre">niworkflows.utils.misc.</span></span><span class="sig-name descname"><span class="pre">fix_multi_T1w_source_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_files</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/utils/misc.html#fix_multi_T1w_source_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.misc.fix_multi_T1w_source_name" title="Link to this definition">¶</a></dt>
 <dd><p>Make up a generic source name when there are multiple T1s</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix_multi_T1w_source_name</span><span class="p">([</span>
-<span class="gp">... </span>    <span class="s1">&#39;/path/to/sub-045_ses-test_T1w.nii.gz&#39;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s1">&#39;/path/to/sub-045_ses-retest_T1w.nii.gz&#39;</span><span class="p">])</span>
-<span class="go">&#39;/path/to/sub-045_T1w.nii.gz&#39;</span>
+<span class="gp">... </span>    <span class="s1">'/path/to/sub-045_ses-test_T1w.nii.gz'</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s1">'/path/to/sub-045_ses-retest_T1w.nii.gz'</span><span class="p">])</span>
+<span class="go">'/path/to/sub-045_T1w.nii.gz'</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix_multi_T1w_source_name</span><span class="p">([</span>
-<span class="gp">... </span>   <span class="p">(</span><span class="s1">&#39;/path/to/sub-045-echo-1_T1w.nii.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;path/to/sub-045-echo-2_T1w.nii.gz&#39;</span><span class="p">)])</span>
-<span class="go">&#39;/path/to/sub-045_T1w.nii.gz&#39;</span>
+<span class="gp">... </span>   <span class="p">(</span><span class="s1">'/path/to/sub-045-echo-1_T1w.nii.gz'</span><span class="p">,</span> <span class="s1">'path/to/sub-045-echo-2_T1w.nii.gz'</span><span class="p">)])</span>
+<span class="go">'/path/to/sub-045_T1w.nii.gz'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -373,43 +373,43 @@
 <dt class="sig sig-object py" id="niworkflows.utils.misc.get_template_specs">
 <span class="sig-prename descclassname"><span class="pre">niworkflows.utils.misc.</span></span><span class="sig-name descname"><span class="pre">get_template_specs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_template</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">template_spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_resolution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/utils/misc.html#get_template_specs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.misc.get_template_specs" title="Link to this definition">¶</a></dt>
 <dd><p>Parse template specifications</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">&#39;MNI152NLin2009cAsym&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;suffix&#39;</span><span class="p">:</span> <span class="s1">&#39;T1w&#39;</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
-<span class="go">{&#39;resolution&#39;: 1}</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">'MNI152NLin2009cAsym'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'suffix'</span><span class="p">:</span> <span class="s1">'T1w'</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">{'resolution': 1}</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">&#39;MNI152NLin2009cAsym&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;res&#39;</span><span class="p">:</span> <span class="s1">&#39;2&#39;</span><span class="p">,</span> <span class="s1">&#39;suffix&#39;</span><span class="p">:</span> <span class="s1">&#39;T1w&#39;</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
-<span class="go">{&#39;resolution&#39;: &#39;2&#39;}</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">'MNI152NLin2009cAsym'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'res'</span><span class="p">:</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'suffix'</span><span class="p">:</span> <span class="s1">'T1w'</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">{'resolution': '2'}</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">specs</span> <span class="o">=</span> <span class="n">get_template_specs</span><span class="p">(</span><span class="s1">&#39;MNIInfant&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;res&#39;</span><span class="p">:</span> <span class="s1">&#39;2&#39;</span><span class="p">,</span> <span class="s1">&#39;cohort&#39;</span><span class="p">:</span> <span class="s1">&#39;10&#39;</span><span class="p">,</span> <span class="s1">&#39;suffix&#39;</span><span class="p">:</span> <span class="s1">&#39;T1w&#39;</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">specs</span> <span class="o">=</span> <span class="n">get_template_specs</span><span class="p">(</span><span class="s1">'MNIInfant'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'res'</span><span class="p">:</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'cohort'</span><span class="p">:</span> <span class="s1">'10'</span><span class="p">,</span> <span class="s1">'suffix'</span><span class="p">:</span> <span class="s1">'T1w'</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">specs</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
-<span class="go">[(&#39;cohort&#39;, &#39;10&#39;), (&#39;resolution&#39;, &#39;2&#39;)]</span>
+<span class="go">[('cohort', '10'), ('resolution', '2')]</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">&#39;MNI152NLin2009cAsym&#39;</span><span class="p">,</span>
-<span class="gp">... </span>                   <span class="p">{</span><span class="s1">&#39;suffix&#39;</span><span class="p">:</span> <span class="s1">&#39;T1w&#39;</span><span class="p">,</span> <span class="s1">&#39;cohort&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span> 
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">'MNI152NLin2009cAsym'</span><span class="p">,</span>
+<span class="gp">... </span>                   <span class="p">{</span><span class="s1">'suffix'</span><span class="p">:</span> <span class="s1">'T1w'</span><span class="p">,</span> <span class="s1">'cohort'</span><span class="p">:</span> <span class="mi">1</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="gr">RuntimeError</span><span class="w">:</span>
 <span class="x">...</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">&#39;MNI152NLin2009cAsym&#39;</span><span class="p">,</span>
-<span class="gp">... </span>                   <span class="p">{</span><span class="s1">&#39;suffix&#39;</span><span class="p">:</span> <span class="s1">&#39;T1w&#39;</span><span class="p">,</span> <span class="s1">&#39;res&#39;</span><span class="p">:</span> <span class="s1">&#39;1|2&#39;</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span> 
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">'MNI152NLin2009cAsym'</span><span class="p">,</span>
+<span class="gp">... </span>                   <span class="p">{</span><span class="s1">'suffix'</span><span class="p">:</span> <span class="s1">'T1w'</span><span class="p">,</span> <span class="s1">'res'</span><span class="p">:</span> <span class="s1">'1|2'</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="gr">RuntimeError</span><span class="w">:</span>
 <span class="x">...</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">&#39;UNCInfant&#39;</span><span class="p">,</span>
-<span class="gp">... </span>                   <span class="p">{</span><span class="s1">&#39;suffix&#39;</span><span class="p">:</span> <span class="s1">&#39;T1w&#39;</span><span class="p">,</span> <span class="s1">&#39;res&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span> 
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">'UNCInfant'</span><span class="p">,</span>
+<span class="gp">... </span>                   <span class="p">{</span><span class="s1">'suffix'</span><span class="p">:</span> <span class="s1">'T1w'</span><span class="p">,</span> <span class="s1">'res'</span><span class="p">:</span> <span class="mi">1</span><span class="p">})[</span><span class="mi">1</span><span class="p">]</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="gr">RuntimeError</span><span class="w">:</span>
 <span class="x">...</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">&#39;UNCInfant&#39;</span><span class="p">,</span>
-<span class="gp">... </span>                   <span class="p">{</span><span class="s1">&#39;cohort&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;suffix&#39;</span><span class="p">:</span> <span class="s1">&#39;T1w&#39;</span><span class="p">,</span> <span class="s1">&#39;res&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="n">fallback</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
-<span class="go">{&#39;resolution&#39;: None, &#39;cohort&#39;: 1}</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_template_specs</span><span class="p">(</span><span class="s1">'UNCInfant'</span><span class="p">,</span>
+<span class="gp">... </span>                   <span class="p">{</span><span class="s1">'cohort'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'suffix'</span><span class="p">:</span> <span class="s1">'T1w'</span><span class="p">,</span> <span class="s1">'res'</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="n">fallback</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">{'resolution': None, 'cohort': 1}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -424,20 +424,20 @@
 <span class="sig-prename descclassname"><span class="pre">niworkflows.utils.misc.</span></span><span class="sig-name descname"><span class="pre">splitext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/utils/misc.html#splitext"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.utils.misc.splitext" title="Link to this definition">¶</a></dt>
 <dd><p>Split filename in name and extension (.gz safe).</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">&#39;some/file.nii.gz&#39;</span><span class="p">)</span>
-<span class="go">(&#39;file&#39;, &#39;.nii.gz&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">&#39;some/other/file.nii&#39;</span><span class="p">)</span>
-<span class="go">(&#39;file&#39;, &#39;.nii&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">&#39;otherext.tar.gz&#39;</span><span class="p">)</span>
-<span class="go">(&#39;otherext&#39;, &#39;.tar.gz&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">&#39;text.txt&#39;</span><span class="p">)</span>
-<span class="go">(&#39;text&#39;, &#39;.txt&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">&#39;some/figure.svg&#39;</span><span class="p">)</span>
-<span class="go">(&#39;figure&#39;, &#39;.svg&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">&#39;some/figure.svg.gz&#39;</span><span class="p">)</span>
-<span class="go">(&#39;figure&#39;, &#39;.svg.gz&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">&#39;some/sub-01_bold.func.gii&#39;</span><span class="p">)</span>
-<span class="go">(&#39;sub-01_bold.func&#39;, &#39;.gii&#39;)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">'some/file.nii.gz'</span><span class="p">)</span>
+<span class="go">('file', '.nii.gz')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">'some/other/file.nii'</span><span class="p">)</span>
+<span class="go">('file', '.nii')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">'otherext.tar.gz'</span><span class="p">)</span>
+<span class="go">('otherext', '.tar.gz')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">'text.txt'</span><span class="p">)</span>
+<span class="go">('text', '.txt')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">'some/figure.svg'</span><span class="p">)</span>
+<span class="go">('figure', '.svg')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">'some/figure.svg.gz'</span><span class="p">)</span>
+<span class="go">('figure', '.svg.gz')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">splitext</span><span class="p">(</span><span class="s1">'some/sub-01_bold.func.gii'</span><span class="p">)</span>
+<span class="go">('sub-01_bold.func', '.gii')</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -517,9 +517,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/js/version-switch.js?v=84132a83"></script>
     </body>

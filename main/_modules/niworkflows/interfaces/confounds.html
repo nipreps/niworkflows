@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.interfaces.confounds - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.interfaces.confounds - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Select terms for a confound model, and compute any requisite expansions.&quot;&quot;&quot;</span>
+<span class="sd">"""Select terms for a confound model, and compute any requisite expansions."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">operator</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -370,25 +370,25 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FSLMotionParamsInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">xfm_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Head motion transform file&#39;</span><span class="p">)</span>
-    <span class="n">boldref_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;BOLD reference file&#39;</span><span class="p">)</span>
+    <span class="n">xfm_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Head motion transform file'</span><span class="p">)</span>
+    <span class="n">boldref_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'BOLD reference file'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FSLMotionParamsOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output motion parameters file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'Output motion parameters file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="FSLMotionParams">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.FSLMotionParams">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FSLMotionParams</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reconstruct FSL motion parameters from affine transforms.</span>
+<span class="w">    </span><span class="sd">"""Reconstruct FSL motion parameters from affine transforms.</span>
 
-<span class="sd">    The parameters are MCFLIRT&#39;s, on the RAS+ axes closest to the boldref grid:</span>
+<span class="sd">    The parameters are MCFLIRT's, on the RAS+ axes closest to the boldref grid:</span>
 <span class="sd">    ``trans_*`` (mm) and ``rot_*`` (rad, right-handed) describe the correction</span>
 <span class="sd">    that maps each volume onto the reference.</span>
-<span class="sd">    Rotations are composed in MCFLIRT&#39;s order, and translations are relative to</span>
-<span class="sd">    the reference&#39;s center of gravity, as MCFLIRT computes it.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    Rotations are composed in MCFLIRT's order, and translations are relative to</span>
+<span class="sd">    the reference's center of gravity, as MCFLIRT computes it.</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_FSLMotionParamsInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_FSLMotionParamsOutputSpec</span>
@@ -397,14 +397,14 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndimage</span> <span class="k">as</span> <span class="n">ndi</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform</span> <span class="k">as</span> <span class="n">sst</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">boldref_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_motion.tsv&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">boldref_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_motion.tsv'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
         <span class="p">)</span>
 
         <span class="n">boldref</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">boldref_file</span><span class="p">)</span>
         <span class="n">ornt</span> <span class="o">=</span> <span class="n">io_orientation</span><span class="p">(</span><span class="n">boldref</span><span class="o">.</span><span class="n">affine</span><span class="p">)</span>
 
-        <span class="c1"># FSL&#39;s cog(&quot;scaled_mm&quot;): on load, newimage reverses the first voxel axis of</span>
+        <span class="c1"># FSL's cog("scaled_mm"): on load, newimage reverses the first voxel axis of</span>
         <span class="c1"># images with a positive determinant, and calc_cog weights voxels by value - min</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">boldref</span><span class="o">.</span><span class="n">get_fdata</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">boldref</span><span class="o">.</span><span class="n">affine</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -421,7 +421,7 @@
         <span class="n">fsl_hmc</span> <span class="o">=</span> <span class="n">nt</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">fsl</span><span class="o">.</span><span class="n">FSLLinearTransformArray</span><span class="o">.</span><span class="n">from_ras</span><span class="p">(</span>
             <span class="n">hmc</span><span class="o">.</span><span class="n">matrix</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">boldref</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="n">boldref</span>
         <span class="p">)</span>
-        <span class="n">fsl_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">xfm</span><span class="p">[</span><span class="s1">&#39;parameters&#39;</span><span class="p">]</span> <span class="k">for</span> <span class="n">xfm</span> <span class="ow">in</span> <span class="n">fsl_hmc</span><span class="o">.</span><span class="n">xforms</span><span class="p">])</span>
+        <span class="n">fsl_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">xfm</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">]</span> <span class="k">for</span> <span class="n">xfm</span> <span class="ow">in</span> <span class="n">fsl_hmc</span><span class="o">.</span><span class="n">xforms</span><span class="p">])</span>
 
         <span class="c1"># Ax = Mx + b</span>
         <span class="n">M</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">fsl_matrix</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">fsl_matrix</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
@@ -430,7 +430,7 @@
 
         <span class="c1"># FSL composes M = Rx(-rot_x) @ Ry(-rot_y) @ Rz(-rot_z)</span>
         <span class="c1"># Extracting XYZ retrieves negative rotations, so negate</span>
-        <span class="n">rot_xyz</span> <span class="o">=</span> <span class="o">-</span><span class="n">sst</span><span class="o">.</span><span class="n">Rotation</span><span class="o">.</span><span class="n">from_matrix</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="o">.</span><span class="n">as_euler</span><span class="p">(</span><span class="s1">&#39;XYZ&#39;</span><span class="p">)</span>
+        <span class="n">rot_xyz</span> <span class="o">=</span> <span class="o">-</span><span class="n">sst</span><span class="o">.</span><span class="n">Rotation</span><span class="o">.</span><span class="n">from_matrix</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="o">.</span><span class="n">as_euler</span><span class="p">(</span><span class="s1">'XYZ'</span><span class="p">)</span>
 
         <span class="c1"># inv_ornt_aff provides an affine that permutes and flips from RAS+ to the image</span>
         <span class="c1"># orientation. We updated ornt above to account for the left-handed constraint.</span>
@@ -441,35 +441,35 @@
 
         <span class="n">params</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
             <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">((</span><span class="n">trans_xyz</span><span class="p">,</span> <span class="n">rot_xyz</span><span class="p">)),</span>
-            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;trans_x&#39;</span><span class="p">,</span> <span class="s1">&#39;trans_y&#39;</span><span class="p">,</span> <span class="s1">&#39;trans_z&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_x&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_y&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_z&#39;</span><span class="p">],</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'trans_x'</span><span class="p">,</span> <span class="s1">'trans_y'</span><span class="p">,</span> <span class="s1">'trans_z'</span><span class="p">,</span> <span class="s1">'rot_x'</span><span class="p">,</span> <span class="s1">'rot_y'</span><span class="p">,</span> <span class="s1">'rot_z'</span><span class="p">],</span>
         <span class="p">)</span>
 
-        <span class="n">params</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">&#39;n/a&#39;</span><span class="p">)</span>
+        <span class="n">params</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">'n/a'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FSLRMSDeviationInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">xfm_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Head motion transform file&#39;</span><span class="p">)</span>
-    <span class="n">boldref_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;BOLD reference file&#39;</span><span class="p">)</span>
+    <span class="n">xfm_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Head motion transform file'</span><span class="p">)</span>
+    <span class="n">boldref_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'BOLD reference file'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FSLRMSDeviationOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output motion parameters file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'Output motion parameters file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="FSLRMSDeviation">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.FSLRMSDeviation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FSLRMSDeviation</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reconstruct FSL root mean square deviation from affine transforms.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Reconstruct FSL root mean square deviation from affine transforms."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_FSLRMSDeviationInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_FSLRMSDeviationOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">boldref_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_motion.tsv&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">boldref_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_motion.tsv'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
         <span class="p">)</span>
 
         <span class="n">boldref</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">boldref_file</span><span class="p">)</span>
@@ -481,7 +481,7 @@
         <span class="n">fsl_hmc</span> <span class="o">=</span> <span class="n">nt</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">fsl</span><span class="o">.</span><span class="n">FSLLinearTransformArray</span><span class="o">.</span><span class="n">from_ras</span><span class="p">(</span>
             <span class="n">hmc</span><span class="o">.</span><span class="n">matrix</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">boldref</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="n">boldref</span>
         <span class="p">)</span>
-        <span class="n">fsl_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">xfm</span><span class="p">[</span><span class="s1">&#39;parameters&#39;</span><span class="p">]</span> <span class="k">for</span> <span class="n">xfm</span> <span class="ow">in</span> <span class="n">fsl_hmc</span><span class="o">.</span><span class="n">xforms</span><span class="p">])</span>
+        <span class="n">fsl_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">xfm</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">]</span> <span class="k">for</span> <span class="n">xfm</span> <span class="ow">in</span> <span class="n">fsl_hmc</span><span class="o">.</span><span class="n">xforms</span><span class="p">])</span>
 
         <span class="n">diff</span> <span class="o">=</span> <span class="n">fsl_matrix</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">fsl_matrix</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
         <span class="n">M</span> <span class="o">=</span> <span class="n">diff</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span>
@@ -498,62 +498,62 @@
             <span class="p">]</span>
         <span class="p">)</span>
 
-        <span class="n">params</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">rmsd</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;rmsd&#39;</span><span class="p">])</span>
-        <span class="n">params</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">&#39;n/a&#39;</span><span class="p">)</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">rmsd</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'rmsd'</span><span class="p">])</span>
+        <span class="n">params</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">'n/a'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FramewiseDisplacementInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Head motion transform file&#39;</span><span class="p">)</span>
-    <span class="n">radius</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Float</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Radius of the head in mm&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Head motion transform file'</span><span class="p">)</span>
+    <span class="n">radius</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Float</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Radius of the head in mm'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FramewiseDisplacementOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output framewise displacement file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'Output framewise displacement file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="FramewiseDisplacement">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.FramewiseDisplacement">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FramewiseDisplacement</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate framewise displacement estimates.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Calculate framewise displacement estimates."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_FramewiseDisplacementInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_FramewiseDisplacementOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_fd.tsv&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_fd.tsv'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
         <span class="p">)</span>
 
-        <span class="n">motion</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">motion</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
 
         <span class="c1"># Filter and ensure we have all parameters</span>
-        <span class="n">diff</span> <span class="o">=</span> <span class="n">motion</span><span class="p">[[</span><span class="s1">&#39;trans_x&#39;</span><span class="p">,</span> <span class="s1">&#39;trans_y&#39;</span><span class="p">,</span> <span class="s1">&#39;trans_z&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_x&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_y&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_z&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
-        <span class="n">diff</span><span class="p">[[</span><span class="s1">&#39;rot_x&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_y&#39;</span><span class="p">,</span> <span class="s1">&#39;rot_z&#39;</span><span class="p">]]</span> <span class="o">*=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">radius</span>
+        <span class="n">diff</span> <span class="o">=</span> <span class="n">motion</span><span class="p">[[</span><span class="s1">'trans_x'</span><span class="p">,</span> <span class="s1">'trans_y'</span><span class="p">,</span> <span class="s1">'trans_z'</span><span class="p">,</span> <span class="s1">'rot_x'</span><span class="p">,</span> <span class="s1">'rot_y'</span><span class="p">,</span> <span class="s1">'rot_z'</span><span class="p">]]</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+        <span class="n">diff</span><span class="p">[[</span><span class="s1">'rot_x'</span><span class="p">,</span> <span class="s1">'rot_y'</span><span class="p">,</span> <span class="s1">'rot_z'</span><span class="p">]]</span> <span class="o">*=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">radius</span>
 
-        <span class="n">fd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">diff</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">skipna</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;FramewiseDisplacement&#39;</span><span class="p">])</span>
+        <span class="n">fd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">diff</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">skipna</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'FramewiseDisplacement'</span><span class="p">])</span>
 
-        <span class="n">fd</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">&#39;n/a&#39;</span><span class="p">)</span>
+        <span class="n">fd</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">'n/a'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_NormalizeMotionParamsInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;the input parameters file&#39;</span><span class="p">)</span>
-    <span class="nb">format</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">&#39;FSL&#39;</span><span class="p">,</span> <span class="s1">&#39;AFNI&#39;</span><span class="p">,</span> <span class="s1">&#39;FSFAST&#39;</span><span class="p">,</span> <span class="s1">&#39;NIPY&#39;</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output format&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'the input parameters file'</span><span class="p">)</span>
+    <span class="nb">format</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">'FSL'</span><span class="p">,</span> <span class="s1">'AFNI'</span><span class="p">,</span> <span class="s1">'FSFAST'</span><span class="p">,</span> <span class="s1">'NIPY'</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output format'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_NormalizeMotionParamsOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;written file path&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'written file path'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="NormalizeMotionParams">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.NormalizeMotionParams">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NormalizeMotionParams</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert input motion parameters into the designated convention.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert input motion parameters into the designated convention."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_NormalizeMotionParamsInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_NormalizeMotionParamsOutputSpec</span>
@@ -563,8 +563,8 @@
         <span class="n">mpars</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">apply_along_axis</span><span class="p">(</span>
             <span class="n">func1d</span><span class="o">=</span><span class="n">normalize_mc_params</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">arr</span><span class="o">=</span><span class="n">mpars</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">format</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="s1">&#39;motion_params.txt&#39;</span><span class="p">)</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">],</span> <span class="n">mpars</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="s1">'motion_params.txt'</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">],</span> <span class="n">mpars</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
@@ -573,13 +573,13 @@
     <span class="n">confounds_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
         <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;TSV containing confound time series for &#39;</span>
-        <span class="s1">&#39;expansion according to the specified formula.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'TSV containing confound time series for '</span>
+        <span class="s1">'expansion according to the specified formula.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">model_formula</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span>
-        <span class="s1">&#39;(dd1(rps + wm + csf + gsr))^^2 + others&#39;</span><span class="p">,</span>
+        <span class="s1">'(dd1(rps + wm + csf + gsr))^^2 + others'</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s2">"""</span><span class="se">\</span>
 <span class="s2">Formula for generating model expansions. By default, the</span>
 <span class="s2">32-parameter expansion will be generated. Note that any expressions</span>
 <span class="s2">to be expanded *must* be in parentheses, even if they include only</span>
@@ -604,19 +604,19 @@
 <span class="s2">    concatenate those expansion terms to all other regressor columns</span>
 <span class="s2">    in the confounds file.</span>
 
-<span class="s2">&quot;&quot;&quot;</span><span class="p">,</span>
+<span class="s2">"""</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output path&#39;</span><span class="p">)</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'Output path'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ExpandModelOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">confounds_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output confounds file&#39;</span><span class="p">)</span>
+    <span class="n">confounds_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Output confounds file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="ExpandModel">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.ExpandModel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ExpandModel</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expand a confound model according to a specified formula.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Expand a confound model according to a specified formula."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ExpandModelInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ExpandModelOutputSpec</span>
@@ -627,19 +627,19 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">confounds_file</span><span class="p">,</span>
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_expansion.tsv&#39;</span><span class="p">,</span>
+                <span class="n">suffix</span><span class="o">=</span><span class="s1">'_expansion.tsv'</span><span class="p">,</span>
                 <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span>
                 <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="p">)</span>
 
-        <span class="n">confounds_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">confounds_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">confounds_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">confounds_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">confounds_data</span> <span class="o">=</span> <span class="n">parse_formula</span><span class="p">(</span>
             <span class="n">model_formula</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">model_formula</span><span class="p">,</span>
             <span class="n">parent_data</span><span class="o">=</span><span class="n">confounds_data</span><span class="p">,</span>
             <span class="n">unscramble</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">confounds_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">&#39;n/a&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;confounds_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="n">confounds_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">'n/a'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'confounds_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
@@ -648,55 +648,55 @@
     <span class="n">confounds_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
         <span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;TSV containing criterion time series (e.g., framewise &#39;</span>
-        <span class="s1">&#39;displacement, DVARS) to be used for creating spike regressors.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'TSV containing criterion time series (e.g., framewise '</span>
+        <span class="s1">'displacement, DVARS) to be used for creating spike regressors.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">fd_thresh</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Float</span><span class="p">(</span>
         <span class="mf">0.5</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Minimum framewise displacement threshold for flagging a frame as a spike.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Minimum framewise displacement threshold for flagging a frame as a spike.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">dvars_thresh</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Float</span><span class="p">(</span>
         <span class="mf">1.5</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Minimum standardised DVARS threshold for flagging a frame as a spike.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Minimum standardised DVARS threshold for flagging a frame as a spike.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">header_prefix</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span>
-        <span class="s1">&#39;motion_outlier&#39;</span><span class="p">,</span>
+        <span class="s1">'motion_outlier'</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Prefix for spikes in the output TSV header&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Prefix for spikes in the output TSV header'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">lags</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span>
         <span class="n">traits</span><span class="o">.</span><span class="n">Int</span><span class="p">,</span>
         <span class="n">value</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Relative indices of lagging frames to flag for each flagged frame&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Relative indices of lagging frames to flag for each flagged frame'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">minimum_contiguous</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Either</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
         <span class="n">traits</span><span class="o">.</span><span class="n">Int</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Minimum number of contiguous volumes required to avoid flagging as a spike&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Minimum number of contiguous volumes required to avoid flagging as a spike'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">concatenate</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span>
         <span class="kc">True</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Indicates whether to concatenate spikes to existing confounds or return spikes only&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Indicates whether to concatenate spikes to existing confounds or return spikes only'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">output_format</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span>
-        <span class="s1">&#39;spikes&#39;</span><span class="p">,</span> <span class="s1">&#39;mask&#39;</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Format of output (spikes or mask)&#39;</span>
+        <span class="s1">'spikes'</span><span class="p">,</span> <span class="s1">'mask'</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Format of output (spikes or mask)'</span>
     <span class="p">)</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output path&#39;</span><span class="p">)</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'Output path'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_SpikeRegressorsOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">confounds_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output confounds file&#39;</span><span class="p">)</span>
+    <span class="n">confounds_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Output confounds file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="SpikeRegressors">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.SpikeRegressors">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SpikeRegressors</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate spike regressors.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Generate spike regressors."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_SpikeRegressorsInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_SpikeRegressorsOutputSpec</span>
@@ -707,17 +707,17 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">confounds_file</span><span class="p">,</span>
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_desc-motion_outliers.tsv&#39;</span><span class="p">,</span>
+                <span class="n">suffix</span><span class="o">=</span><span class="s1">'_desc-motion_outliers.tsv'</span><span class="p">,</span>
                 <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span>
                 <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="p">)</span>
 
         <span class="n">spike_criteria</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;framewise_displacement&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">fd_thresh</span><span class="p">),</span>
-            <span class="s1">&#39;std_dvars&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">dvars_thresh</span><span class="p">),</span>
+            <span class="s1">'framewise_displacement'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'&gt;'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">fd_thresh</span><span class="p">),</span>
+            <span class="s1">'std_dvars'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'&gt;'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">dvars_thresh</span><span class="p">),</span>
         <span class="p">}</span>
 
-        <span class="n">confounds_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">confounds_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">confounds_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">confounds_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
         <span class="n">confounds_data</span> <span class="o">=</span> <span class="n">spike_regressors</span><span class="p">(</span>
             <span class="n">data</span><span class="o">=</span><span class="n">confounds_data</span><span class="p">,</span>
             <span class="n">criteria</span><span class="o">=</span><span class="n">spike_criteria</span><span class="p">,</span>
@@ -727,8 +727,8 @@
             <span class="n">concatenate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">concatenate</span><span class="p">,</span>
             <span class="n">output</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">output_format</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">confounds_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">&#39;n/a&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;confounds_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="n">confounds_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_rep</span><span class="o">=</span><span class="s1">'n/a'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'confounds_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
@@ -738,13 +738,13 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">spike_regressors</span><span class="p">(</span>
     <span class="n">data</span><span class="p">,</span>
     <span class="n">criteria</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">header_prefix</span><span class="o">=</span><span class="s1">&#39;motion_outlier&#39;</span><span class="p">,</span>
+    <span class="n">header_prefix</span><span class="o">=</span><span class="s1">'motion_outlier'</span><span class="p">,</span>
     <span class="n">lags</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">minimum_contiguous</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">concatenate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">output</span><span class="o">=</span><span class="s1">&#39;spikes&#39;</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s1">'spikes'</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add spike regressors to a confound/nuisance matrix.</span>
 
 <span class="sd">    Parameters</span>
@@ -752,7 +752,7 @@
 <span class="sd">    data : :obj:`~pandas.DataFrame`</span>
 <span class="sd">        A tabulation of observations from which spike regressors should be</span>
 <span class="sd">        estimated.</span>
-<span class="sd">    criteria : :obj:`dict` of (:obj:`str`, ``&#39;&gt;&#39;`` or ``&#39;&lt;&#39;`` or :obj:`float`)</span>
+<span class="sd">    criteria : :obj:`dict` of (:obj:`str`, ``'&gt;'`` or ``'&lt;'`` or :obj:`float`)</span>
 <span class="sd">        Criteria for generating a spike regressor. If, for a given frame, the</span>
 <span class="sd">        value of the variable corresponding to the key exceeds the threshold</span>
 <span class="sd">        indicated by the value, then a spike regressor is created for that</span>
@@ -775,8 +775,8 @@
 <span class="sd">        (if false) or all input time series and spikes (if true, default).</span>
 <span class="sd">    output : :obj:`str`</span>
 <span class="sd">        Indicates whether the output should be formatted as spike regressors</span>
-<span class="sd">        (&#39;spikes&#39;, a separate column for each outlier) or as a temporal mask</span>
-<span class="sd">        (&#39;mask&#39;, a single output column indicating the locations of outliers).</span>
+<span class="sd">        ('spikes', a separate column for each outlier) or as a temporal mask</span>
+<span class="sd">        ('mask', a single output column indicating the locations of outliers).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -790,18 +790,18 @@
 <span class="sd">        state fMRI. NeuroImage. doi:`10.1016/j.neuroimage.2013.08.048</span>
 <span class="sd">        &lt;https://doi.org/10.1016/j.neuroimage.2013.08.048&gt;`__.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mask</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">indices</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">lags</span> <span class="o">=</span> <span class="n">lags</span> <span class="ow">or</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">criteria</span> <span class="o">=</span> <span class="n">criteria</span> <span class="ow">or</span> <span class="p">{</span>
-        <span class="s1">&#39;framewise_displacement&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
-        <span class="s1">&#39;std_dvars&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span>
+        <span class="s1">'framewise_displacement'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'&gt;'</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+        <span class="s1">'std_dvars'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'&gt;'</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span>
     <span class="p">}</span>
     <span class="k">for</span> <span class="n">metric</span><span class="p">,</span> <span class="p">(</span><span class="n">criterion</span><span class="p">,</span> <span class="n">threshold</span><span class="p">)</span> <span class="ow">in</span> <span class="n">criteria</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">criterion</span> <span class="o">==</span> <span class="s1">&#39;&lt;&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">criterion</span> <span class="o">==</span> <span class="s1">'&lt;'</span><span class="p">:</span>
             <span class="n">mask</span><span class="p">[</span><span class="n">metric</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">metric</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">threshold</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="k">elif</span> <span class="n">criterion</span> <span class="o">==</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">criterion</span> <span class="o">==</span> <span class="s1">'&gt;'</span><span class="p">:</span>
             <span class="n">mask</span><span class="p">[</span><span class="n">metric</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">metric</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">mask</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">or_</span><span class="p">,</span> <span class="n">mask</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 
@@ -818,7 +818,7 @@
                 <span class="n">mask</span> <span class="o">=</span> <span class="n">mask</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">end</span> <span class="o">-</span> <span class="n">length</span><span class="p">,</span> <span class="n">end</span><span class="p">))</span>
         <span class="n">mask</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">output</span> <span class="o">==</span> <span class="s1">&#39;mask&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">output</span> <span class="o">==</span> <span class="s1">'mask'</span><span class="p">:</span>
         <span class="n">spikes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">spikes</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">mask</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="n">spikes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">spikes</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">header_prefix</span><span class="p">])</span>
@@ -826,7 +826,7 @@
         <span class="n">spikes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">max</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">mask</span><span class="p">)))</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">mask</span><span class="p">)):</span>
             <span class="n">spikes</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="n">header</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">header_prefix</span><span class="si">:</span><span class="s1">s</span><span class="si">}{</span><span class="n">vol</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">vol</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mask</span><span class="p">))]</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">header_prefix</span><span class="si">:</span><span class="s1">s</span><span class="si">}{</span><span class="n">vol</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">vol</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mask</span><span class="p">))]</span>
         <span class="n">spikes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">spikes</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">header</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">concatenate</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">spikes</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -838,7 +838,7 @@
 <div class="viewcode-block" id="temporal_derivatives">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.temporal_derivatives">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">temporal_derivatives</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute temporal derivative terms by the method of backwards differences.</span>
 
 <span class="sd">    Parameters</span>
@@ -862,15 +862,15 @@
 <span class="sd">        Table of values of all observations of all variables, including any</span>
 <span class="sd">        specified derivative terms.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">variables_deriv</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
     <span class="n">data_deriv</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
     <span class="k">if</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
         <span class="n">data_deriv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">variables</span><span class="p">]</span>
         <span class="n">variables_deriv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">variables</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="mi">0</span><span class="p">}</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="mi">0</span><span class="p">})</span>
     <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-        <span class="n">variables_deriv</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s1">_derivative</span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">]</span>
+        <span class="n">variables_deriv</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s1">_derivative</span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">]</span>
         <span class="n">data_deriv</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="n">variables</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
         <span class="n">data_deriv</span><span class="p">[</span><span class="n">o</span><span class="p">][</span><span class="n">o</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">variables</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="n">o</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">variables_deriv</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">variables_deriv</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
@@ -885,7 +885,7 @@
 <div class="viewcode-block" id="exponential_terms">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.exponential_terms">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">exponential_terms</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute exponential expansions.</span>
 
 <span class="sd">    Parameters</span>
@@ -908,15 +908,15 @@
 <span class="sd">        Table of values of all observations of all variables, including any</span>
 <span class="sd">        specified exponential terms.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">variables_exp</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
     <span class="n">data_exp</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
     <span class="k">if</span> <span class="mi">1</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
         <span class="n">data_exp</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">variables</span><span class="p">]</span>
         <span class="n">variables_exp</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">variables</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="mi">1</span><span class="p">}</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="mi">1</span><span class="p">})</span>
     <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-        <span class="n">variables_exp</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s1">_power</span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">]</span>
+        <span class="n">variables_exp</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s1">_power</span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">]</span>
         <span class="n">data_exp</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">variables</span><span class="p">]</span> <span class="o">**</span> <span class="n">o</span>
     <span class="n">variables_exp</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">variables_exp</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
     <span class="n">data_exp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
@@ -927,10 +927,10 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_order_as_range</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a hyphenated string representing order for derivative or</span>
+<span class="w">    </span><span class="sd">"""Convert a hyphenated string representing order for derivative or</span>
 <span class="sd">    exponential terms into a range object that can be passed as input to the</span>
-<span class="sd">    appropriate expansion function.&quot;&quot;&quot;</span>
-    <span class="n">order</span> <span class="o">=</span> <span class="n">order</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">)</span>
+<span class="sd">    appropriate expansion function."""</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">order</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span>
     <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">order</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
@@ -938,45 +938,45 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_and_expand_exponential</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the current operation specifies exponential expansion. ^^6</span>
+<span class="w">    </span><span class="sd">"""Check if the current operation specifies exponential expansion. ^^6</span>
 <span class="sd">    specifies all powers up to the 6th, ^5-6 the 5th and 6th powers, ^6 the</span>
-<span class="sd">    6th only.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\^\^[0-9]+$&#39;</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\^\^([0-9]+)$&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="sd">    6th only."""</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\^\^[0-9]+$'</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\^\^([0-9]+)$'</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
         <span class="n">order</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="o">*</span><span class="n">order</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">variables</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">exponential_terms</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\^[0-9]+[\-]?[0-9]*$&#39;</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\^([0-9]+[\-]?[0-9]*)&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\^[0-9]+[\-]?[0-9]*$'</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\^([0-9]+[\-]?[0-9]*)'</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
         <span class="n">order</span> <span class="o">=</span> <span class="n">_order_as_range</span><span class="p">(</span><span class="o">*</span><span class="n">order</span><span class="p">)</span>
         <span class="n">variables</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">exponential_terms</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_and_expand_derivative</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the current operation specifies a temporal derivative. dd6x</span>
+<span class="w">    </span><span class="sd">"""Check if the current operation specifies a temporal derivative. dd6x</span>
 <span class="sd">    specifies all derivatives up to the 6th, d5-6x the 5th and 6th, d6x the</span>
-<span class="sd">    6th only.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^dd[0-9]+&#39;</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^dd([0-9]+)&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="sd">    6th only."""</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^dd[0-9]+'</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^dd([0-9]+)'</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
         <span class="n">order</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="o">*</span><span class="n">order</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="p">(</span><span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span> <span class="o">=</span> <span class="n">temporal_derivatives</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^d[0-9]+[\-]?[0-9]*&#39;</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^d([0-9]+[\-]?[0-9]*)&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^d[0-9]+[\-]?[0-9]*'</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^d([0-9]+[\-]?[0-9]*)'</span><span class="p">)</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
         <span class="n">order</span> <span class="o">=</span> <span class="n">_order_as_range</span><span class="p">(</span><span class="o">*</span><span class="n">order</span><span class="p">)</span>
         <span class="p">(</span><span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span> <span class="o">=</span> <span class="n">temporal_derivatives</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_and_expand_subformula</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">parent_data</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the current operation contains a suboperation, and parse it</span>
-<span class="sd">    where appropriate.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Check if the current operation contains a suboperation, and parse it</span>
+<span class="sd">    where appropriate."""</span>
     <span class="n">grouping_depth</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">char</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">expression</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39;(&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">grouping_depth</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">formula_delimiter</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
             <span class="n">grouping_depth</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="k">elif</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39;)&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
             <span class="n">grouping_depth</span> <span class="o">-=</span> <span class="mi">1</span>
             <span class="k">if</span> <span class="n">grouping_depth</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">expr</span> <span class="o">=</span> <span class="n">expression</span><span class="p">[</span><span class="n">formula_delimiter</span><span class="p">:</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
@@ -987,7 +987,7 @@
 <div class="viewcode-block" id="parse_expression">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.parse_expression">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_expression</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">parent_data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parse an expression in a model formula.</span>
 
 <span class="sd">    Parameters</span>
@@ -1005,7 +1005,7 @@
 <span class="sd">    data: :obj:`~pandas.DataFrame`</span>
 <span class="sd">        A tabulation of all terms in the provided formula expression.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">variables</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">data</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">variables</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">_check_and_expand_subformula</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">parent_data</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
@@ -1021,67 +1021,68 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_matches_from_data</span><span class="p">(</span><span class="n">regex</span><span class="p">,</span> <span class="n">variables</span><span class="p">):</span>
     <span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">regex</span><span class="p">)</span>
-    <span class="n">matches</span> <span class="o">=</span> <span class="s1">&#39; + &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span> <span class="k">if</span> <span class="n">matches</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">v</span><span class="p">)])</span>
+    <span class="n">matches</span> <span class="o">=</span> <span class="s1">' + '</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span> <span class="k">if</span> <span class="n">matches</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">v</span><span class="p">)])</span>
     <span class="k">return</span> <span class="n">matches</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_variables_from_formula</span><span class="p">(</span><span class="n">model_formula</span><span class="p">):</span>
     <span class="n">symbols_to_clear</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s1">&#39; &#39;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s1">&#39;\(&#39;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s1">&#39;\)&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;dd[0-9]+&#39;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s1">&#39;d[0-9]+[\-]?[0-9]*&#39;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s1">&#39;\^\^[0-9]+&#39;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s1">&#39;\^[0-9]+[\-]?[0-9]*&#39;</span><span class="p">,</span>
+        <span class="s1">' '</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s1">'\('</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s1">'\)'</span><span class="p">,</span>
+        <span class="s1">'dd[0-9]+'</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s1">'d[0-9]+[\-]?[0-9]*'</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s1">'\^\^[0-9]+'</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s1">'\^[0-9]+[\-]?[0-9]*'</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbols_to_clear</span><span class="p">:</span>
-        <span class="n">model_formula</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">model_formula</span><span class="p">)</span>
-    <span class="n">variables</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;+&#39;</span><span class="p">)</span>
+        <span class="n">model_formula</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">model_formula</span><span class="p">)</span>
+    <span class="n">variables</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'+'</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">variables</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_expand_shorthand</span><span class="p">(</span><span class="n">model_formula</span><span class="p">,</span> <span class="n">variables</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expand shorthand terms in the model formula.&quot;&quot;&quot;</span>
-    <span class="n">wm</span> <span class="o">=</span> <span class="s1">&#39;white_matter&#39;</span>
-    <span class="n">gsr</span> <span class="o">=</span> <span class="s1">&#39;global_signal&#39;</span>
-    <span class="n">rps</span> <span class="o">=</span> <span class="s1">&#39;trans_x + trans_y + trans_z + rot_x + rot_y + rot_z&#39;</span>
-    <span class="n">fd</span> <span class="o">=</span> <span class="s1">&#39;framewise_displacement&#39;</span>
-    <span class="n">acc</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">&#39;a_comp_cor_[0-9]+&#39;</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
-    <span class="n">tcc</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">&#39;t_comp_cor_[0-9]+&#39;</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
-    <span class="n">dv</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">&#39;^std_dvars$&#39;</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
-    <span class="n">dvall</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">&#39;.*dvars&#39;</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
-    <span class="n">nss</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">&#39;non_steady_state_outlier[0-9]+&#39;</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
-    <span class="n">spikes</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">&#39;motion_outlier[0-9]+&#39;</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Expand shorthand terms in the model formula."""</span>
+    <span class="n">wm</span> <span class="o">=</span> <span class="s1">'white_matter'</span>
+    <span class="n">gsr</span> <span class="o">=</span> <span class="s1">'global_signal'</span>
+    <span class="n">rps</span> <span class="o">=</span> <span class="s1">'trans_x + trans_y + trans_z + rot_x + rot_y + rot_z'</span>
+    <span class="n">fd</span> <span class="o">=</span> <span class="s1">'framewise_displacement'</span>
+    <span class="n">acc</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">'a_comp_cor_[0-9]+'</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
+    <span class="n">tcc</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">'t_comp_cor_[0-9]+'</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
+    <span class="n">dv</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">'^std_dvars$'</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
+    <span class="n">dvall</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">'.*dvars'</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
+    <span class="n">nss</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">'non_steady_state_outlier[0-9]+'</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
+    <span class="n">spikes</span> <span class="o">=</span> <span class="n">_get_matches_from_data</span><span class="p">(</span><span class="s1">'motion_outlier[0-9]+'</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
 
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;wm&#39;</span><span class="p">,</span> <span class="n">wm</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;gsr&#39;</span><span class="p">,</span> <span class="n">gsr</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;rps&#39;</span><span class="p">,</span> <span class="n">rps</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;fd&#39;</span><span class="p">,</span> <span class="n">fd</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;acc&#39;</span><span class="p">,</span> <span class="n">acc</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;tcc&#39;</span><span class="p">,</span> <span class="n">tcc</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;dv&#39;</span><span class="p">,</span> <span class="n">dv</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;dvall&#39;</span><span class="p">,</span> <span class="n">dvall</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;nss&#39;</span><span class="p">,</span> <span class="n">nss</span><span class="p">)</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;spikes&#39;</span><span class="p">,</span> <span class="n">spikes</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'wm'</span><span class="p">,</span> <span class="n">wm</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'gsr'</span><span class="p">,</span> <span class="n">gsr</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'rps'</span><span class="p">,</span> <span class="n">rps</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'fd'</span><span class="p">,</span> <span class="n">fd</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'acc'</span><span class="p">,</span> <span class="n">acc</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'tcc'</span><span class="p">,</span> <span class="n">tcc</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'dv'</span><span class="p">,</span> <span class="n">dv</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'dvall'</span><span class="p">,</span> <span class="n">dvall</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'nss'</span><span class="p">,</span> <span class="n">nss</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'spikes'</span><span class="p">,</span> <span class="n">spikes</span><span class="p">)</span>
 
     <span class="n">formula_variables</span> <span class="o">=</span> <span class="n">_get_variables_from_formula</span><span class="p">(</span><span class="n">model_formula</span><span class="p">)</span>
-    <span class="n">others</span> <span class="o">=</span> <span class="s1">&#39; + &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">formula_variables</span><span class="p">))</span>
-    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;others&#39;</span><span class="p">,</span> <span class="n">others</span><span class="p">)</span>
+    <span class="n">formula_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">formula_variables</span><span class="p">)</span>
+    <span class="n">others</span> <span class="o">=</span> <span class="s1">' + '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">formula_set</span><span class="p">)</span>
+    <span class="n">model_formula</span> <span class="o">=</span> <span class="n">model_formula</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'others'</span><span class="p">,</span> <span class="n">others</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">model_formula</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_unscramble_regressor_columns</span><span class="p">(</span><span class="n">parent_data</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reorder the columns of a confound matrix such that the columns are in</span>
+<span class="w">    </span><span class="sd">"""Reorder the columns of a confound matrix such that the columns are in</span>
 <span class="sd">    the same order as the input data with any expansion columns inserted</span>
 <span class="sd">    immediately after the originals.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;_power[0-9]+&#39;</span><span class="p">,</span> <span class="s1">&#39;_derivative[0-9]+&#39;</span><span class="p">]</span>
+<span class="sd">    """</span>
+    <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'_power[0-9]+'</span><span class="p">,</span> <span class="s1">'_derivative[0-9]+'</span><span class="p">]</span>
     <span class="n">var</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">((</span><span class="n">c</span><span class="p">,</span> <span class="n">deque</span><span class="p">())</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">parent_data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="n">col</span> <span class="o">=</span> <span class="n">c</span>
         <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
-            <span class="n">col</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">col</span> <span class="o">==</span> <span class="n">c</span><span class="p">:</span>
             <span class="n">var</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">appendleft</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -1093,7 +1094,7 @@
 <div class="viewcode-block" id="parse_formula">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.confounds.html#niworkflows.interfaces.confounds.parse_formula">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_formula</span><span class="p">(</span><span class="n">model_formula</span><span class="p">,</span> <span class="n">parent_data</span><span class="p">,</span> <span class="n">unscramble</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parse a confound manipulation formula.</span>
 
 <span class="sd">    Recursively parse a model formula by breaking it into additive atoms</span>
@@ -1139,18 +1140,18 @@
 <span class="sd">    data : :obj:`~pandas.DataFrame`</span>
 <span class="sd">        All values in the complete model.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">variables</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">data</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">expr_delimiter</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">grouping_depth</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">model_formula</span> <span class="o">=</span> <span class="n">_expand_shorthand</span><span class="p">(</span><span class="n">model_formula</span><span class="p">,</span> <span class="n">parent_data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">char</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">model_formula</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39;(&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
             <span class="n">grouping_depth</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="k">elif</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39;)&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
             <span class="n">grouping_depth</span> <span class="o">-=</span> <span class="mi">1</span>
-        <span class="k">elif</span> <span class="n">grouping_depth</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39;+&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">grouping_depth</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">'+'</span><span class="p">:</span>
             <span class="n">expression</span> <span class="o">=</span> <span class="n">model_formula</span><span class="p">[</span><span class="n">expr_delimiter</span><span class="p">:</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
             <span class="n">variables</span><span class="p">[</span><span class="n">expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="n">data</span><span class="p">[</span><span class="n">expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1159,13 +1160,13 @@
     <span class="n">variables</span><span class="p">[</span><span class="n">expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">data</span><span class="p">[</span><span class="n">expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">for</span> <span class="n">expression</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">variables</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">expression</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;(&#39;</span> <span class="ow">and</span> <span class="n">expression</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;)&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">expression</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'('</span> <span class="ow">and</span> <span class="n">expression</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
             <span class="p">(</span><span class="n">variables</span><span class="p">[</span><span class="n">expression</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="n">expression</span><span class="p">])</span> <span class="o">=</span> <span class="n">parse_formula</span><span class="p">(</span>
                 <span class="n">expression</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">parent_data</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="p">(</span><span class="n">variables</span><span class="p">[</span><span class="n">expression</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="n">expression</span><span class="p">])</span> <span class="o">=</span> <span class="n">parse_expression</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">parent_data</span><span class="p">)</span>
-    <span class="n">variables</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">reduce</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">variables</span><span class="o">.</span><span class="n">values</span><span class="p">())))</span>
+    <span class="n">variables</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">reduce</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">variables</span><span class="o">.</span><span class="n">values</span><span class="p">())))</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">((</span><span class="n">data</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">unscramble</span><span class="p">:</span>
@@ -1205,9 +1206,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

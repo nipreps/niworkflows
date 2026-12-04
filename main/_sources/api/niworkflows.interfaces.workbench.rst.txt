@@ -3,5 +3,5 @@ niworkflows.interfaces.workbench module
 
 .. automodule:: niworkflows.interfaces.workbench
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

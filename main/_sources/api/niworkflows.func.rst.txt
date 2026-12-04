@@ -3,8 +3,8 @@ niworkflows.func package
 
 .. automodule:: niworkflows.func
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------

@@ -3,5 +3,5 @@ niworkflows.interfaces.bold module
 
 .. automodule:: niworkflows.interfaces.bold
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

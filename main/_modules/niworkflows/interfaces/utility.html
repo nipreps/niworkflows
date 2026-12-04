@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.interfaces.utility - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.interfaces.utility - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Interfaces under evaluation before upstreaming to nipype.interfaces.utility.&quot;&quot;&quot;</span>
+<span class="sd">"""Interfaces under evaluation before upstreaming to nipype.interfaces.utility."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -368,26 +368,26 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_KeySelectInputSpec</span><span class="p">(</span><span class="n">DynamicTraitedSpec</span><span class="p">):</span>
-    <span class="n">key</span> <span class="o">=</span> <span class="n">Str</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;selective key&#39;</span><span class="p">)</span>
-    <span class="n">keys</span> <span class="o">=</span> <span class="n">InputMultiObject</span><span class="p">(</span><span class="n">Str</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;index of keys&#39;</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">Str</span><span class="p">(</span><span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'selective key'</span><span class="p">)</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="n">InputMultiObject</span><span class="p">(</span><span class="n">Str</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'index of keys'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_KeySelectOutputSpec</span><span class="p">(</span><span class="n">DynamicTraitedSpec</span><span class="p">):</span>
-    <span class="n">key</span> <span class="o">=</span> <span class="n">Str</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;propagates selected key&#39;</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">Str</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'propagates selected key'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="KeySelect">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.utility.html#niworkflows.interfaces.utility.KeySelect">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KeySelect</span><span class="p">(</span><span class="n">BaseInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    An interface that operates similarly to an OrderedDict.</span>
 
-<span class="sd">    &gt;&gt;&gt; ks = KeySelect(keys=[&#39;MNI152NLin6Asym&#39;, &#39;MNI152Lin&#39;, &#39;fsaverage&#39;],</span>
-<span class="sd">    ...                fields=[&#39;field1&#39;, &#39;field2&#39;, &#39;field3&#39;])</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = [&#39;fsl&#39;, &#39;mni&#39;, &#39;freesurfer&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = [&#39;volume&#39;, &#39;volume&#39;, &#39;surface&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; ks = KeySelect(keys=['MNI152NLin6Asym', 'MNI152Lin', 'fsaverage'],</span>
+<span class="sd">    ...                fields=['field1', 'field2', 'field3'])</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = ['fsl', 'mni', 'freesurfer']</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = ['volume', 'volume', 'surface']</span>
 <span class="sd">    &gt;&gt;&gt; ks.inputs.field3 = [True, False, False]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.key = &#39;MNI152Lin&#39;</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.key = 'MNI152Lin'</span>
 <span class="sd">    &gt;&gt;&gt; ks.run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    field1 = mni</span>
@@ -396,12 +396,12 @@
 <span class="sd">    key = MNI152Lin</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &gt;&gt;&gt; ks = KeySelect(fields=[&#39;field1&#39;, &#39;field2&#39;, &#39;field3&#39;])</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.keys=[&#39;MNI152NLin6Asym&#39;, &#39;MNI152Lin&#39;, &#39;fsaverage&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = [&#39;fsl&#39;, &#39;mni&#39;, &#39;freesurfer&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = [&#39;volume&#39;, &#39;volume&#39;, &#39;surface&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; ks = KeySelect(fields=['field1', 'field2', 'field3'])</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.keys=['MNI152NLin6Asym', 'MNI152Lin', 'fsaverage']</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = ['fsl', 'mni', 'freesurfer']</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = ['volume', 'volume', 'surface']</span>
 <span class="sd">    &gt;&gt;&gt; ks.inputs.field3 = [True, False, False]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.key = &#39;MNI152Lin&#39;</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.key = 'MNI152Lin'</span>
 <span class="sd">    &gt;&gt;&gt; ks.run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    field1 = mni</span>
@@ -410,10 +410,10 @@
 <span class="sd">    key = MNI152Lin</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = [&#39;fsl&#39;, &#39;mni&#39;, &#39;freesurfer&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = [&#39;volume&#39;, &#39;volume&#39;, &#39;surface&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = ['fsl', 'mni', 'freesurfer']</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = ['volume', 'volume', 'surface']</span>
 <span class="sd">    &gt;&gt;&gt; ks.inputs.field3 = [True, False, False]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.key = &#39;fsaverage&#39;</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.key = 'fsaverage'</span>
 <span class="sd">    &gt;&gt;&gt; ks.run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    field1 = freesurfer</span>
@@ -422,22 +422,22 @@
 <span class="sd">    key = fsaverage</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = [&#39;fsl&#39;, &#39;mni&#39;, &#39;freesurfer&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = [&#39;volume&#39;, &#39;volume&#39;, &#39;surface&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = ['fsl', 'mni', 'freesurfer']</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = ['volume', 'volume', 'surface']</span>
 <span class="sd">    &gt;&gt;&gt; ks.inputs.field3 = [True, False]  # doctest: +IGNORE_EXCEPTION_DETAIL</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ValueError: Trying to set an invalid value</span>
 
-<span class="sd">    &gt;&gt;&gt; ks.inputs.key = &#39;MNINLin2009cAsym&#39;</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.key = 'MNINLin2009cAsym'</span>
 <span class="sd">    Traceback (most recent call last):</span>
-<span class="sd">    ValueError: Selected key &quot;MNINLin2009cAsym&quot; not found in the index</span>
+<span class="sd">    ValueError: Selected key "MNINLin2009cAsym" not found in the index</span>
 
-<span class="sd">    &gt;&gt;&gt; ks = KeySelect(fields=[&#39;field1&#39;, &#39;field2&#39;, &#39;field3&#39;])</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.keys=[&#39;MNI152NLin6Asym&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = [&#39;fsl&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = [&#39;volume&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; ks = KeySelect(fields=['field1', 'field2', 'field3'])</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.keys=['MNI152NLin6Asym']</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field1 = ['fsl']</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.field2 = ['volume']</span>
 <span class="sd">    &gt;&gt;&gt; ks.inputs.field3 = [True]</span>
-<span class="sd">    &gt;&gt;&gt; ks.inputs.key = &#39;MNI152NLin6Asym&#39;</span>
+<span class="sd">    &gt;&gt;&gt; ks.inputs.key = 'MNI152NLin6Asym'</span>
 <span class="sd">    &gt;&gt;&gt; ks.run().outputs</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    field1 = fsl</span>
@@ -446,18 +446,18 @@
 <span class="sd">    key = MNI152NLin6Asym</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_KeySelectInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_KeySelectOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fields</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">inputs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Instantiate a KeySelect utility interface.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; ks = KeySelect(fields=&#39;field1&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; ks = KeySelect(fields='field1')</span>
 <span class="sd">        &gt;&gt;&gt; ks.inputs</span>
 <span class="sd">        &lt;BLANKLINE&gt;</span>
 <span class="sd">        field1 = &lt;undefined&gt;</span>
@@ -465,10 +465,10 @@
 <span class="sd">        keys = &lt;undefined&gt;</span>
 <span class="sd">        &lt;BLANKLINE&gt;</span>
 
-<span class="sd">        &gt;&gt;&gt; ks = KeySelect(fields=&#39;field1&#39;, field1=[&#39;a&#39;, &#39;b&#39;])</span>
+<span class="sd">        &gt;&gt;&gt; ks = KeySelect(fields='field1', field1=['a', 'b'])</span>
 <span class="sd">        &gt;&gt;&gt; ks.inputs</span>
 <span class="sd">        &lt;BLANKLINE&gt;</span>
-<span class="sd">        field1 = [&#39;a&#39;, &#39;b&#39;]</span>
+<span class="sd">        field1 = ['a', 'b']</span>
 <span class="sd">        key = &lt;undefined&gt;</span>
 <span class="sd">        keys = &lt;undefined&gt;</span>
 <span class="sd">        &lt;BLANKLINE&gt;</span>
@@ -477,25 +477,25 @@
 <span class="sd">        Traceback (most recent call last):</span>
 <span class="sd">        ValueError: A list or multiplexed...</span>
 
-<span class="sd">        &gt;&gt;&gt; ks = KeySelect(fields=&#39;key&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; ks = KeySelect(fields='key')</span>
 <span class="sd">        Traceback (most recent call last):</span>
 <span class="sd">        ValueError: Some fields are invalid...</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Call constructor</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
 
         <span class="c1"># Handle and initiate fields</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">fields</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s1">&#39;A list or multiplexed fields must be provided at instantiation time.&#39;</span>
+                <span class="s1">'A list or multiplexed fields must be provided at instantiation time.'</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="n">fields</span><span class="p">]</span>
 
         <span class="n">_invalid</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">input_spec</span><span class="o">.</span><span class="n">class_editable_traits</span><span class="p">())</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_invalid</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Some fields are invalid (</span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_invalid</span><span class="p">)</span><span class="si">}</span><span class="s1">).&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Some fields are invalid (</span><span class="si">{</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_invalid</span><span class="p">)</span><span class="si">}</span><span class="s1">).'</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span> <span class="o">=</span> <span class="n">fields</span>
 
@@ -511,25 +511,25 @@
             <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="p">,</span> <span class="n">in_field</span><span class="p">,</span> <span class="n">inputs</span><span class="p">[</span><span class="n">in_field</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_len</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">new</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;keys&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'keys'</span><span class="p">:</span>
             <span class="n">nitems</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">new</span><span class="p">))</span> <span class="o">!=</span> <span class="n">nitems</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Found duplicated entries in the index of ordered keys&#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Found duplicated entries in the index of ordered keys'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">isdefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">keys</span><span class="p">):</span>
             <span class="k">return</span>
 
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;key&#39;</span> <span class="ow">and</span> <span class="n">new</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">keys</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Selected key &quot;</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s1">&quot; not found in the index&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'key'</span> <span class="ow">and</span> <span class="n">new</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">keys</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Selected key "</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s1">" not found in the index'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Trying to set an invalid value (</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s1">) for input &quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Trying to set an invalid value (</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s1">) for input "</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">"'</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">keys</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s1">&#39;Length of value (</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s1">) for input field &quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot; does not match &#39;</span>
-                    <span class="s1">&#39;the length of the indexing list.&#39;</span>
+                    <span class="sa">f</span><span class="s1">'Length of value (</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s1">) for input field "</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">" does not match '</span>
+                    <span class="s1">'the length of the indexing list.'</span>
                 <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
@@ -540,7 +540,7 @@
 
         <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="p">,</span> <span class="n">k</span><span class="p">)[</span><span class="n">index</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="p">}</span>
 
-        <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;key&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">key</span>
+        <span class="n">outputs</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">key</span>
         <span class="k">return</span> <span class="n">outputs</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -551,39 +551,39 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_AddTSVHeaderInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input file&#39;</span><span class="p">)</span>
-    <span class="n">columns</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;header for columns&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input file'</span><span class="p">)</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'header for columns'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_AddTSVHeaderOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output average file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output average file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="AddTSVHeader">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.utility.html#niworkflows.interfaces.utility.AddTSVHeader">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AddTSVHeader</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Add a header row to a TSV file</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Add a header row to a TSV file</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    An example TSV:</span>
 
-<span class="sd">    &gt;&gt;&gt; np.savetxt(&#39;data.tsv&#39;, np.arange(30).reshape((6, 5)), delimiter=&#39;\t&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; np.savetxt('data.tsv', np.arange(30).reshape((6, 5)), delimiter='\t')</span>
 
 <span class="sd">    Add headers:</span>
 
 <span class="sd">    &gt;&gt;&gt; addheader = AddTSVHeader()</span>
-<span class="sd">    &gt;&gt;&gt; addheader.inputs.in_file = &#39;data.tsv&#39;</span>
-<span class="sd">    &gt;&gt;&gt; addheader.inputs.columns = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; addheader.inputs.in_file = 'data.tsv'</span>
+<span class="sd">    &gt;&gt;&gt; addheader.inputs.columns = ['a', 'b', 'c', 'd', 'e']</span>
 <span class="sd">    &gt;&gt;&gt; res = addheader.run()</span>
-<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep=&#39;\s+&#39;, index_col=None)</span>
+<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep='\s+', index_col=None)</span>
 <span class="sd">    &gt;&gt;&gt; df.columns.ravel().tolist()</span>
-<span class="sd">    [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
+<span class="sd">    ['a', 'b', 'c', 'd', 'e']</span>
 
 <span class="sd">    &gt;&gt;&gt; np.all(df.values == np.arange(30).reshape((6, 5)))</span>
 <span class="sd">    True</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_AddTSVHeaderInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_AddTSVHeaderOutputSpec</span>
@@ -591,7 +591,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span>
-            <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_motion.tsv&#39;</span><span class="p">,</span>
+            <span class="n">suffix</span><span class="o">=</span><span class="s1">'_motion.tsv'</span><span class="p">,</span>
             <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span>
             <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
@@ -599,47 +599,47 @@
         <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span>
             <span class="n">out_file</span><span class="p">,</span>
             <span class="n">data</span><span class="p">,</span>
-            <span class="n">delimiter</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span>
-            <span class="n">header</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span>
-            <span class="n">comments</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+            <span class="n">delimiter</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span>
+            <span class="n">header</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span>
+            <span class="n">comments</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_JoinTSVColumnsInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input file&#39;</span><span class="p">)</span>
-    <span class="n">join_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;file to be adjoined&#39;</span><span class="p">)</span>
-    <span class="n">side</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">&#39;right&#39;</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;where to join&#39;</span><span class="p">)</span>
-    <span class="n">columns</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;header for columns&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input file'</span><span class="p">)</span>
+    <span class="n">join_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'file to be adjoined'</span><span class="p">)</span>
+    <span class="n">side</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Enum</span><span class="p">(</span><span class="s1">'right'</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'where to join'</span><span class="p">)</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'header for columns'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_JoinTSVColumnsOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;output TSV file&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'output TSV file'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="JoinTSVColumns">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.utility.html#niworkflows.interfaces.utility.JoinTSVColumns">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">JoinTSVColumns</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Add a header row to a TSV file</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Add a header row to a TSV file</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    An example TSV:</span>
 
 <span class="sd">    &gt;&gt;&gt; data = np.arange(30).reshape((6, 5))</span>
-<span class="sd">    &gt;&gt;&gt; np.savetxt(&#39;data.tsv&#39;, data[:, :3], delimiter=&#39;\t&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; np.savetxt(&#39;add.tsv&#39;, data[:, 3:], delimiter=&#39;\t&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; np.savetxt('data.tsv', data[:, :3], delimiter='\t')</span>
+<span class="sd">    &gt;&gt;&gt; np.savetxt('add.tsv', data[:, 3:], delimiter='\t')</span>
 
 <span class="sd">    Join without naming headers:</span>
 
 <span class="sd">    &gt;&gt;&gt; join = JoinTSVColumns()</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.in_file = &#39;data.tsv&#39;</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.join_file = &#39;add.tsv&#39;</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.in_file = 'data.tsv'</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.join_file = 'add.tsv'</span>
 <span class="sd">    &gt;&gt;&gt; res = join.run()</span>
-<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep=&#39;\s+&#39;,</span>
+<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep='\s+',</span>
 <span class="sd">    ...                  index_col=None, dtype=float, header=None)</span>
 <span class="sd">    &gt;&gt;&gt; df.columns.ravel().tolist() == list(range(5))</span>
 <span class="sd">    True</span>
@@ -650,33 +650,33 @@
 <span class="sd">    Adding column names:</span>
 
 <span class="sd">    &gt;&gt;&gt; join = JoinTSVColumns()</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.in_file = &#39;data.tsv&#39;</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.join_file = &#39;add.tsv&#39;</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.columns = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.in_file = 'data.tsv'</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.join_file = 'add.tsv'</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.columns = ['a', 'b', 'c', 'd', 'e']</span>
 <span class="sd">    &gt;&gt;&gt; res = join.run()</span>
 <span class="sd">    &gt;&gt;&gt; res.outputs.out_file  # doctest: +ELLIPSIS</span>
-<span class="sd">    &#39;...data_joined.tsv&#39;</span>
-<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep=&#39;\s+&#39;, index_col=None)</span>
+<span class="sd">    '...data_joined.tsv'</span>
+<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep='\s+', index_col=None)</span>
 <span class="sd">    &gt;&gt;&gt; df.columns.ravel().tolist()</span>
-<span class="sd">    [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
+<span class="sd">    ['a', 'b', 'c', 'd', 'e']</span>
 
 <span class="sd">    &gt;&gt;&gt; np.all(df.values == np.arange(30).reshape((6, 5)))</span>
 <span class="sd">    True</span>
 
 <span class="sd">    &gt;&gt;&gt; join = JoinTSVColumns()</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.in_file = &#39;data.tsv&#39;</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.join_file = &#39;add.tsv&#39;</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.side = &#39;left&#39;</span>
-<span class="sd">    &gt;&gt;&gt; join.inputs.columns = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.in_file = 'data.tsv'</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.join_file = 'add.tsv'</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.side = 'left'</span>
+<span class="sd">    &gt;&gt;&gt; join.inputs.columns = ['a', 'b', 'c', 'd', 'e']</span>
 <span class="sd">    &gt;&gt;&gt; res = join.run()</span>
-<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep=&#39;\s+&#39;, index_col=None)</span>
+<span class="sd">    &gt;&gt;&gt; df = pd.read_csv(res.outputs.out_file, sep='\s+', index_col=None)</span>
 <span class="sd">    &gt;&gt;&gt; df.columns.ravel().tolist()</span>
-<span class="sd">    [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
+<span class="sd">    ['a', 'b', 'c', 'd', 'e']</span>
 
 <span class="sd">    &gt;&gt;&gt; np.all(df.values == np.hstack((data[:, 3:], data[:, :3])))</span>
 <span class="sd">    True</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_JoinTSVColumnsInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_JoinTSVColumnsOutputSpec</span>
@@ -684,14 +684,14 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span>
-            <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_joined.tsv&#39;</span><span class="p">,</span>
+            <span class="n">suffix</span><span class="o">=</span><span class="s1">'_joined.tsv'</span><span class="p">,</span>
             <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span>
             <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="n">header</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="s1">''</span>
         <span class="k">if</span> <span class="n">isdefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-            <span class="n">header</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="n">header</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
 
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">ifh</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">ifh</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">(</span><span class="n">keepends</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -700,20 +700,20 @@
             <span class="n">join</span> <span class="o">=</span> <span class="n">ifh</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">(</span><span class="n">keepends</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">join</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Number of columns in datasets do not match&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Number of columns in datasets do not match'</span><span class="p">)</span>
 
         <span class="n">merged</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">join</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-            <span class="n">line</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="se">\t</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">((</span><span class="n">j</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">side</span> <span class="o">==</span> <span class="s1">&#39;left&#39;</span> <span class="k">else</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="se">\t</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">((</span><span class="n">j</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">side</span> <span class="o">==</span> <span class="s1">'left'</span> <span class="k">else</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span>
             <span class="n">merged</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">header</span><span class="p">:</span>
             <span class="n">merged</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">header</span><span class="p">)</span>
 
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ofh</span><span class="p">:</span>
-            <span class="n">ofh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">merged</span><span class="p">))</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_file</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">ofh</span><span class="p">:</span>
+            <span class="n">ofh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">merged</span><span class="p">))</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
@@ -721,19 +721,19 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">_DictMergeInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
     <span class="n">in_dicts</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(</span>
         <span class="n">traits</span><span class="o">.</span><span class="n">Either</span><span class="p">(</span><span class="n">traits</span><span class="o">.</span><span class="n">Dict</span><span class="p">,</span> <span class="n">traits</span><span class="o">.</span><span class="n">Instance</span><span class="p">(</span><span class="n">OrderedDict</span><span class="p">)),</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Dictionaries to be merged. In the event of a collision, values &#39;</span>
-        <span class="s1">&#39;from dictionaries later in the list receive precedence.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Dictionaries to be merged. In the event of a collision, values '</span>
+        <span class="s1">'from dictionaries later in the list receive precedence.'</span><span class="p">,</span>
     <span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_DictMergeOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_dict</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Dict</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Merged dictionary&#39;</span><span class="p">)</span>
+    <span class="n">out_dict</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Dict</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'Merged dictionary'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="DictMerge">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.utility.html#niworkflows.interfaces.utility.DictMerge">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DictMerge</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Merge (ordered) dictionaries.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Merge (ordered) dictionaries."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_DictMergeInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_DictMergeOutputSpec</span>
@@ -742,44 +742,44 @@
         <span class="n">out_dict</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">in_dict</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_dicts</span><span class="p">:</span>
             <span class="n">out_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">in_dict</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_dict&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_dict</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_dict'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_dict</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_TSV2JSONInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Input TSV file&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Input TSV file'</span><span class="p">)</span>
     <span class="n">index_column</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Str</span><span class="p">(</span>
         <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Name of the column in the TSV to be used &#39;</span>
-        <span class="s1">&#39;as the top-level key in the JSON. All &#39;</span>
-        <span class="s1">&#39;remaining columns will be assigned as &#39;</span>
-        <span class="s1">&#39;nested keys.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Name of the column in the TSV to be used '</span>
+        <span class="s1">'as the top-level key in the JSON. All '</span>
+        <span class="s1">'remaining columns will be assigned as '</span>
+        <span class="s1">'nested keys.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">output</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Either</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
         <span class="n">File</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Path where the output file is to be saved. &#39;</span>
-        <span class="s1">&#39;If this is `None`, then a JSON-compatible &#39;</span>
-        <span class="s1">&#39;dictionary is returned instead.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Path where the output file is to be saved. '</span>
+        <span class="s1">'If this is `None`, then a JSON-compatible '</span>
+        <span class="s1">'dictionary is returned instead.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">additional_metadata</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Either</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
         <span class="n">traits</span><span class="o">.</span><span class="n">Dict</span><span class="p">,</span>
         <span class="n">traits</span><span class="o">.</span><span class="n">Instance</span><span class="p">(</span><span class="n">OrderedDict</span><span class="p">),</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Any additional metadata that should be applied to all entries in the JSON.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Any additional metadata that should be applied to all entries in the JSON.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">drop_columns</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Either</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
         <span class="n">traits</span><span class="o">.</span><span class="n">List</span><span class="p">(),</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;List of columns in the TSV to be dropped from the JSON.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'List of columns in the TSV to be dropped from the JSON.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">enforce_case</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span>
         <span class="kc">True</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Enforce snake case for top-level keys and camel case for nested keys&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Enforce snake case for top-level keys and camel case for nested keys'</span><span class="p">,</span>
     <span class="p">)</span>
 
 
@@ -788,14 +788,14 @@
         <span class="n">traits</span><span class="o">.</span><span class="n">Dict</span><span class="p">,</span>
         <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
         <span class="n">traits</span><span class="o">.</span><span class="n">Instance</span><span class="p">(</span><span class="n">OrderedDict</span><span class="p">),</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Output dictionary or JSON file&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Output dictionary or JSON file'</span><span class="p">,</span>
     <span class="p">)</span>
 
 
 <div class="viewcode-block" id="TSV2JSON">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.utility.html#niworkflows.interfaces.utility.TSV2JSON">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TSV2JSON</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert metadata from TSV format to JSON format.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert metadata from TSV format to JSON format."""</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_TSV2JSONInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_TSV2JSONOutputSpec</span>
@@ -803,12 +803,12 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">isdefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">output</span><span class="p">):</span>
             <span class="n">output</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.json&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'.json'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="n">use_ext</span><span class="o">=</span><span class="kc">False</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">output</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_tsv2json</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'output'</span><span class="p">]</span> <span class="o">=</span> <span class="n">_tsv2json</span><span class="p">(</span>
             <span class="n">in_tsv</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span>
             <span class="n">out_json</span><span class="o">=</span><span class="n">output</span><span class="p">,</span>
             <span class="n">index_column</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">index_column</span><span class="p">,</span>
@@ -828,7 +828,7 @@
     <span class="n">drop_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">enforce_case</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convert metadata from TSV format to JSON format.</span>
 
 <span class="sd">    Parameters</span>
@@ -855,36 +855,36 @@
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
 <span class="sd">        Path to the metadata saved in JSON format.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
     <span class="c1"># Adapted from https://dev.to/rrampage/snake-case-to-camel-case-and- ...</span>
     <span class="c1"># back-using-regular-expressions-and-python-m9j</span>
-    <span class="n">re_to_camel</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">&#39;(.*?)_([a-zA-Z0-9])&#39;</span>
-    <span class="n">re_to_snake</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">&#39;(^.+?|.*?)((?&lt;![_A-Z])[A-Z]|(?&lt;![_0-9])[0-9]+)&#39;</span>
+    <span class="n">re_to_camel</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'(.*?)_([a-zA-Z0-9])'</span>
+    <span class="n">re_to_snake</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'(^.+?|.*?)((?&lt;![_A-Z])[A-Z]|(?&lt;![_0-9])[0-9]+)'</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">snake</span><span class="p">(</span><span class="n">match</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">camel</span><span class="p">(</span><span class="n">match</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span>
 
     <span class="c1"># from fmriprep</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">less_breakable</span><span class="p">(</span><span class="n">a_string</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;hardens the string to different envs (i.e. case insensitive, no</span>
-<span class="sd">        whitespace, &#39;#&#39;&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">a_string</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""hardens the string to different envs (i.e. case insensitive, no</span>
+<span class="sd">        whitespace, '#'"""</span>
+        <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">a_string</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'#'</span><span class="p">)</span>
 
     <span class="n">drop_columns</span> <span class="o">=</span> <span class="n">drop_columns</span> <span class="ow">or</span> <span class="p">[]</span>
     <span class="n">additional_metadata</span> <span class="o">=</span> <span class="n">additional_metadata</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">tsv_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">in_tsv</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">tsv_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">in_tsv</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">pd</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">EmptyDataError</span><span class="p">:</span>
         <span class="n">tsv_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">additional_metadata</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">tsv_data</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">tsv_data</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">drop_columns</span><span class="p">:</span>
-        <span class="n">tsv_data</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">&#39;columns&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">tsv_data</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">'columns'</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">index_column</span> <span class="ow">in</span> <span class="n">tsv_data</span><span class="p">:</span>
         <span class="n">tsv_data</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">index_column</span><span class="p">,</span> <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">enforce_case</span><span class="p">:</span>
@@ -892,10 +892,10 @@
             <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">re_to_snake</span><span class="p">,</span> <span class="n">snake</span><span class="p">,</span> <span class="n">less_breakable</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tsv_data</span><span class="o">.</span><span class="n">index</span>
         <span class="p">]</span>
         <span class="n">tsv_data</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">re_to_camel</span><span class="p">,</span> <span class="n">camel</span><span class="p">,</span> <span class="n">less_breakable</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">(),</span> <span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;Csf&#39;</span><span class="p">,</span> <span class="s1">&#39;CSF&#39;</span><span class="p">)</span>
+            <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">re_to_camel</span><span class="p">,</span> <span class="n">camel</span><span class="p">,</span> <span class="n">less_breakable</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">(),</span> <span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'Csf'</span><span class="p">,</span> <span class="s1">'CSF'</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tsv_data</span><span class="o">.</span><span class="n">columns</span>
         <span class="p">]</span>
-    <span class="n">json_data</span> <span class="o">=</span> <span class="n">tsv_data</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">orient</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">)</span>
+    <span class="n">json_data</span> <span class="o">=</span> <span class="n">tsv_data</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">orient</span><span class="o">=</span><span class="s1">'index'</span><span class="p">)</span>
     <span class="n">json_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecoder</span><span class="p">(</span><span class="n">object_pairs_hook</span><span class="o">=</span><span class="n">OrderedDict</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">json_data</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">json_data</span><span class="p">:</span>
         <span class="n">json_data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">additional_metadata</span><span class="p">)</span>
@@ -903,7 +903,7 @@
     <span class="k">if</span> <span class="n">out_json</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">json_data</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_json</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_json</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">json_data</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">out_json</span>
 </pre></div>
@@ -938,9 +938,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

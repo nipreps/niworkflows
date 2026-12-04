@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../../genindex.html"><link rel="search" title="Search" href="../../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.interfaces.reportlets.segmentation - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.interfaces.reportlets.segmentation - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;ReportCapableInterfaces for segmentation tools.&quot;&quot;&quot;</span>
+<span class="sd">"""ReportCapableInterfaces for segmentation tools."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
@@ -377,9 +377,9 @@
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_run_interface</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing nine slices, three per axis, of an</span>
+<span class="w">        </span><span class="sd">"""generates a report showing nine slices, three per axis, of an</span>
 <span class="sd">        arbitrary volume of `in_files`, with the resulting segmentation</span>
-<span class="sd">        overlaid&quot;&quot;&quot;</span>
+<span class="sd">        overlaid"""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_anat_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aggregate_outputs</span><span class="p">(</span><span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mask_file</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">tissue_class_map</span>
@@ -389,8 +389,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_masked</span> <span class="o">=</span> <span class="kc">False</span>
 
         <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s1">&#39;Generating report for FAST (in_files </span><span class="si">%s</span><span class="s1">, &#39;</span>
-            <span class="s1">&#39;segmentation </span><span class="si">%s</span><span class="s1">, individual tissue classes </span><span class="si">%s</span><span class="s1">).&#39;</span><span class="p">,</span>
+            <span class="s1">'Generating report for FAST (in_files </span><span class="si">%s</span><span class="s1">, '</span>
+            <span class="s1">'segmentation </span><span class="si">%s</span><span class="s1">, individual tissue classes </span><span class="si">%s</span><span class="s1">).'</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_files</span><span class="p">,</span>
             <span class="n">outputs</span><span class="o">.</span><span class="n">tissue_class_map</span><span class="p">,</span>
             <span class="n">outputs</span><span class="o">.</span><span class="n">tissue_class_files</span><span class="p">,</span>
@@ -419,17 +419,17 @@
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ReconAllOutputSpecRPT</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;generates a report showing nine slices, three per axis, of an</span>
+<span class="w">        </span><span class="sd">"""generates a report showing nine slices, three per axis, of an</span>
 <span class="sd">        arbitrary volume of `in_files`, with the resulting segmentation</span>
-<span class="sd">        overlaid&quot;&quot;&quot;</span>
+<span class="sd">        overlaid"""</span>
         <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aggregate_outputs</span><span class="p">(</span><span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_anat_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-            <span class="n">outputs</span><span class="o">.</span><span class="n">subjects_dir</span><span class="p">,</span> <span class="n">outputs</span><span class="o">.</span><span class="n">subject_id</span><span class="p">,</span> <span class="s1">&#39;mri&#39;</span><span class="p">,</span> <span class="s1">&#39;brain.mgz&#39;</span>
+            <span class="n">outputs</span><span class="o">.</span><span class="n">subjects_dir</span><span class="p">,</span> <span class="n">outputs</span><span class="o">.</span><span class="n">subject_id</span><span class="p">,</span> <span class="s1">'mri'</span><span class="p">,</span> <span class="s1">'brain.mgz'</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_contour</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">subjects_dir</span><span class="p">,</span> <span class="n">outputs</span><span class="o">.</span><span class="n">subject_id</span><span class="p">,</span> <span class="s1">&#39;mri&#39;</span><span class="p">,</span> <span class="s1">&#39;ribbon.mgz&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_contour</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">subjects_dir</span><span class="p">,</span> <span class="n">outputs</span><span class="o">.</span><span class="n">subject_id</span><span class="p">,</span> <span class="s1">'mri'</span><span class="p">,</span> <span class="s1">'ribbon.mgz'</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_masked</span> <span class="o">=</span> <span class="kc">False</span>
 
-        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;Generating report for ReconAll (subject </span><span class="si">%s</span><span class="s1">)&#39;</span><span class="p">,</span> <span class="n">outputs</span><span class="o">.</span><span class="n">subject_id</span><span class="p">)</span>
+        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'Generating report for ReconAll (subject </span><span class="si">%s</span><span class="s1">)'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">.</span><span class="n">subject_id</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_post_run_hook</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span></div>
 
@@ -437,13 +437,13 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_MELODICInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">MELODICInputSpec</span><span class="p">):</span>
     <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
-        <span class="s1">&#39;melodic_reportlet.svg&#39;</span><span class="p">,</span>
+        <span class="s1">'melodic_reportlet.svg'</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Filename for the visual report generated by Nipype.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Filename for the visual report generated by Nipype.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">report_mask</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Mask used to draw the outline on the reportlet. &#39;</span>
-        <span class="s1">&#39;If not set the mask will be derived from the data.&#39;</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Mask used to draw the outline on the reportlet. '</span>
+        <span class="s1">'If not set the mask will be derived from the data.'</span>
     <span class="p">)</span>
 
 
@@ -465,11 +465,11 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="c1"># Run _post_run_hook of super class</span>
         <span class="n">runtime</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_post_run_hook</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
-        <span class="c1"># leave early if there&#39;s nothing to do</span>
+        <span class="c1"># leave early if there's nothing to do</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_report</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">runtime</span>
 
-        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;Generating report for MELODIC.&#39;</span><span class="p">)</span>
+        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'Generating report for MELODIC.'</span><span class="p">)</span>
         <span class="n">_melodic_dir</span> <span class="o">=</span> <span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span>
         <span class="k">if</span> <span class="n">isdefined</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_dir</span><span class="p">):</span>
             <span class="n">_melodic_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">out_dir</span>
@@ -479,12 +479,12 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span><span class="p">))</span>
 
-        <span class="n">mix</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_melodic_dir</span><span class="p">,</span> <span class="s1">&#39;melodic_mix&#39;</span><span class="p">)</span>
+        <span class="n">mix</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_melodic_dir</span><span class="p">,</span> <span class="s1">'melodic_mix'</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">mix</span><span class="p">):</span>
-            <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;MELODIC outputs not found, assuming it didn&#39;t converge.&quot;</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;.svg&#39;</span><span class="p">,</span> <span class="s1">&#39;.html&#39;</span><span class="p">)</span>
-            <span class="n">snippet</span> <span class="o">=</span> <span class="s1">&#39;&lt;h4&gt;MELODIC did not converge, no output&lt;/h4&gt;&#39;</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
+            <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"MELODIC outputs not found, assuming it didn't converge."</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.svg'</span><span class="p">,</span> <span class="s1">'.html'</span><span class="p">)</span>
+            <span class="n">snippet</span> <span class="o">=</span> <span class="s1">'&lt;h4&gt;MELODIC did not converge, no output&lt;/h4&gt;'</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
                 <span class="n">fobj</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">snippet</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">runtime</span>
 
@@ -497,7 +497,7 @@
         <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
             <span class="n">outputs</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;out_report&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span>
+            <span class="n">outputs</span><span class="p">[</span><span class="s1">'out_report'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_report</span>
         <span class="k">return</span> <span class="n">outputs</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_generate_report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -516,13 +516,13 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ICA_AROMAInputSpecRPT</span><span class="p">(</span><span class="n">nrb</span><span class="o">.</span><span class="n">_SVGReportCapableInputSpec</span><span class="p">,</span> <span class="n">fsl</span><span class="o">.</span><span class="n">aroma</span><span class="o">.</span><span class="n">ICA_AROMAInputSpec</span><span class="p">):</span>
     <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
-        <span class="s1">&#39;ica_aroma_reportlet.svg&#39;</span><span class="p">,</span>
+        <span class="s1">'ica_aroma_reportlet.svg'</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Filename for the visual report generated by Nipype.&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Filename for the visual report generated by Nipype.'</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">report_mask</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Mask used to draw the outline on the reportlet. &#39;</span>
-        <span class="s1">&#39;If not set the mask will be derived from the data.&#39;</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'Mask used to draw the outline on the reportlet. '</span>
+        <span class="s1">'If not set the mask will be derived from the data.'</span>
     <span class="p">)</span>
 
 
@@ -550,9 +550,9 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_post_run_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aggregate_outputs</span><span class="p">(</span><span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_noise_components_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">out_dir</span><span class="p">,</span> <span class="s1">&#39;classified_motion_ICs.txt&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_noise_components_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">out_dir</span><span class="p">,</span> <span class="s1">'classified_motion_ICs.txt'</span><span class="p">)</span>
 
-        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;Generating report for ICA AROMA&#39;</span><span class="p">)</span>
+        <span class="n">NIWORKFLOWS_LOG</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'Generating report for ICA AROMA'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_post_run_hook</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span></div>
 
@@ -588,9 +588,9 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

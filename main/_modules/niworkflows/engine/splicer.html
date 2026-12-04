@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.engine.splicer - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.engine.splicer - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -322,7 +322,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for niworkflows.engine.splicer</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Workflow splicing operations.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Workflow splicing operations."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ty</span>
@@ -335,11 +335,11 @@
 <div class="viewcode-block" id="tag">
 <a class="viewcode-back" href="../../../api/niworkflows.engine.splicer.html#niworkflows.engine.splicer.tag">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ty</span><span class="o">.</span><span class="n">Callable</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Decorator to set a tag on an `init_...wf` function.</span>
 
 <span class="sd">    This is used to mark nodes or workflows for replacement in the splicing process.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_decorator</span><span class="p">(</span><span class="n">func</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ty</span><span class="o">.</span><span class="n">Callable</span><span class="p">:</span>
         <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
@@ -363,19 +363,19 @@
     <span class="n">write_graph</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">debug</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Splice a workflow&#39;s tagged nodes / workflows and replace connections with alternatives.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Splice a workflow's tagged nodes / workflows and replace connections with alternatives.</span>
 
 <span class="sd">    Requires that the workflow has been tagged with a `_tag` attribute.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">write_graph</span><span class="p">:</span>
-        <span class="n">root_wf</span><span class="o">.</span><span class="n">write_graph</span><span class="p">(</span><span class="s1">&#39;pre-slice.dot&#39;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;png&#39;</span><span class="p">,</span> <span class="n">graph2use</span><span class="o">=</span><span class="s1">&#39;colored&#39;</span><span class="p">)</span>
+        <span class="n">root_wf</span><span class="o">.</span><span class="n">write_graph</span><span class="p">(</span><span class="s1">'pre-slice.dot'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'png'</span><span class="p">,</span> <span class="n">graph2use</span><span class="o">=</span><span class="s1">'colored'</span><span class="p">)</span>
 
     <span class="n">substitutions</span> <span class="o">=</span> <span class="n">_get_substitutions</span><span class="p">(</span><span class="n">root_wf</span><span class="p">,</span> <span class="n">replacements</span><span class="p">)</span>
     <span class="n">_splice_components</span><span class="p">(</span><span class="n">root_wf</span><span class="p">,</span> <span class="n">substitutions</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="n">debug</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">write_graph</span><span class="p">:</span>
-        <span class="n">root_wf</span><span class="o">.</span><span class="n">write_graph</span><span class="p">(</span><span class="s1">&#39;post-slice.dot&#39;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;png&#39;</span><span class="p">,</span> <span class="n">graph2use</span><span class="o">=</span><span class="s1">&#39;colored&#39;</span><span class="p">)</span>
+        <span class="n">root_wf</span><span class="o">.</span><span class="n">write_graph</span><span class="p">(</span><span class="s1">'post-slice.dot'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'png'</span><span class="p">,</span> <span class="n">graph2use</span><span class="o">=</span><span class="s1">'colored'</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">root_wf</span></div>
 
 
@@ -384,7 +384,7 @@
     <span class="n">workflow</span><span class="p">:</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">,</span>
     <span class="n">replacements</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">EngineBase</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot; &quot;Query tags in workflow, and return a list of substitutions to make&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">""" "Query tags in workflow, and return a list of substitutions to make"""</span>
     <span class="n">substitutions</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">tagged_wfs</span> <span class="o">=</span> <span class="n">_fetch_tags</span><span class="p">(</span><span class="n">workflow</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">tagged_wfs</span><span class="p">:</span>
@@ -394,10 +394,10 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_fetch_tags</span><span class="p">(</span><span class="n">wf</span><span class="p">:</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Query all nodes in a workflow and return a dictionary of tags and nodes.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Query all nodes in a workflow and return a dictionary of tags and nodes."""</span>
     <span class="n">tagged</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">wf</span><span class="o">.</span><span class="n">_graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s1">&#39;_tag&#39;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s1">'_tag'</span><span class="p">):</span>
             <span class="n">tagged</span><span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">_tag</span><span class="p">]</span> <span class="o">=</span> <span class="n">node</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">):</span>
             <span class="n">inner_tags</span> <span class="o">=</span> <span class="n">_fetch_tags</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
@@ -410,7 +410,7 @@
     <span class="n">substitutions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">EngineBase</span><span class="p">,</span> <span class="n">EngineBase</span><span class="p">],</span>
     <span class="n">debug</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Query all connections and return a list of removals and additions to be made.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Query all connections and return a list of removals and additions to be made."""</span>
     <span class="n">edge_removals</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">edge_connects</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">node_removals</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
@@ -445,9 +445,9 @@
             <span class="n">_expanded_workflows</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
             <span class="n">_splice_components</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">substitutions</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="n">debug</span><span class="p">)</span>
 
-    <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">&#39;nipype.workflow&#39;</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nipype.workflow'</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-        <span class="s1">&#39;Workflow: </span><span class="si">%s</span><span class="s1">, </span><span class="se">\n</span><span class="s1">- edge_removals: </span><span class="si">%s</span><span class="s1">, </span><span class="se">\n</span><span class="s1">+ edge_connects: </span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="s1">'Workflow: </span><span class="si">%s</span><span class="s1">, </span><span class="se">\n</span><span class="s1">- edge_removals: </span><span class="si">%s</span><span class="s1">, </span><span class="se">\n</span><span class="s1">+ edge_connects: </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span>
         <span class="n">workflow</span><span class="p">,</span>
         <span class="n">edge_removals</span><span class="p">,</span>
         <span class="n">edge_connects</span><span class="p">,</span>
@@ -489,9 +489,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

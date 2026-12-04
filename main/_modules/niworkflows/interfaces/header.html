@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.interfaces.header - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.interfaces.header - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Handling NIfTI headers.&quot;&quot;&quot;</span>
+<span class="sd">"""Handling NIfTI headers."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
@@ -368,29 +368,29 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..utils.images</span><span class="w"> </span><span class="kn">import</span> <span class="n">_copyxform</span>
 
-<span class="n">LOGGER</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">&#39;nipype.interface&#39;</span><span class="p">)</span>
+<span class="n">LOGGER</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nipype.interface'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_CopyXFormInputSpec</span><span class="p">(</span><span class="n">DynamicTraitedSpec</span><span class="p">,</span> <span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">hdr_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;the file we get the header from&#39;</span><span class="p">)</span>
+    <span class="n">hdr_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'the file we get the header from'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="CopyXForm">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.header.html#niworkflows.interfaces.header.CopyXForm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CopyXForm</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Copy the *x-form* orientation headers from ``hdr_file`` to an arbitrary set of images.</span>
 
 <span class="sd">    Target images that will get their x-form headers replaced should be prescribed</span>
 <span class="sd">    using the ``fields`` argument at interface instantiation.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_CopyXFormInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">DynamicTraitedSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fields</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">inputs</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span> <span class="o">=</span> <span class="n">fields</span> <span class="ow">or</span> <span class="p">[</span><span class="s1">&#39;in_file&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span> <span class="o">=</span> <span class="n">fields</span> <span class="ow">or</span> <span class="p">[</span><span class="s1">'in_file'</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="p">]</span>
 
@@ -404,10 +404,10 @@
         <span class="n">base</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_outputs</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="p">:</span>
             <span class="n">fields</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-            <span class="k">if</span> <span class="s1">&#39;in_file&#39;</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
-                <span class="n">idx</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;in_file&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s1">'in_file'</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+                <span class="n">idx</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'in_file'</span><span class="p">)</span>
                 <span class="n">fields</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
-                <span class="n">fields</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="s1">&#39;out_file&#39;</span><span class="p">)</span>
+                <span class="n">fields</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="s1">'out_file'</span><span class="p">)</span>
 
             <span class="n">base</span> <span class="o">=</span> <span class="n">add_traits</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">fields</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">base</span>
@@ -419,13 +419,13 @@
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">in_files</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
                 <span class="n">in_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">in_files</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">in_file</span> <span class="ow">in</span> <span class="n">in_files</span><span class="p">:</span>
-                <span class="n">out_name</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_xform&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+                <span class="n">out_name</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_xform'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
                 <span class="c1"># Copy and replace header</span>
                 <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">out_name</span><span class="p">)</span>
                 <span class="n">_copyxform</span><span class="p">(</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">hdr_file</span><span class="p">,</span>
                     <span class="n">out_name</span><span class="p">,</span>
-                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;CopyXForm (niworkflows v</span><span class="si">{</span><span class="n">__version__</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s1">'CopyXForm (niworkflows v</span><span class="si">{</span><span class="n">__version__</span><span class="si">}</span><span class="s1">)'</span><span class="p">,</span>
                 <span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="n">f</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">out_name</span><span class="p">)</span>
 
@@ -433,29 +433,29 @@
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="n">f</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="n">f</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
-        <span class="n">default</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;in_file&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">default</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'in_file'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">default</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">default</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">default</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_CopyHeaderInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;the file we get the data from&#39;</span><span class="p">)</span>
-    <span class="n">hdr_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;the file we get the header from&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'the file we get the data from'</span><span class="p">)</span>
+    <span class="n">hdr_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'the file we get the header from'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_CopyHeaderOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;written file path&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'written file path'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="CopyHeader">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.header.html#niworkflows.interfaces.header.CopyHeader">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CopyHeader</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Copy a header from the `hdr_file` to `out_file` with data drawn from</span>
 <span class="sd">    `in_file`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_CopyHeaderInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_CopyHeaderOutputSpec</span>
@@ -466,26 +466,26 @@
         <span class="n">new_img</span> <span class="o">=</span> <span class="n">out_img</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">out_img</span><span class="o">.</span><span class="n">dataobj</span><span class="p">,</span> <span class="n">in_img</span><span class="o">.</span><span class="n">affine</span><span class="p">,</span> <span class="n">in_img</span><span class="o">.</span><span class="n">header</span><span class="p">)</span>
         <span class="n">new_img</span><span class="o">.</span><span class="n">set_data_dtype</span><span class="p">(</span><span class="n">out_img</span><span class="o">.</span><span class="n">get_data_dtype</span><span class="p">())</span>
 
-        <span class="n">out_name</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_fixhdr&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+        <span class="n">out_name</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_fixhdr'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="s1">'.'</span><span class="p">)</span>
         <span class="n">new_img</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_name</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_name</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ValidateImageInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input image&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input image'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_ValidateImageOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;validated image&#39;</span><span class="p">)</span>
-    <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;HTML segment containing warning&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'validated image'</span><span class="p">)</span>
+    <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'HTML segment containing warning'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="ValidateImage">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.header.html#niworkflows.interfaces.header.ValidateImage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ValidateImage</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Check the correctness of x-form headers (matrix and code).</span>
 
 <span class="sd">    This interface implements the `following logic</span>
@@ -531,18 +531,18 @@
 <span class="sd">         - \\*</span>
 <span class="sd">         - sform, qform &lt;- best affine; scode, qcode &lt;- 1</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_ValidateImageInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_ValidateImageOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span>
-        <span class="n">out_report</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="s1">&#39;report.html&#39;</span><span class="p">)</span>
+        <span class="n">out_report</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="s1">'report.html'</span><span class="p">)</span>
 
         <span class="c1"># Retrieve xform codes</span>
-        <span class="n">sform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">&#39;sform_code&#39;</span><span class="p">])</span>
-        <span class="n">qform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">&#39;qform_code&#39;</span><span class="p">])</span>
+        <span class="n">sform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">'sform_code'</span><span class="p">])</span>
+        <span class="n">qform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">'qform_code'</span><span class="p">])</span>
 
         <span class="c1"># Check qform is valid</span>
         <span class="n">valid_qform</span> <span class="o">=</span> <span class="kc">False</span>
@@ -565,22 +565,22 @@
 
         <span class="c1"># Both match, qform valid (implicit with match), codes okay -&gt; do nothing, empty report</span>
         <span class="k">if</span> <span class="n">matching_affines</span> <span class="ow">and</span> <span class="n">qform_code</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">sform_code</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span>
-            <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_report&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span>
+            <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_report'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
             <span class="k">return</span> <span class="n">runtime</span>
 
         <span class="c1"># A new file will be written</span>
-        <span class="n">out_fname</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_valid&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_fname</span>
+        <span class="n">out_fname</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_valid'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_fname</span>
 
         <span class="c1"># Row 2:</span>
         <span class="k">if</span> <span class="n">valid_qform</span> <span class="ow">and</span> <span class="n">qform_code</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="n">sform_code</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">valid_sform</span><span class="p">):</span>
             <span class="n">img</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">qform</span><span class="p">,</span> <span class="n">qform_code</span><span class="p">)</span>
-            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;Note on orientation: sform matrix set&#39;</span>
-            <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">&lt;p class=&quot;elem-desc&quot;&gt;The sform has been copied from qform.&lt;/p&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span>
+            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'Note on orientation: sform matrix set'</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">&lt;p class="elem-desc"&gt;The sform has been copied from qform.&lt;/p&gt;</span>
+<span class="s2">"""</span>
         <span class="c1"># Rows 3-4:</span>
         <span class="c1"># Note: if qform is not valid, matching_affines is False</span>
         <span class="k">elif</span> <span class="p">(</span><span class="n">valid_sform</span> <span class="ow">and</span> <span class="n">sform_code</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="n">matching_affines</span> <span class="ow">or</span> <span class="n">qform_code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
@@ -589,73 +589,73 @@
             <span class="k">if</span> <span class="n">valid_qform</span><span class="p">:</span>
                 <span class="c1"># False alarm - the difference is due to precision loss of qform</span>
                 <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">new_qform</span><span class="p">,</span> <span class="n">qform</span><span class="p">)</span> <span class="ow">and</span> <span class="n">qform_code</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span>
-                    <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_report&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span>
+                    <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_report'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
                     <span class="k">return</span> <span class="n">runtime</span>
                 <span class="c1"># Replacing an existing, valid qform. Report magnitude of change.</span>
                 <span class="n">diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">qform</span><span class="p">)</span> <span class="o">@</span> <span class="n">new_qform</span>
                 <span class="n">trans</span><span class="p">,</span> <span class="n">rot</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">transforms3d</span><span class="o">.</span><span class="n">affines</span><span class="o">.</span><span class="n">decompose44</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span>
                 <span class="n">angle</span> <span class="o">=</span> <span class="n">transforms3d</span><span class="o">.</span><span class="n">axangles</span><span class="o">.</span><span class="n">mat2axangle</span><span class="p">(</span><span class="n">rot</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
                 <span class="n">xyz_unit</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_xyzt_units</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="k">if</span> <span class="n">xyz_unit</span> <span class="o">==</span> <span class="s1">&#39;unknown&#39;</span><span class="p">:</span>
-                    <span class="n">xyz_unit</span> <span class="o">=</span> <span class="s1">&#39;mm&#39;</span>
+                <span class="k">if</span> <span class="n">xyz_unit</span> <span class="o">==</span> <span class="s1">'unknown'</span><span class="p">:</span>
+                    <span class="n">xyz_unit</span> <span class="o">=</span> <span class="s1">'mm'</span>
 
                 <span class="n">total_trans</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">trans</span> <span class="o">*</span> <span class="n">trans</span><span class="p">))</span>  <span class="c1"># Add angle and total_trans to report</span>
-                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;Note on orientation: qform matrix overwritten&#39;</span>
-                <span class="n">description</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">    &lt;p class=&quot;elem-desc&quot;&gt;</span>
+                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'Note on orientation: qform matrix overwritten'</span>
+                <span class="n">description</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span><span class="se">\</span>
+<span class="s2">    &lt;p class="elem-desc"&gt;</span>
 <span class="s2">    The qform has been copied from sform.</span>
 <span class="s2">    The difference in angle is </span><span class="si">{</span><span class="n">angle</span><span class="si">:</span><span class="s2">.02g</span><span class="si">}</span><span class="s2"> radians.</span>
 <span class="s2">    The difference in translation is </span><span class="si">{</span><span class="n">total_trans</span><span class="si">:</span><span class="s2">.02g</span><span class="si">}{</span><span class="n">xyz_unit</span><span class="si">}</span><span class="s2">.</span>
 <span class="s2">    &lt;/p&gt;</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
             <span class="k">elif</span> <span class="n">qform_code</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="c1"># qform code indicates the qform is supposed to be valid. Use more stridency.</span>
-                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;WARNING - Invalid qform information&#39;</span>
-                <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">&lt;p class=&quot;elem-desc&quot;&gt;</span>
+                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'WARNING - Invalid qform information'</span>
+                <span class="n">description</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">&lt;p class="elem-desc"&gt;</span>
 <span class="s2">    The qform matrix found in the file header is invalid.</span>
 <span class="s2">    The qform has been copied from sform.</span>
 <span class="s2">    Checking the original qform information from the data produced</span>
 <span class="s2">    by the scanner is advised.</span>
 <span class="s2">&lt;/p&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">"""</span>
             <span class="k">else</span><span class="p">:</span>  <span class="c1"># qform_code == 0</span>
                 <span class="c1"># qform is not expected to be valids. Simple note.</span>
-                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;Note on orientation: qform matrix overwritten&#39;</span>
-                <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;&lt;p class=&quot;elem-desc&quot;&gt;The qform has been copied from sform.&lt;/p&gt;&#39;</span>
+                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'Note on orientation: qform matrix overwritten'</span>
+                <span class="n">description</span> <span class="o">=</span> <span class="s1">'&lt;p class="elem-desc"&gt;The qform has been copied from sform.&lt;/p&gt;'</span>
         <span class="c1"># Rows 5-6:</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">affine</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_base_affine</span><span class="p">()</span>
-            <span class="n">img</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">&#39;scanner&#39;</span><span class="p">])</span>
-            <span class="n">img</span><span class="o">.</span><span class="n">set_qform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">&#39;scanner&#39;</span><span class="p">])</span>
-            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;WARNING - Missing orientation information&#39;</span>
-            <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">&lt;p class=&quot;elem-desc&quot;&gt;</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">'scanner'</span><span class="p">])</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">set_qform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">'scanner'</span><span class="p">])</span>
+            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'WARNING - Missing orientation information'</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">&lt;p class="elem-desc"&gt;</span>
 <span class="s2">    FMRIPREP could not retrieve orientation information from the image header.</span>
 <span class="s2">    The qform and sform matrices have been set to a default, LAS-oriented affine.</span>
 <span class="s2">    Analyses of this dataset MAY BE INVALID.</span>
 <span class="s2">&lt;/p&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span>
-        <span class="n">snippet</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;&lt;h3 class=&quot;elem-title&quot;&gt;</span><span class="si">{</span><span class="n">warning_txt</span><span class="si">}</span><span class="s1">&lt;/h3&gt;</span><span class="se">\n</span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="se">\n</span><span class="s1">&#39;</span>
+<span class="s2">"""</span>
+        <span class="n">snippet</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'&lt;h3 class="elem-title"&gt;</span><span class="si">{</span><span class="n">warning_txt</span><span class="si">}</span><span class="s1">&lt;/h3&gt;</span><span class="se">\n</span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span>
         <span class="c1"># Store new file and report</span>
         <span class="n">img</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_fname</span><span class="p">)</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
-            <span class="n">fobj</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">indent</span><span class="p">(</span><span class="n">snippet</span><span class="p">,</span> <span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
+            <span class="n">fobj</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">indent</span><span class="p">(</span><span class="n">snippet</span><span class="p">,</span> <span class="s1">'</span><span class="se">\t</span><span class="s1">'</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_report&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_report'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_MatchHeaderInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">reference</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;NIfTI file with reference header&#39;</span><span class="p">)</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;NIfTI file which header will be checked&#39;</span><span class="p">)</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'NIfTI file with reference header'</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'NIfTI file which header will be checked'</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_MatchHeaderOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;NIfTI file with fixed header&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'NIfTI file with fixed header'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="MatchHeader">
@@ -669,49 +669,49 @@
         <span class="n">imgnii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span>
         <span class="n">imghdr</span> <span class="o">=</span> <span class="n">imgnii</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-        <span class="n">imghdr</span><span class="p">[</span><span class="s1">&#39;dim_info&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">refhdr</span><span class="p">[</span><span class="s1">&#39;dim_info&#39;</span><span class="p">]</span>  <span class="c1"># dim_info is lost sometimes</span>
+        <span class="n">imghdr</span><span class="p">[</span><span class="s1">'dim_info'</span><span class="p">]</span> <span class="o">=</span> <span class="n">refhdr</span><span class="p">[</span><span class="s1">'dim_info'</span><span class="p">]</span>  <span class="c1"># dim_info is lost sometimes</span>
 
         <span class="c1"># Set qform</span>
         <span class="n">qform</span> <span class="o">=</span> <span class="n">refhdr</span><span class="o">.</span><span class="n">get_qform</span><span class="p">()</span>
-        <span class="n">qcode</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">refhdr</span><span class="p">[</span><span class="s1">&#39;qform_code&#39;</span><span class="p">])</span>
+        <span class="n">qcode</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">refhdr</span><span class="p">[</span><span class="s1">'qform_code'</span><span class="p">])</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">qform</span><span class="p">,</span> <span class="n">imghdr</span><span class="o">.</span><span class="n">get_qform</span><span class="p">()):</span>
-            <span class="n">LOGGER</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;q-forms of reference and mask are substantially different&#39;</span><span class="p">)</span>
+            <span class="n">LOGGER</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'q-forms of reference and mask are substantially different'</span><span class="p">)</span>
         <span class="n">imghdr</span><span class="o">.</span><span class="n">set_qform</span><span class="p">(</span><span class="n">qform</span><span class="p">,</span> <span class="n">qcode</span><span class="p">)</span>
 
         <span class="c1"># Set sform</span>
         <span class="n">sform</span> <span class="o">=</span> <span class="n">refhdr</span><span class="o">.</span><span class="n">get_sform</span><span class="p">()</span>
-        <span class="n">scode</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">refhdr</span><span class="p">[</span><span class="s1">&#39;sform_code&#39;</span><span class="p">])</span>
+        <span class="n">scode</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">refhdr</span><span class="p">[</span><span class="s1">'sform_code'</span><span class="p">])</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">sform</span><span class="p">,</span> <span class="n">imghdr</span><span class="o">.</span><span class="n">get_sform</span><span class="p">()):</span>
-            <span class="n">LOGGER</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;s-forms of reference and mask are substantially different&#39;</span><span class="p">)</span>
+            <span class="n">LOGGER</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'s-forms of reference and mask are substantially different'</span><span class="p">)</span>
         <span class="n">imghdr</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">sform</span><span class="p">,</span> <span class="n">scode</span><span class="p">)</span>
 
-        <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_hdr&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_hdr'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
 
         <span class="n">imgnii</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">imgnii</span><span class="o">.</span><span class="n">dataobj</span><span class="p">,</span> <span class="n">imghdr</span><span class="o">.</span><span class="n">get_best_affine</span><span class="p">(),</span> <span class="n">imghdr</span><span class="p">)</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_file</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_SanitizeImageInputSpec</span><span class="p">(</span><span class="n">BaseInterfaceInputSpec</span><span class="p">):</span>
-    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;input image&#39;</span><span class="p">)</span>
-    <span class="n">n_volumes_to_discard</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Int</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;discard n first volumes&#39;</span><span class="p">)</span>
+    <span class="n">in_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mandatory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'input image'</span><span class="p">)</span>
+    <span class="n">n_volumes_to_discard</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Int</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'discard n first volumes'</span><span class="p">)</span>
     <span class="n">max_32bit</span> <span class="o">=</span> <span class="n">traits</span><span class="o">.</span><span class="n">Bool</span><span class="p">(</span>
         <span class="kc">False</span><span class="p">,</span>
         <span class="n">usedefault</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;cast data to float32 if higher precision is encountered&#39;</span><span class="p">,</span>
+        <span class="n">desc</span><span class="o">=</span><span class="s1">'cast data to float32 if higher precision is encountered'</span><span class="p">,</span>
     <span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_SanitizeImageOutputSpec</span><span class="p">(</span><span class="n">TraitedSpec</span><span class="p">):</span>
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;validated image&#39;</span><span class="p">)</span>
-    <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">&#39;HTML segment containing warning&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'validated image'</span><span class="p">)</span>
+    <span class="n">out_report</span> <span class="o">=</span> <span class="n">File</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'HTML segment containing warning'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="SanitizeImage">
 <a class="viewcode-back" href="../../../api/niworkflows.interfaces.header.html#niworkflows.interfaces.header.SanitizeImage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SanitizeImage</span><span class="p">(</span><span class="n">SimpleInterface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Check the correctness of x-form headers (matrix and code) and fixes</span>
 <span class="sd">    problematic combinations of values. Removes any extension form the header</span>
 <span class="sd">    if present.</span>
@@ -759,18 +759,18 @@
 <span class="sd">         - \\*</span>
 <span class="sd">         - sform, qform &lt;- best affine; scode, qcode &lt;- 1</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">input_spec</span> <span class="o">=</span> <span class="n">_SanitizeImageInputSpec</span>
     <span class="n">output_spec</span> <span class="o">=</span> <span class="n">_SanitizeImageOutputSpec</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">runtime</span><span class="p">):</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">)</span>
-        <span class="n">out_report</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="s1">&#39;report.html&#39;</span><span class="p">)</span>
+        <span class="n">out_report</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">,</span> <span class="s1">'report.html'</span><span class="p">)</span>
 
         <span class="c1"># Retrieve xform codes</span>
-        <span class="n">sform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">&#39;sform_code&#39;</span><span class="p">])</span>
-        <span class="n">qform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">&#39;qform_code&#39;</span><span class="p">])</span>
+        <span class="n">sform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">'sform_code'</span><span class="p">])</span>
+        <span class="n">qform_code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">_structarr</span><span class="p">[</span><span class="s1">'qform_code'</span><span class="p">])</span>
 
         <span class="c1"># Check qform is valid</span>
         <span class="n">valid_qform</span> <span class="o">=</span> <span class="kc">False</span>
@@ -784,54 +784,54 @@
         <span class="n">matching_affines</span> <span class="o">=</span> <span class="n">valid_qform</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">get_qform</span><span class="p">(),</span> <span class="n">img</span><span class="o">.</span><span class="n">get_sform</span><span class="p">())</span>
 
         <span class="n">save_file</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">''</span>
 
         <span class="c1"># Both match, qform valid (implicit with match), codes okay -&gt; do nothing, empty report</span>
         <span class="k">if</span> <span class="n">matching_affines</span> <span class="ow">and</span> <span class="n">qform_code</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">sform_code</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span>
-            <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span>
+            <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
         <span class="c1"># Row 2:</span>
         <span class="k">elif</span> <span class="n">valid_qform</span> <span class="ow">and</span> <span class="n">qform_code</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">img</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">get_qform</span><span class="p">(),</span> <span class="n">qform_code</span><span class="p">)</span>
             <span class="n">save_file</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;Note on orientation: sform matrix set&#39;</span>
-            <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">&lt;p class=&quot;elem-desc&quot;&gt;The sform has been copied from qform.&lt;/p&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span>
+            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'Note on orientation: sform matrix set'</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">&lt;p class="elem-desc"&gt;The sform has been copied from qform.&lt;/p&gt;</span>
+<span class="s2">"""</span>
         <span class="c1"># Rows 3-4:</span>
         <span class="c1"># Note: if qform is not valid, matching_affines is False</span>
         <span class="k">elif</span> <span class="n">sform_code</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="n">matching_affines</span> <span class="ow">or</span> <span class="n">qform_code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
             <span class="n">img</span><span class="o">.</span><span class="n">set_qform</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">get_sform</span><span class="p">(),</span> <span class="n">sform_code</span><span class="p">)</span>
             <span class="n">save_file</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;Note on orientation: qform matrix overwritten&#39;</span>
-            <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">&lt;p class=&quot;elem-desc&quot;&gt;The qform has been copied from sform.&lt;/p&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span>
+            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'Note on orientation: qform matrix overwritten'</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">&lt;p class="elem-desc"&gt;The qform has been copied from sform.&lt;/p&gt;</span>
+<span class="s2">"""</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">valid_qform</span> <span class="ow">and</span> <span class="n">qform_code</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;WARNING - Invalid qform information&#39;</span>
-                <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">&lt;p class=&quot;elem-desc&quot;&gt;</span>
+                <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'WARNING - Invalid qform information'</span>
+                <span class="n">description</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">&lt;p class="elem-desc"&gt;</span>
 <span class="s2">    The qform matrix found in the file header is invalid.</span>
 <span class="s2">    The qform has been copied from sform.</span>
 <span class="s2">    Checking the original qform information from the data produced</span>
 <span class="s2">    by the scanner is advised.</span>
 <span class="s2">&lt;/p&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">"""</span>
         <span class="c1"># Rows 5-6:</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">affine</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">affine</span>
-            <span class="n">img</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">&#39;scanner&#39;</span><span class="p">])</span>
-            <span class="n">img</span><span class="o">.</span><span class="n">set_qform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">&#39;scanner&#39;</span><span class="p">])</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">'scanner'</span><span class="p">])</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">set_qform</span><span class="p">(</span><span class="n">affine</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">nifti1</span><span class="o">.</span><span class="n">xform_codes</span><span class="p">[</span><span class="s1">'scanner'</span><span class="p">])</span>
             <span class="n">save_file</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">&#39;WARNING - Missing orientation information&#39;</span>
-            <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">&lt;p class=&quot;elem-desc&quot;&gt;</span>
+            <span class="n">warning_txt</span> <span class="o">=</span> <span class="s1">'WARNING - Missing orientation information'</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">&lt;p class="elem-desc"&gt;</span>
 <span class="s2">    Orientation information could not be retrieved from the image header.</span>
 <span class="s2">    The qform and sform matrices have been set to a default, LAS-oriented affine.</span>
 <span class="s2">    Analyses of this dataset MAY BE INVALID.</span>
 <span class="s2">&lt;/p&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">"""</span>
 
         <span class="k">if</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">max_32bit</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">get_data_dtype</span><span class="p">())</span><span class="o">.</span><span class="n">itemsize</span> <span class="o">&gt;</span> <span class="mi">4</span>
@@ -855,16 +855,16 @@
 
         <span class="c1"># Store new file</span>
         <span class="k">if</span> <span class="n">save_file</span><span class="p">:</span>
-            <span class="n">out_fname</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_valid&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_file&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_fname</span>
+            <span class="n">out_fname</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_valid'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_fname</span>
             <span class="n">img</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_fname</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">warning_txt</span><span class="p">:</span>
-            <span class="n">snippet</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;&lt;h3 class=&quot;elem-title&quot;&gt;</span><span class="si">{</span><span class="n">warning_txt</span><span class="si">}</span><span class="s1">&lt;/h3&gt;</span><span class="se">\n</span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="se">\n</span><span class="s1">&#39;</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
-                <span class="n">fobj</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">indent</span><span class="p">(</span><span class="n">snippet</span><span class="p">,</span> <span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
+            <span class="n">snippet</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'&lt;h3 class="elem-title"&gt;</span><span class="si">{</span><span class="n">warning_txt</span><span class="si">}</span><span class="s1">&lt;/h3&gt;</span><span class="se">\n</span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_report</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
+                <span class="n">fobj</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">indent</span><span class="p">(</span><span class="n">snippet</span><span class="p">,</span> <span class="s1">'</span><span class="se">\t</span><span class="s1">'</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">&#39;out_report&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_results</span><span class="p">[</span><span class="s1">'out_report'</span><span class="p">]</span> <span class="o">=</span> <span class="n">out_report</span>
         <span class="k">return</span> <span class="n">runtime</span></div>
 
 </pre></div>
@@ -899,9 +899,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

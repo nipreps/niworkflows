@@ -3,8 +3,8 @@ niworkflows.anat package
 
 .. automodule:: niworkflows.anat
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------

@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.utils.images - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.utils.images - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Utilities to manipulate images.&quot;&quot;&quot;</span>
+<span class="sd">"""Utilities to manipulate images."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">gzip</span><span class="w"> </span><span class="kn">import</span> <span class="n">GzipFile</span>
 
@@ -355,7 +355,7 @@
 <div class="viewcode-block" id="rotation2canonical">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.rotation2canonical">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rotation2canonical</span><span class="p">(</span><span class="n">img</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the rotation w.r.t. cardinal axes of input image.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Calculate the rotation w.r.t. cardinal axes of input image."""</span>
     <span class="n">img</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">as_closest_canonical</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
     <span class="n">newaff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_zooms</span><span class="p">()[:</span><span class="mi">3</span><span class="p">])</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">newaff</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">affine</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span>
@@ -368,7 +368,7 @@
 <div class="viewcode-block" id="rotate_affine">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.rotate_affine">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rotate_affine</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">rot</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rewrite the affine of a spatial image.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Rewrite the affine of a spatial image."""</span>
     <span class="k">if</span> <span class="n">rot</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">img</span>
 
@@ -382,26 +382,26 @@
 <div class="viewcode-block" id="unsafe_write_nifti_header_and_data">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.unsafe_write_nifti_header_and_data">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">unsafe_write_nifti_header_and_data</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write header and data without any consistency checks or data munging</span>
+<span class="w">    </span><span class="sd">"""Write header and data without any consistency checks or data munging</span>
 
 <span class="sd">    This is almost always a bad idea, and you should not use this function</span>
 <span class="sd">    without a battery of tests for your specific use case.</span>
 
-<span class="sd">    If you&#39;re not using this for NIfTI files specifically, you&#39;re playing</span>
+<span class="sd">    If you're not using this for NIfTI files specifically, you're playing</span>
 <span class="sd">    with Fortran-ordered fire.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
         <span class="c1"># Avoid setting fname or mtime, for deterministic outputs</span>
-        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.gz&#39;</span><span class="p">):</span>
-            <span class="n">fobj</span> <span class="o">=</span> <span class="n">GzipFile</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">fobj</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.gz'</span><span class="p">):</span>
+            <span class="n">fobj</span> <span class="o">=</span> <span class="n">GzipFile</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">fobj</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
         <span class="n">header</span><span class="o">.</span><span class="n">write_to</span><span class="p">(</span><span class="n">fobj</span><span class="p">)</span>
         <span class="c1"># This function serializes one block at a time to reduce memory usage a bit</span>
-        <span class="c1"># It assumes Fortran-ordered data. Pass the header&#39;s dtype so the data is</span>
+        <span class="c1"># It assumes Fortran-ordered data. Pass the header's dtype so the data is</span>
         <span class="c1"># written in the byte order the header advertises.</span>
         <span class="n">nb</span><span class="o">.</span><span class="n">volumeutils</span><span class="o">.</span><span class="n">array_to_file</span><span class="p">(</span>
             <span class="n">data</span><span class="p">,</span> <span class="n">fobj</span><span class="p">,</span> <span class="n">header</span><span class="o">.</span><span class="n">get_data_dtype</span><span class="p">(),</span> <span class="n">offset</span><span class="o">=</span><span class="n">header</span><span class="o">.</span><span class="n">get_data_offset</span><span class="p">()</span>
         <span class="p">)</span>
-        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.gz&#39;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.gz'</span><span class="p">):</span>
             <span class="n">fobj</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
 
 
@@ -423,11 +423,11 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">orig</span><span class="o">.</span><span class="n">affine</span><span class="p">,</span> <span class="n">resampled</span><span class="o">.</span><span class="n">affine</span><span class="p">):</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">nipype</span><span class="w"> </span><span class="kn">import</span> <span class="n">logging</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">&#39;nipype.interface&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="s1">&#39;Affines of input and reference images do not match, &#39;</span>
-            <span class="s1">&#39;FMRIPREP will set the reference image headers. &#39;</span>
-            <span class="s1">&#39;Please, check that the x-form matrices of the input dataset&#39;</span>
-            <span class="s1">&#39;are correct and manually verify the alignment of results.&#39;</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nipype.interface'</span><span class="p">)</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="s1">'Affines of input and reference images do not match, '</span>
+            <span class="s1">'FMRIPREP will set the reference image headers. '</span>
+            <span class="s1">'Please, check that the x-form matrices of the input dataset'</span>
+            <span class="s1">'are correct and manually verify the alignment of results.'</span>
         <span class="p">)</span>
 
     <span class="c1"># Copy xform infos</span>
@@ -436,7 +436,7 @@
     <span class="n">header</span> <span class="o">=</span> <span class="n">resampled</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">header</span><span class="o">.</span><span class="n">set_qform</span><span class="p">(</span><span class="n">qform</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">qform_code</span><span class="p">))</span>
     <span class="n">header</span><span class="o">.</span><span class="n">set_sform</span><span class="p">(</span><span class="n">sform</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">sform_code</span><span class="p">))</span>
-    <span class="n">header</span><span class="p">[</span><span class="s1">&#39;descrip&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;xform matrices modified by </span><span class="si">%s</span><span class="s1">.&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">message</span> <span class="ow">or</span> <span class="s1">&#39;(unknown)&#39;</span><span class="p">)</span>
+    <span class="n">header</span><span class="p">[</span><span class="s1">'descrip'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'xform matrices modified by </span><span class="si">%s</span><span class="s1">.'</span> <span class="o">%</span> <span class="p">(</span><span class="n">message</span> <span class="ow">or</span> <span class="s1">'(unknown)'</span><span class="p">)</span>
 
     <span class="n">newimg</span> <span class="o">=</span> <span class="n">resampled</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">resampled</span><span class="o">.</span><span class="n">dataobj</span><span class="p">,</span> <span class="n">orig</span><span class="o">.</span><span class="n">affine</span><span class="p">,</span> <span class="n">header</span><span class="p">)</span>
     <span class="n">newimg</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_image</span><span class="p">)</span>
@@ -445,7 +445,7 @@
 <div class="viewcode-block" id="overwrite_header">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.overwrite_header">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">overwrite_header</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">fname</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rewrite file with only changes to the header</span>
+<span class="w">    </span><span class="sd">"""Rewrite file with only changes to the header</span>
 
 <span class="sd">    The data block is copied without scaling, avoiding copies in memory.</span>
 <span class="sd">    The header is checked against the target file to ensure that no changes</span>
@@ -470,7 +470,7 @@
 <span class="sd">    &gt;&gt;&gt; import nibabel as nb</span>
 <span class="sd">    &gt;&gt;&gt; img = nb.load(nifti_fname, mmap=False)</span>
 <span class="sd">    &gt;&gt;&gt; img.header.set_qform(*img.header.get_sform(coded=True))</span>
-<span class="sd">    &gt;&gt;&gt; img.header[&#39;descrip&#39;] = b&#39;Modified with some extremely finicky tooling&#39;</span>
+<span class="sd">    &gt;&gt;&gt; img.header['descrip'] = b'Modified with some extremely finicky tooling'</span>
 <span class="sd">    &gt;&gt;&gt; overwrite_header(img, nifti_fname)</span>
 
 <span class="sd">    This is a destructive operation, and the image object should be considered unusable</span>
@@ -479,40 +479,40 @@
 <span class="sd">    This should only be called with an image loaded with ``mmap=False``,</span>
 <span class="sd">    or else you risk getting a ``BusError``.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Synchronize header and set fields that nibabel transfer from header to dataobj</span>
     <span class="n">img</span><span class="o">.</span><span class="n">update_header</span><span class="p">()</span>
     <span class="n">header</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">header</span>
     <span class="n">dataobj</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">dataobj</span>
 
-    <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">dataobj</span><span class="p">,</span> <span class="s1">&#39;_mmap&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Image loaded with `mmap=True`. Aborting unsafe operation.&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">dataobj</span><span class="p">,</span> <span class="s1">'_mmap'</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Image loaded with `mmap=True`. Aborting unsafe operation.'</span><span class="p">)</span>
 
     <span class="n">set_consumables</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="n">dataobj</span><span class="p">)</span>
 
     <span class="n">ondisk</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">mmap</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-    <span class="n">errmsg</span> <span class="o">=</span> <span class="s1">&#39;Cannot overwrite header (reason: </span><span class="si">{}</span><span class="s1">).&#39;</span><span class="o">.</span><span class="n">format</span>
+    <span class="n">errmsg</span> <span class="o">=</span> <span class="s1">'Cannot overwrite header (reason: </span><span class="si">{}</span><span class="s1">).'</span><span class="o">.</span><span class="n">format</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ondisk</span><span class="o">.</span><span class="n">header</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">header_class</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">&#39;inconsistent header objects&#39;</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">'inconsistent header objects'</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="p">(</span>
         <span class="n">ondisk</span><span class="o">.</span><span class="n">get_data_dtype</span><span class="p">()</span> <span class="o">!=</span> <span class="n">img</span><span class="o">.</span><span class="n">get_data_dtype</span><span class="p">()</span>
         <span class="ow">or</span> <span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_data_shape</span><span class="p">()</span> <span class="o">!=</span> <span class="n">ondisk</span><span class="o">.</span><span class="n">shape</span>
     <span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">&#39;data blocks are not the same size&#39;</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">'data blocks are not the same size'</span><span class="p">))</span>
 
-    <span class="k">if</span> <span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="p">[</span><span class="s1">&#39;vox_offset&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ondisk</span><span class="o">.</span><span class="n">dataobj</span><span class="o">.</span><span class="n">offset</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">&#39;change in offset from start of file&#39;</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="p">[</span><span class="s1">'vox_offset'</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ondisk</span><span class="o">.</span><span class="n">dataobj</span><span class="o">.</span><span class="n">offset</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">'change in offset from start of file'</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span>
-        <span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="p">[</span><span class="s1">&#39;scl_slope&#39;</span><span class="p">],</span> <span class="n">ondisk</span><span class="o">.</span><span class="n">dataobj</span><span class="o">.</span><span class="n">slope</span><span class="p">,</span> <span class="n">equal_nan</span><span class="o">=</span><span class="kc">True</span>
-    <span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="p">[</span><span class="s1">&#39;scl_inter&#39;</span><span class="p">],</span> <span class="n">ondisk</span><span class="o">.</span><span class="n">dataobj</span><span class="o">.</span><span class="n">inter</span><span class="p">,</span> <span class="n">equal_nan</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">&#39;change in scale factors&#39;</span><span class="p">))</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="p">[</span><span class="s1">'scl_slope'</span><span class="p">],</span> <span class="n">ondisk</span><span class="o">.</span><span class="n">dataobj</span><span class="o">.</span><span class="n">slope</span><span class="p">,</span> <span class="n">equal_nan</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">header</span><span class="p">[</span><span class="s1">'scl_inter'</span><span class="p">],</span> <span class="n">ondisk</span><span class="o">.</span><span class="n">dataobj</span><span class="o">.</span><span class="n">inter</span><span class="p">,</span> <span class="n">equal_nan</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">errmsg</span><span class="p">(</span><span class="s1">'change in scale factors'</span><span class="p">))</span>
 
     <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dataobj</span><span class="o">.</span><span class="n">get_unscaled</span><span class="p">())</span>
     <span class="n">img</span><span class="o">.</span><span class="n">_dataobj</span> <span class="o">=</span> <span class="n">data</span>  <span class="c1"># Allow old dataobj to be garbage collected</span>
-    <span class="k">del</span> <span class="n">ondisk</span><span class="p">,</span> <span class="n">img</span><span class="p">,</span> <span class="n">dataobj</span>  <span class="c1"># Drop everything we don&#39;t need, to be safe</span>
+    <span class="k">del</span> <span class="n">ondisk</span><span class="p">,</span> <span class="n">img</span><span class="p">,</span> <span class="n">dataobj</span>  <span class="c1"># Drop everything we don't need, to be safe</span>
     <span class="n">unsafe_write_nifti_header_and_data</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span></div>
 
 
@@ -520,7 +520,7 @@
 <div class="viewcode-block" id="update_header_fields">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.update_header_fields">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">update_header_fields</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adjust header fields&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Adjust header fields"""</span>
     <span class="c1"># No-op</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">kwargs</span><span class="p">:</span>
         <span class="k">return</span>
@@ -534,19 +534,19 @@
 <div class="viewcode-block" id="dseg_label">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.dseg_label">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dseg_label</span><span class="p">(</span><span class="n">in_seg</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract a particular label from a discrete segmentation.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Extract a particular label from a discrete segmentation."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.filemanip</span><span class="w"> </span><span class="kn">import</span> <span class="n">fname_presuffix</span>
 
-    <span class="n">newpath</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">newpath</span> <span class="ow">or</span> <span class="s1">&#39;.&#39;</span><span class="p">)</span>
+    <span class="n">newpath</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">newpath</span> <span class="ow">or</span> <span class="s1">'.'</span><span class="p">)</span>
 
     <span class="n">nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_seg</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">(</span><span class="n">nii</span><span class="o">.</span><span class="n">dataobj</span><span class="p">)</span> <span class="o">==</span> <span class="n">label</span>
 
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="n">in_seg</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_mask&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">newpath</span><span class="o">.</span><span class="n">absolute</span><span class="p">()))</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="n">in_seg</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_mask'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">newpath</span><span class="o">.</span><span class="n">absolute</span><span class="p">()))</span>
     <span class="n">new</span> <span class="o">=</span> <span class="n">nii</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">nii</span><span class="o">.</span><span class="n">affine</span><span class="p">,</span> <span class="n">nii</span><span class="o">.</span><span class="n">header</span><span class="p">)</span>
     <span class="n">new</span><span class="o">.</span><span class="n">set_data_dtype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
     <span class="n">new</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
@@ -557,7 +557,7 @@
 <div class="viewcode-block" id="resample_by_spacing">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.resample_by_spacing">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">resample_by_spacing</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">zooms</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">smooth</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Regrid the input image to match the new zooms.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Regrid the input image to match the new zooms."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
@@ -593,7 +593,7 @@
             <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">new_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
             <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">new_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
             <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">new_size</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
-            <span class="n">indexing</span><span class="o">=</span><span class="s1">&#39;ij&#39;</span><span class="p">,</span>
+            <span class="n">indexing</span><span class="o">=</span><span class="s1">'ij'</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
 
@@ -616,7 +616,7 @@
         <span class="n">data</span><span class="p">,</span>
         <span class="n">ijk</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:],</span>
         <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">,</span>
-        <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;constant&#39;</span><span class="p">,</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s1">'constant'</span><span class="p">,</span>
         <span class="n">cval</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="n">prefilter</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">new_size</span><span class="p">)</span>
@@ -626,7 +626,7 @@
     <span class="c1"># Set new zooms</span>
     <span class="n">hdr</span><span class="o">.</span><span class="n">set_zooms</span><span class="p">(</span><span class="n">zooms</span><span class="p">)</span>
 
-    <span class="c1"># Get the original image&#39;s affine</span>
+    <span class="c1"># Get the original image's affine</span>
     <span class="n">affine</span> <span class="o">=</span> <span class="n">in_file</span><span class="o">.</span><span class="n">affine</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="c1"># Determine rotations w.r.t. cardinal axis and eccentricity</span>
     <span class="n">rot</span> <span class="o">=</span> <span class="n">affine</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">card</span><span class="p">))</span>
@@ -649,14 +649,14 @@
 <div class="viewcode-block" id="demean">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.demean">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">demean</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">in_mask</span><span class="p">,</span> <span class="n">only_mask</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Demean ``in_file`` within the mask defined by ``in_mask``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Demean ``in_file`` within the mask defined by ``in_mask``."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.utils.filemanip</span><span class="w"> </span><span class="kn">import</span> <span class="n">fname_presuffix</span>
 
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;_demeaned&#39;</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">fname_presuffix</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'_demeaned'</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
     <span class="n">nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_file</span><span class="p">)</span>
     <span class="n">msk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_mask</span><span class="p">)</span><span class="o">.</span><span class="n">dataobj</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">nii</span><span class="o">.</span><span class="n">get_fdata</span><span class="p">()</span>
@@ -672,7 +672,7 @@
 <div class="viewcode-block" id="nii_ones_like">
 <a class="viewcode-back" href="../../../api/niworkflows.utils.images.html#niworkflows.utils.images.nii_ones_like">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nii_ones_like</span><span class="p">(</span><span class="n">in_file</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">dtype</span><span class="p">,</span> <span class="n">newpath</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a NIfTI file filled with ``value``, matching properties of ``in_file``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Create a NIfTI file filled with ``value``, matching properties of ``in_file``."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">nibabel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nb</span>
@@ -681,7 +681,7 @@
     <span class="n">nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">in_file</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">nii</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="n">value</span>
 
-    <span class="n">out_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">newpath</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s1">&#39;filled.nii.gz&#39;</span><span class="p">)</span>
+    <span class="n">out_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">newpath</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s1">'filled.nii.gz'</span><span class="p">)</span>
     <span class="n">nii</span> <span class="o">=</span> <span class="n">nb</span><span class="o">.</span><span class="n">Nifti1Image</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">nii</span><span class="o">.</span><span class="n">affine</span><span class="p">,</span> <span class="n">nii</span><span class="o">.</span><span class="n">header</span><span class="p">)</span>
     <span class="n">nii</span><span class="o">.</span><span class="n">set_data_dtype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
     <span class="n">nii</span><span class="o">.</span><span class="n">to_filename</span><span class="p">(</span><span class="n">out_file</span><span class="p">)</span>
@@ -720,9 +720,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>

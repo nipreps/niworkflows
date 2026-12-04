@@ -4,8 +4,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>niworkflows.anat.skullstrip - niworkflows 0+unknown documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niworkflows.anat.skullstrip - niworkflows 0.1.0.dev1+gf1028891d documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niworkflows 0+unknown documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niworkflows 0.1.0.dev1+gf1028891d documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niworkflows</span>
-    <span id="version-slug" class="sidebar-brand-text">0 (dev)</span>
+    <span id="version-slug" class="sidebar-brand-text">0.1.0 (dev)</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">0 (dev)</span>
+  <span class="sidebar-brand-text">0.1.0 (dev)</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -327,14 +327,14 @@
 <span class="c1">#</span>
 <span class="c1"># Copyright 2021 The NiPreps Developers &lt;nipreps@gmail.com&gt;</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#     http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
@@ -344,7 +344,7 @@
 <span class="c1">#</span>
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
-<span class="sd">&quot;&quot;&quot;Brain extraction workflows.&quot;&quot;&quot;</span>
+<span class="sd">"""Brain extraction workflows."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">afni</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nipype.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">utility</span> <span class="k">as</span> <span class="n">niu</span>
@@ -356,15 +356,15 @@
 
 <div class="viewcode-block" id="afni_wf">
 <a class="viewcode-back" href="../../../api/niworkflows.anat.skullstrip.html#niworkflows.anat.skullstrip.afni_wf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">afni_wf</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;AFNISkullStripWorkflow&#39;</span><span class="p">,</span> <span class="n">unifize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">n4_nthreads</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Create a skull-stripping workflow based on AFNI&#39;s tools.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">afni_wf</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'AFNISkullStripWorkflow'</span><span class="p">,</span> <span class="n">unifize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">n4_nthreads</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a skull-stripping workflow based on AFNI's tools.</span>
 
 <span class="sd">    Originally derived from the `codebase of the QAP</span>
 <span class="sd">    &lt;https://github.com/preprocessed-connectomes-project/quality-assessment-protocol/blob/master/qap/anatomical_preproc.py#L105&gt;`_.</span>
 <span class="sd">    Now, this workflow includes :abbr:`INU (intensity non-uniformity)` correction</span>
 <span class="sd">    using the N4 algorithm and (optionally) intensity harmonization using</span>
-<span class="sd">    ANFI&#39;s ``3dUnifize``.</span>
+<span class="sd">    ANFI's ``3dUnifize``.</span>
 
 <span class="sd">    Workflow Graph</span>
 <span class="sd">        .. workflow::</span>
@@ -379,7 +379,7 @@
 <span class="sd">    n4_nthreads : int</span>
 <span class="sd">        number of cpus N4 bias field correction can utilize.</span>
 <span class="sd">    unifize : bool</span>
-<span class="sd">        whether AFNI&#39;s ``3dUnifize`` should be applied (default: ``False``).</span>
+<span class="sd">        whether AFNI's ``3dUnifize`` should be applied (default: ``False``).</span>
 <span class="sd">    name : str</span>
 <span class="sd">        name for the workflow hierarchy of Nipype</span>
 
@@ -399,12 +399,12 @@
 <span class="sd">    bias_image : str</span>
 <span class="sd">        path to the B1 inhomogeneity field.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">workflow</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
-    <span class="n">inputnode</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">niu</span><span class="o">.</span><span class="n">IdentityInterface</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;in_file&#39;</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;inputnode&#39;</span><span class="p">)</span>
+    <span class="n">inputnode</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">niu</span><span class="o">.</span><span class="n">IdentityInterface</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s1">'in_file'</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'inputnode'</span><span class="p">)</span>
     <span class="n">outputnode</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
-        <span class="n">niu</span><span class="o">.</span><span class="n">IdentityInterface</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;bias_corrected&#39;</span><span class="p">,</span> <span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;out_mask&#39;</span><span class="p">,</span> <span class="s1">&#39;bias_image&#39;</span><span class="p">]),</span>
-        <span class="n">name</span><span class="o">=</span><span class="s1">&#39;outputnode&#39;</span><span class="p">,</span>
+        <span class="n">niu</span><span class="o">.</span><span class="n">IdentityInterface</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s1">'bias_corrected'</span><span class="p">,</span> <span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'out_mask'</span><span class="p">,</span> <span class="s1">'bias_image'</span><span class="p">]),</span>
+        <span class="n">name</span><span class="o">=</span><span class="s1">'outputnode'</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">inu_n4</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
@@ -416,49 +416,49 @@
             <span class="n">copy_header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">),</span>
         <span class="n">n_procs</span><span class="o">=</span><span class="n">n4_nthreads</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s1">&#39;inu_n4&#39;</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s1">'inu_n4'</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="n">sstrip</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">afni</span><span class="o">.</span><span class="n">SkullStrip</span><span class="p">(</span><span class="n">outputtype</span><span class="o">=</span><span class="s1">&#39;NIFTI_GZ&#39;</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;skullstrip&#39;</span><span class="p">)</span>
+    <span class="n">sstrip</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">afni</span><span class="o">.</span><span class="n">SkullStrip</span><span class="p">(</span><span class="n">outputtype</span><span class="o">=</span><span class="s1">'NIFTI_GZ'</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'skullstrip'</span><span class="p">)</span>
     <span class="n">sstrip_orig_vol</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
-        <span class="n">afni</span><span class="o">.</span><span class="n">Calc</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="s1">&#39;a*step(b)&#39;</span><span class="p">,</span> <span class="n">outputtype</span><span class="o">=</span><span class="s1">&#39;NIFTI_GZ&#39;</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;sstrip_orig_vol&#39;</span>
+        <span class="n">afni</span><span class="o">.</span><span class="n">Calc</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="s1">'a*step(b)'</span><span class="p">,</span> <span class="n">outputtype</span><span class="o">=</span><span class="s1">'NIFTI_GZ'</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'sstrip_orig_vol'</span>
     <span class="p">)</span>
-    <span class="n">binarize</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">Binarize</span><span class="p">(</span><span class="n">thresh_low</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;binarize&#39;</span><span class="p">)</span>
+    <span class="n">binarize</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">Binarize</span><span class="p">(</span><span class="n">thresh_low</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'binarize'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">unifize</span><span class="p">:</span>
         <span class="c1"># Add two unifize steps, pre- and post- skullstripping.</span>
-        <span class="n">inu_uni_0</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">afni</span><span class="o">.</span><span class="n">Unifize</span><span class="p">(</span><span class="n">outputtype</span><span class="o">=</span><span class="s1">&#39;NIFTI_GZ&#39;</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;unifize_pre_skullstrip&#39;</span><span class="p">)</span>
+        <span class="n">inu_uni_0</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span><span class="n">afni</span><span class="o">.</span><span class="n">Unifize</span><span class="p">(</span><span class="n">outputtype</span><span class="o">=</span><span class="s1">'NIFTI_GZ'</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'unifize_pre_skullstrip'</span><span class="p">)</span>
         <span class="n">inu_uni_1</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
-            <span class="n">afni</span><span class="o">.</span><span class="n">Unifize</span><span class="p">(</span><span class="n">gm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">outputtype</span><span class="o">=</span><span class="s1">&#39;NIFTI_GZ&#39;</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;unifize_post_skullstrip&#39;</span>
+            <span class="n">afni</span><span class="o">.</span><span class="n">Unifize</span><span class="p">(</span><span class="n">gm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">outputtype</span><span class="o">=</span><span class="s1">'NIFTI_GZ'</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'unifize_post_skullstrip'</span>
         <span class="p">)</span>
         <span class="c1"># fmt: off</span>
         <span class="n">workflow</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span>
-            <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">inu_uni_0</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;output_image&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">inu_uni_0</span><span class="p">,</span> <span class="n">sstrip</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">inu_uni_0</span><span class="p">,</span> <span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file_a&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="n">inu_uni_1</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">inu_uni_1</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;out_file&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">inu_uni_0</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;bias_corrected&#39;</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">inu_uni_0</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'output_image'</span><span class="p">,</span> <span class="s1">'in_file'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inu_uni_0</span><span class="p">,</span> <span class="n">sstrip</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'in_file'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inu_uni_0</span><span class="p">,</span> <span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'in_file_a'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="n">inu_uni_1</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'in_file'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inu_uni_1</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'out_file'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inu_uni_0</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'bias_corrected'</span><span class="p">)]),</span>
         <span class="p">])</span>
         <span class="c1"># fmt: on</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># fmt: off</span>
         <span class="n">workflow</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span>
-            <span class="p">(</span><span class="n">inputnode</span><span class="p">,</span> <span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;in_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file_a&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">sstrip</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;output_image&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;out_file&#39;</span><span class="p">)]),</span>
-            <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;output_image&#39;</span><span class="p">,</span> <span class="s1">&#39;bias_corrected&#39;</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inputnode</span><span class="p">,</span> <span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'in_file'</span><span class="p">,</span> <span class="s1">'in_file_a'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">sstrip</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'output_image'</span><span class="p">,</span> <span class="s1">'in_file'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'out_file'</span><span class="p">)]),</span>
+            <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'output_image'</span><span class="p">,</span> <span class="s1">'bias_corrected'</span><span class="p">)]),</span>
         <span class="p">])</span>
         <span class="c1"># fmt: on</span>
 
     <span class="c1"># Remaining connections</span>
     <span class="c1"># fmt: off</span>
     <span class="n">workflow</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span>
-        <span class="p">(</span><span class="n">sstrip</span><span class="p">,</span> <span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file_b&#39;</span><span class="p">)]),</span>
-        <span class="p">(</span><span class="n">inputnode</span><span class="p">,</span> <span class="n">inu_n4</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;in_file&#39;</span><span class="p">,</span> <span class="s1">&#39;input_image&#39;</span><span class="p">)]),</span>
-        <span class="p">(</span><span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="n">binarize</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_file&#39;</span><span class="p">,</span> <span class="s1">&#39;in_file&#39;</span><span class="p">)]),</span>
-        <span class="p">(</span><span class="n">binarize</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;out_mask&#39;</span><span class="p">,</span> <span class="s1">&#39;out_mask&#39;</span><span class="p">)]),</span>
-        <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;bias_image&#39;</span><span class="p">,</span> <span class="s1">&#39;bias_image&#39;</span><span class="p">)]),</span>
+        <span class="p">(</span><span class="n">sstrip</span><span class="p">,</span> <span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'in_file_b'</span><span class="p">)]),</span>
+        <span class="p">(</span><span class="n">inputnode</span><span class="p">,</span> <span class="n">inu_n4</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'in_file'</span><span class="p">,</span> <span class="s1">'input_image'</span><span class="p">)]),</span>
+        <span class="p">(</span><span class="n">sstrip_orig_vol</span><span class="p">,</span> <span class="n">binarize</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_file'</span><span class="p">,</span> <span class="s1">'in_file'</span><span class="p">)]),</span>
+        <span class="p">(</span><span class="n">binarize</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'out_mask'</span><span class="p">,</span> <span class="s1">'out_mask'</span><span class="p">)]),</span>
+        <span class="p">(</span><span class="n">inu_n4</span><span class="p">,</span> <span class="n">outputnode</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'bias_image'</span><span class="p">,</span> <span class="s1">'bias_image'</span><span class="p">)]),</span>
     <span class="p">])</span>
     <span class="c1"># fmt: on</span>
     <span class="k">return</span> <span class="n">workflow</span></div>
@@ -495,9 +495,9 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=27db1736"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../../_static/documentation_options.js?v=8b947c74"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/js/version-switch.js?v=84132a83"></script>
     </body>
