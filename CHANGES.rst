@@ -1,3 +1,25 @@
+1.17.0 (December 04, 2026)
+==========================
+New feature release in the 1.17.x series.
+
+This release fixes a number of minor bugs. A feature release
+is justified by a change in workflow behavior for BOLD pre-masking.
+The initial mask is found using a more constrained search, which
+should reduce the chances of an extreme translation that moves the
+mask outside the field of view.
+
+* FIX: Apply spike_regressors lags without compounding and fix trailing epoch length (#1073)
+* FIX: Entity order for derivatives data sink (#1020)
+* FIX: Make confound expansion column order deterministic (#1045)
+* FIX: Reduce BOLD pre-mask search space (#1072)
+* FIX: Concatenate bbreg transforms in reference-to-moving order, improve description (#1074)
+* ENH: Parameterize epi_reference_wf to better support rodents (#971)
+* MNT: Remove unused mri_info helper (#1067)
+* MNT: Fix typos (#1084)
+* MNT: Address deprecation warning in CI (#864)
+* MNT: Test and build containers/docs with locked pixi environments (#1081)
+* DOC: Publish a version-qualified root intersphinx inventory (#1075)
+
 1.16.0 (December 1, 2026)
 =========================
 New feature release in the 1.16.x series.
