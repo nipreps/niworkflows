@@ -41,7 +41,7 @@ jobs:
           data-v0-${{ github.ref_name }}-
           data-v0-
     - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
     - name: Install datalad
       run: |
         uv tool install --with-executables-from=git-annex,datalad-osf,datalad-next datalad
@@ -77,7 +77,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           prune-cache: true
       - name: Restore test data cache
