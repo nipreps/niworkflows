@@ -211,7 +211,7 @@ class Reportlet(Element):
                 # Our current implementations of dynamic reportlets do this themselves,
                 # however I'll leave the code here since this is potentially something we
                 # will want to transfer from every figure generator to this location.
-                # The following code misses setting preserveAspecRatio="xMidYMid meet"
+                # The following code misses setting preserveAspectRatio="xMidYMid meet"
                 # if not is_static:
                 #     # Remove height and width attributes from initial <svg> tag
                 #     svglines = out_file.read_text().splitlines()

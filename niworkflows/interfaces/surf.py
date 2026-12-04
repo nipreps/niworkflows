@@ -311,7 +311,7 @@ class GiftiSetAnatomicalStructure(SimpleInterface):
 
     def _run_interface(self, runtime):
         img = nb.load(self.inputs.in_file)
-        if any(nvpair.name == 'AnatomicalStruturePrimary' for nvpair in img.meta.data):
+        if any(nvpair.name == 'AnatomicalStructurePrimary' for nvpair in img.meta.data):
             out_file = self.inputs.in_file
         else:
             fname = os.path.basename(self.inputs.in_file)
