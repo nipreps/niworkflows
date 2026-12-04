@@ -1,0 +1,7 @@
+niworkflows.anat.coregistration module
+======================================
+
+.. automodule:: niworkflows.anat.coregistration
+   :members:
+   :show-inheritance:
+   :undoc-members:

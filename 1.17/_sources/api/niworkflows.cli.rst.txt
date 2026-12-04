@@ -1,0 +1,15 @@
+niworkflows.cli package
+=======================
+
+.. automodule:: niworkflows.cli
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   niworkflows.cli.boldref

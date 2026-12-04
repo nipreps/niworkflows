@@ -1,0 +1,15 @@
+niworkflows.func package
+========================
+
+.. automodule:: niworkflows.func
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   niworkflows.func.util

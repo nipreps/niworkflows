@@ -1,0 +1,18 @@
+niworkflows.interfaces.reportlets package
+=========================================
+
+.. automodule:: niworkflows.interfaces.reportlets
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   niworkflows.interfaces.reportlets.base
+   niworkflows.interfaces.reportlets.masks
+   niworkflows.interfaces.reportlets.registration
+   niworkflows.interfaces.reportlets.segmentation

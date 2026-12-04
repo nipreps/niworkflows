@@ -1,0 +1,7 @@
+niworkflows.data package
+========================
+
+.. automodule:: niworkflows.data
+   :members:
+   :show-inheritance:
+   :undoc-members:

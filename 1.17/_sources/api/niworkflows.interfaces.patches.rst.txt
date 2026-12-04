@@ -1,0 +1,7 @@
+niworkflows.interfaces.patches module
+=====================================
+
+.. automodule:: niworkflows.interfaces.patches
+   :members:
+   :show-inheritance:
+   :undoc-members:

@@ -1,0 +1,7 @@
+niworkflows.viz.notebook module
+===============================
+
+.. automodule:: niworkflows.viz.notebook
+   :members:
+   :show-inheritance:
+   :undoc-members:

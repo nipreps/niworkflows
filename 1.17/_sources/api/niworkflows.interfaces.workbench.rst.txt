@@ -1,0 +1,7 @@
+niworkflows.interfaces.workbench module
+=======================================
+
+.. automodule:: niworkflows.interfaces.workbench
+   :members:
+   :show-inheritance:
+   :undoc-members:

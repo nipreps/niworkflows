@@ -1,0 +1,18 @@
+niworkflows.anat package
+========================
+
+.. automodule:: niworkflows.anat
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   niworkflows.anat.ants
+   niworkflows.anat.coregistration
+   niworkflows.anat.freesurfer
+   niworkflows.anat.skullstrip

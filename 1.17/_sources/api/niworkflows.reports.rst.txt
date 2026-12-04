@@ -1,0 +1,15 @@
+niworkflows.reports package
+===========================
+
+.. automodule:: niworkflows.reports
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   niworkflows.reports.core
