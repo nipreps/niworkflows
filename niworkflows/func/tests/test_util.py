@@ -95,6 +95,8 @@ def symmetric_overlap(img1, img2):
     return overlap / np.sqrt(total1 * total2)
 
 
+@pytest.mark.ants
+@pytest.mark.regression
 @pytest.mark.skipif(
     not datapath,
     reason='FMRIPREP_REGRESSION_SOURCE env var not set, or no data is available',

@@ -230,8 +230,7 @@ jobs:
               -v ${PWD}:/tmp niworkflows:latest \
               pytest --junit-xml=/tmp/summaries/pytest.xml \
                      --cov niworkflows --cov-report xml:/tmp/summaries/unittests.xml \
-                     --ignore=niworkflows/tests/ \
-                     --ignore=niworkflows/func/tests/ \
+                     -m 'not (reportlet or regression)' \
                      --pyargs niworkflows
 
       - codecov/upload:
@@ -248,7 +247,7 @@ jobs:
               -e TEST_DATA_HOME=/data -v /tmp/data:/data \
               -v /tmp/fslicense/license.txt:/opt/freesurfer/license.txt:ro \
               -v ${PWD}:/tmp niworkflows:latest \
-              pytest -n auto --junit-xml=/tmp/summaries/reportlets.xml \
+              pytest -n auto -m reportlet --junit-xml=/tmp/summaries/reportlets.xml \
                      --cov niworkflows --cov-report xml:/tmp/summaries/reportlets.xml \
                      --pyargs niworkflows.tests
 
