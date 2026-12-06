@@ -278,6 +278,18 @@ def splitext(fname):
     return stem, basename[len(stem) :]
 
 
+def _gzip_header_is_clean(path):
+    """Check that the gzip header has no original filename or modification time."""
+    with open(path, 'rb') as f:
+        header = f.read(10)
+    return (
+        len(header) == 10
+        and header[:3] == b'\x1f\x8b\x08'
+        and not (header[3] & 0x08)
+        and header[4:8] == b'\x00' * 4
+    )
+
+
 def _copy_any(src, dst):
     import gzip
     import os
@@ -287,7 +299,7 @@ def _copy_any(src, dst):
 
     src_isgz = os.fspath(src).endswith('.gz')
     dst_isgz = os.fspath(dst).endswith('.gz')
-    if not src_isgz and not dst_isgz:
+    if src_isgz == dst_isgz and (not src_isgz or _gzip_header_is_clean(src)):
         copyfile(src, dst, copy=True, use_hardlink=True)
         return False  # Make sure we do not reuse the hardlink later
 

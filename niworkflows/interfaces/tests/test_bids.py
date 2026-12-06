@@ -22,6 +22,7 @@
 #
 """Tests on BIDS compliance."""
 
+import gzip
 import json
 import os
 from hashlib import sha1
@@ -384,7 +385,12 @@ def test_DerivativesDataSink_build_path(
                 # Nibabel 5.3 avoids unnecessary roundtrips for Cifti2Headers
                 # Older versions transformed a `SeriesStep="2"` into `SeriesStep="2.0"`
                 chksum = 'f7b8755c6ad0d8dcdb60676331b52a23ce288b61'
-        assert sha1(Path(out).read_bytes()).hexdigest() == chksum  # noqa: S324
+        data = Path(out).read_bytes()
+        if out.endswith('.gz'):
+            assert not (data[3] & 0x08)
+            assert data[4:8] == b'\x00' * 4
+            data = gzip.compress(gzip.decompress(data), compresslevel=9, mtime=0)
+        assert sha1(data).hexdigest() == chksum  # noqa: S324
 
 
 @pytest.mark.parametrize('interface', [bintfs.DerivativesDataSink, bintfs.PrepareDerivative])
