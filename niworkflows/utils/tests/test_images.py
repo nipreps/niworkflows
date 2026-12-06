@@ -24,6 +24,8 @@ import nibabel as nb
 import numpy as np
 import pytest
 
+from ...interfaces.images import RegridToZooms as ImagesRegridToZooms
+from ...interfaces.nibabel import RegridToZooms as NibabelRegridToZooms
 from ..images import (
     dseg_label,
     overwrite_header,
@@ -135,6 +137,56 @@ def test_resample_by_spacing():
     resampled = resample_by_spacing(nii, (2.0, 2.0, 2.0), order=1, clip=False)
     assert resampled.header.get_zooms()[:3] == (2.0, 2.0, 2.0)
     assert np.allclose(resampled.affine, rot.dot(new_affine))
+
+
+@pytest.mark.parametrize(
+    ('shape', 'zooms', 'expected_shape'),
+    [
+        ((208, 300, 320), (1.6, 1.6, 1.6), (104, 150, 160)),
+        ((8, 9, 10), (1.599999, 1.6, 1.6), (5, 5, 5)),
+        ((8, 9, 10), (2, 2, 2), (4, 4, 4)),
+    ],
+)
+def test_resample_by_spacing_rounding(shape, zooms, expected_shape):
+    affine = nb.affines.from_matvec(np.diag([0.8] * 3), (-3, 4, 8))
+    image = nb.Nifti1Image(np.zeros(shape, dtype=np.uint8), affine)
+    result = resample_by_spacing(image, zooms, order=0)
+
+    assert result.shape == expected_shape
+    np.testing.assert_allclose(result.header.get_zooms(), zooms)
+    np.testing.assert_allclose(
+        nb.affines.apply_affine(result.affine, np.asarray(result.shape) / 2),
+        nb.affines.apply_affine(image.affine, np.asarray(shape) / 2),
+    )
+
+
+def test_resample_by_spacing_mixed_header_precision(tmp_path):
+    data = np.ones((8, 8, 8), dtype=np.uint8)
+    affine = np.diag([0.7, 0.7, 0.7, 1.0])
+    source = tmp_path / 'source.nii.gz'
+    nb.Nifti2Image(data, affine).to_filename(source)
+
+    target = nb.Nifti1Header()
+    target.set_data_shape((4, 4, 4))
+    target.set_zooms((1.4, 1.4, 1.4))
+    zooms = target.get_zooms()
+    assert resample_by_spacing(source, zooms, order=0).shape == (4, 4, 4)
+
+    smaller_zoom = np.nextafter(zooms[0], np.float32(0))
+    assert resample_by_spacing(source, (smaller_zoom, *zooms[1:]), order=0).shape == (5, 4, 4)
+
+
+@pytest.mark.parametrize('interface', [ImagesRegridToZooms, NibabelRegridToZooms])
+def test_regrid_to_zooms_with_integer_resolution(tmp_path, interface):
+    source = tmp_path / 'source.nii.gz'
+    data = np.full((8, 8, 8), 7, dtype=np.uint8)
+    nb.Nifti1Image(data, np.diag([0.5, 0.5, 0.5, 1.0])).to_filename(source)
+
+    result = interface(in_file=str(source), zooms=(1, 1, 1), order=0).run(cwd=tmp_path)
+    resampled = nb.load(result.outputs.out_file)
+    assert resampled.header.get_zooms() == (1.0, 1.0, 1.0)
+    assert resampled.shape == (4, 4, 4)
+    np.testing.assert_array_equal(np.asarray(resampled.dataobj), 7)
 
 
 @pytest.mark.parametrize('endianness', ['<', '>'])
