@@ -201,6 +201,12 @@ def collect_data(
     bids_filters: :obj:`dict` or None
         Custom filters to alter default queries
 
+    Raises
+    ------
+    BIDSError
+        If the selected files contain both compressed and uncompressed
+        copies of the same NIfTI image.
+
     Examples
     --------
     >>> bids_root, _ = collect_data(str(datadir / 'ds054'), '100185',
@@ -296,6 +302,14 @@ def collect_data(
         dtype: sorted(layout.get(**{**layout_get_kwargs, **query}))
         for dtype, query in queries.items()
     }
+
+    nifti_paths = {path for paths in subj_data.values() for path in paths}
+    for path in sorted(nifti_paths):
+        if path.endswith('.nii') and f'{path}.gz' in nifti_paths:
+            raise BIDSError(
+                f'Found both {path} and {path}.gz. Select only one copy of the image.',
+                layout.root,
+            )
 
     # Special case: multi-echo BOLD, grouping echos
     if group_echos and 'bold' in subj_data and any('_echo-' in bold for bold in subj_data['bold']):
