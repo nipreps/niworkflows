@@ -709,6 +709,7 @@ def test_ReadSidecarJSON_connection(testdata_dir, field):
             wf.connect([(n, o, [(field, 'out_port')])])
 
 
+@pytest.mark.freesurfer
 @pytest.mark.skipif(not os.getenv('FREESURFER_HOME'), reason='No FreeSurfer')
 @pytest.mark.parametrize(
     ('derivatives', 'subjects_dir'),
@@ -726,6 +727,7 @@ def test_fsdir_noaction(derivatives, subjects_dir):
     assert res.outputs.subjects_dir == f'{fshome}/subjects'
 
 
+@pytest.mark.freesurfer
 @pytest.mark.skipif(not os.getenv('FREESURFER_HOME'), reason='No FreeSurfer')
 @pytest.mark.parametrize('spaces', [[], ['fsaverage'], ['fsnative'], ['fsaverage5', 'fsnative']])
 def test_fsdir(tmp_path, spaces):
@@ -753,6 +755,7 @@ def test_fsdir(tmp_path, spaces):
                 assert Path.exists(subjects_dir / space)
 
 
+@pytest.mark.freesurfer
 @pytest.mark.skipif(not os.getenv('FREESURFER_HOME'), reason='No FreeSurfer')
 def test_fsdir_missing_space(tmp_path):
     fshome = os.environ['FREESURFER_HOME']
@@ -772,6 +775,7 @@ def test_fsdir_missing_space(tmp_path):
     ).run()
 
 
+@pytest.mark.freesurfer
 @pytest.mark.skipif(not os.getenv('FREESURFER_HOME'), reason='No FreeSurfer')
 @pytest.mark.parametrize('min_version', [None, '7.0.0'])
 def test_fsdir_min_version(tmp_path, min_version):
