@@ -40,7 +40,7 @@ dependencies = [
     "scipy >= 1.15",
     "seaborn >= 0.13",
     "svgutils >= 0.3.4",
-    "templateflow >= 24.2",
+    "templateflow >= 26.0.0rc1",
     "transforms3d >= 0.4.2",
 ]
 
