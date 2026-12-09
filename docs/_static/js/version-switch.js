@@ -1,11 +1,16 @@
 $(document).ready(function() {
     const pathname = window.location.pathname;
     const cur_ver = $("#version-slug").text().replace(/^[\n\s]+|[\n\s]+$/g, '')
-    let major_minor = "master";
-    if ( cur_ver.lastIndexOf(" (dev)") == -1 ) {
+    const path = pathname.split("/");
+    const versionIndex = path.findIndex(part => /^(master|main|\d+\.\d+)$/.test(part));
+    let major_minor = versionIndex === -1 ? "master" : path[versionIndex];
+    if ( versionIndex === -1 && cur_ver.lastIndexOf(" (dev)") == -1 ) {
         major_minor = `${cur_ver.split('.')[0]}.${cur_ver.split('.')[1]}`
     }
-    let relpath = pathname.substring(pathname.lastIndexOf(major_minor)).replace(/\/$/, '');
+    let relpath = (versionIndex === -1
+        ? pathname.substring(pathname.lastIndexOf(major_minor))
+        : path.slice(versionIndex).join("/")
+    ).replace(/\/$/, '');
     let levels = relpath.split("/").length - 1
     if ( levels == 0 ) {
         levels = 1
