@@ -524,6 +524,14 @@ class SpatialReferences:
         item = self.check_space(item)
         return any(s == item for s in self.references)
 
+    def __repr__(self):
+        """Show the ordered references and their cached snapshot."""
+        spaces = [str(reference) for reference in self.references]
+        cached = None
+        if self.is_cached():
+            cached = [str(reference) for reference in self.cached.references]
+        return f'{type(self).__name__}(spaces={spaces!r}, cached={cached!r})'
+
     def __str__(self):
         """
         Representation of this object.
