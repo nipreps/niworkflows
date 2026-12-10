@@ -36,7 +36,7 @@ import jinja2
 from bids.layout import BIDSLayout, add_config_paths
 from nipype.utils.filemanip import copyfile
 
-from .. import data, load_resource
+from .. import NIWORKFLOWS_LOG, data, load_resource
 
 # Add a new figures spec
 try:
@@ -385,35 +385,47 @@ class Report:
         boilerplate = []
         boiler_idx = 0
 
-        if (logs_path / 'CITATION.html').exists():
-            text = (
-                re.compile(r'<body>(.*?)</body>', re.DOTALL | re.IGNORECASE)
-                .findall((logs_path / 'CITATION.html').read_text())[0]
-                .strip()
+        citation = logs_path / 'CITATION.html'
+        if citation.exists():
+            match = re.search(
+                r'<body>(.*?)</body>', citation.read_text(), re.DOTALL | re.IGNORECASE
             )
-            boilerplate.append((boiler_idx, 'HTML', f'<div class="boiler-html">{text}</div>'))
-            boiler_idx += 1
+            if match is None:
+                NIWORKFLOWS_LOG.warning(
+                    'Skipping %s because it has no complete HTML body', citation
+                )
+            else:
+                text = match.group(1).strip()
+                boilerplate.append((boiler_idx, 'HTML', f'<div class="boiler-html">{text}</div>'))
+                boiler_idx += 1
 
         if (logs_path / 'CITATION.md').exists():
             text = (logs_path / 'CITATION.md').read_text()
             boilerplate.append((boiler_idx, 'Markdown', f'<pre>{text}</pre>\n'))
             boiler_idx += 1
 
-        if (logs_path / 'CITATION.tex').exists():
-            text = (
-                re.compile(r'\\begin{document}(.*?)\\end{document}', re.DOTALL | re.IGNORECASE)
-                .findall((logs_path / 'CITATION.tex').read_text())[0]
-                .strip()
+        citation = logs_path / 'CITATION.tex'
+        if citation.exists():
+            match = re.search(
+                r'\\begin{document}(.*?)\\end{document}',
+                citation.read_text(),
+                re.DOTALL | re.IGNORECASE,
             )
-            bib = data.Loader(self.packagename).readable('data/boilerplate.bib')
-            boilerplate.append(
-                (
-                    boiler_idx,
-                    'LaTeX',
-                    f'<pre>{text}</pre>\n<h3>Bibliography</h3>\n<pre>{bib.read_text()}</pre>\n',
+            if match is None:
+                NIWORKFLOWS_LOG.warning(
+                    'Skipping %s because it has no complete LaTeX document', citation
                 )
-            )
-            boiler_idx += 1
+            else:
+                text = match.group(1).strip()
+                bib = data.Loader(self.packagename).readable('data/boilerplate.bib')
+                boilerplate.append(
+                    (
+                        boiler_idx,
+                        'LaTeX',
+                        f'<pre>{text}</pre>\n<h3>Bibliography</h3>\n<pre>{bib.read_text()}</pre>\n',
+                    )
+                )
+                boiler_idx += 1
 
         env = jinja2.Environment(
             loader=jinja2.FileSystemLoader(searchpath=str(self.template_path.parent)),
