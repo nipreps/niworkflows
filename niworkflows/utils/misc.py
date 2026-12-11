@@ -26,16 +26,69 @@ from __future__ import annotations
 
 import os
 import warnings
+from functools import cache
+from math import prod
 
 __all__ = [
     '_copy_any',
     'add_suffix',
+    'check_deps',
     'clean_directory',
+    'estimate_image_mem_usage',
     'fix_multi_T1w_source_name',
+    'fmt_subjects_sessions',
     'get_template_specs',
     'read_crashfile',
     'splitext',
 ]
+
+
+# Ported from fMRIPrep's utils.misc module.
+def check_deps(workflow):
+    """List the interface names and commands missing from the executable search path."""
+    from nipype.utils.filemanip import which
+
+    return sorted(
+        (node.interface.__class__.__name__, node.interface._cmd)
+        for node in workflow._get_all_nodes()
+        if hasattr(node.interface, '_cmd') and which(node.interface._cmd.split()[0]) is None
+    )
+
+
+@cache
+def estimate_image_mem_usage(image_file: str | os.PathLike[str]) -> tuple[int, dict[str, float]]:
+    """Return the volume count and estimated memory use in GiB for an image."""
+    import nibabel as nb
+
+    shape = nb.load(image_file).shape
+    nvolumes = shape[-1] if len(shape) > 3 else 1
+    # Assume tools will coerce to eight-byte floats.
+    size = 8 * prod(shape) / 1024**3
+    return nvolumes, {
+        'filesize': size,
+        'resampled': size * 4,
+        'largemem': size * (max(nvolumes / 100, 1) + 4),
+    }
+
+
+def fmt_subjects_sessions(
+    subses: list[tuple[str, str | list[str] | None]], concat_limit: int = 1
+) -> str:
+    """Format a list of subjects and sessions for display."""
+    output = []
+    for subject, session in subses:
+        if isinstance(session, list):
+            if len(session) > concat_limit:
+                output.append(f'sub-{subject} ({len(session)} sessions)')
+                continue
+            session = next(iter(session), None)
+
+        if session is None:
+            output.append(f'sub-{subject}')
+        else:
+            output.append(f'sub-{subject} ses-{session}')
+
+    return ', '.join(output)
 
 
 def get_template_specs(
