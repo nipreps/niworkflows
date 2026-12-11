@@ -27,6 +27,7 @@ Generalizes report generation across BIDS-Apps
 
 """
 
+import logging
 import re
 from collections import defaultdict
 from itertools import compress
@@ -44,6 +45,8 @@ try:
 except ValueError as e:
     if "Configuration 'figures' already exists" != str(e):
         raise
+
+LOGGER = logging.getLogger(__name__)
 
 PLURAL_SUFFIX = defaultdict('s'.format, [('echo', 'es')])
 SVG_SNIPPET = [
@@ -385,35 +388,46 @@ class Report:
         boilerplate = []
         boiler_idx = 0
 
-        if (logs_path / 'CITATION.html').exists():
-            text = (
-                re.compile(r'<body>(.*?)</body>', re.DOTALL | re.IGNORECASE)
-                .findall((logs_path / 'CITATION.html').read_text())[0]
-                .strip()
+        html_path = logs_path / 'CITATION.html'
+        if html_path.exists():
+            match = re.search(
+                r'<body>(.*?)</body>',
+                html_path.read_text(encoding='utf-8'),
+                re.DOTALL | re.IGNORECASE,
             )
-            boilerplate.append((boiler_idx, 'HTML', f'<div class="boiler-html">{text}</div>'))
-            boiler_idx += 1
+            if match and (text := match.group(1).strip()):
+                boilerplate.append((boiler_idx, 'HTML', f'<div class="boiler-html">{text}</div>'))
+                boiler_idx += 1
+            else:
+                LOGGER.warning('Could not extract HTML boilerplate from %s', html_path)
 
-        if (logs_path / 'CITATION.md').exists():
-            text = (logs_path / 'CITATION.md').read_text()
-            boilerplate.append((boiler_idx, 'Markdown', f'<pre>{text}</pre>\n'))
-            boiler_idx += 1
+        md_path = logs_path / 'CITATION.md'
+        if md_path.exists():
+            text = md_path.read_text(encoding='utf-8')
+            if text.strip():
+                boilerplate.append((boiler_idx, 'Markdown', f'<pre>{text}</pre>\n'))
+                boiler_idx += 1
 
-        if (logs_path / 'CITATION.tex').exists():
-            text = (
-                re.compile(r'\\begin{document}(.*?)\\end{document}', re.DOTALL | re.IGNORECASE)
-                .findall((logs_path / 'CITATION.tex').read_text())[0]
-                .strip()
+        tex_path = logs_path / 'CITATION.tex'
+        if tex_path.exists():
+            match = re.search(
+                r'\\begin{document}(.*?)\\end{document}',
+                tex_path.read_text(encoding='utf-8'),
+                re.DOTALL | re.IGNORECASE,
             )
-            bib = data.Loader(self.packagename).readable('data/boilerplate.bib')
-            boilerplate.append(
-                (
-                    boiler_idx,
-                    'LaTeX',
-                    f'<pre>{text}</pre>\n<h3>Bibliography</h3>\n<pre>{bib.read_text()}</pre>\n',
+            if match and (text := match.group(1).strip()):
+                bib = data.Loader(self.packagename).readable('data/boilerplate.bib')
+                bib_text = bib.read_text(encoding='utf-8')
+                boilerplate.append(
+                    (
+                        boiler_idx,
+                        'LaTeX',
+                        f'<pre>{text}</pre>\n<h3>Bibliography</h3>\n<pre>{bib_text}</pre>\n',
+                    )
                 )
-            )
-            boiler_idx += 1
+                boiler_idx += 1
+            else:
+                LOGGER.warning('Could not extract LaTeX boilerplate from %s', tex_path)
 
         env = jinja2.Environment(
             loader=jinja2.FileSystemLoader(searchpath=str(self.template_path.parent)),
