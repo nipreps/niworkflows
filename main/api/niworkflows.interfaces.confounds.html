@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="niworkflows.interfaces.conftest module" href="niworkflows.interfaces.conftest.html"><link rel="prev" title="niworkflows.interfaces.cifti module" href="niworkflows.interfaces.cifti.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>niworkflows.interfaces.confounds module - niworkflows 0.1.0.dev1+ge6a4a8937 documentation</title>
+        <title>niworkflows.interfaces.confounds module - niworkflows 0.1.0.dev1+g1277d8169 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">niworkflows 0.1.0.dev1+ge6a4a8937 documentation</div></a>
+      <a href="../index.html"><div class="brand">niworkflows 0.1.0.dev1+g1277d8169 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -334,7 +334,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.interfaces.confounds.ExpandModel">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.interfaces.confounds.</span></span><span class="sig-name descname"><span class="pre">ExpandModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_monitor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/interfaces/confounds.html#ExpandModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.interfaces.confounds.ExpandModel" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
 <p>Expand a confound model according to a specified formula.</p>
 <dl class="field-list">
 <dt class="field-odd">Mandatory Inputs<span class="colon">:</span></dt>
@@ -381,7 +381,7 @@ in the confounds file.</p></li>
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.interfaces.confounds.FSLMotionParams">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.interfaces.confounds.</span></span><span class="sig-name descname"><span class="pre">FSLMotionParams</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_monitor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/interfaces/confounds.html#FSLMotionParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.interfaces.confounds.FSLMotionParams" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
 <p>Reconstruct FSL motion parameters from affine transforms.</p>
 <p>The parameters are MCFLIRT’s, on the RAS+ axes closest to the boldref grid:
 <code class="docutils literal notranslate"><span class="pre">trans_*</span></code> (mm) and <code class="docutils literal notranslate"><span class="pre">rot_*</span></code> (rad, right-handed) describe the correction
@@ -404,7 +404,7 @@ the reference’s center of gravity, as MCFLIRT computes it.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.interfaces.confounds.FSLRMSDeviation">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.interfaces.confounds.</span></span><span class="sig-name descname"><span class="pre">FSLRMSDeviation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_monitor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/interfaces/confounds.html#FSLRMSDeviation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.interfaces.confounds.FSLRMSDeviation" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
 <p>Reconstruct FSL root mean square deviation from affine transforms.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Mandatory Inputs<span class="colon">:</span></dt>
@@ -422,7 +422,7 @@ the reference’s center of gravity, as MCFLIRT computes it.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.interfaces.confounds.FramewiseDisplacement">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.interfaces.confounds.</span></span><span class="sig-name descname"><span class="pre">FramewiseDisplacement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_monitor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/interfaces/confounds.html#FramewiseDisplacement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.interfaces.confounds.FramewiseDisplacement" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
 <p>Calculate framewise displacement estimates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Optional Inputs<span class="colon">:</span></dt>
@@ -441,7 +441,7 @@ the reference’s center of gravity, as MCFLIRT computes it.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.interfaces.confounds.NormalizeMotionParams">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.interfaces.confounds.</span></span><span class="sig-name descname"><span class="pre">NormalizeMotionParams</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_monitor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/interfaces/confounds.html#NormalizeMotionParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.interfaces.confounds.NormalizeMotionParams" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
 <p>Convert input motion parameters into the designated convention.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Mandatory Inputs<span class="colon">:</span></dt>
@@ -460,7 +460,7 @@ the reference’s center of gravity, as MCFLIRT computes it.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="niworkflows.interfaces.confounds.SpikeRegressors">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">niworkflows.interfaces.confounds.</span></span><span class="sig-name descname"><span class="pre">SpikeRegressors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_monitor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/niworkflows/interfaces/confounds.html#SpikeRegressors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niworkflows.interfaces.confounds.SpikeRegressors" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://nipype.readthedocs.io/en/latest/api/generated/nipype.interfaces.base.core.html#nipype.interfaces.base.core.SimpleInterface" title="(in nipype v1.12.1.dev13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleInterface</span></code></a></p>
 <p>Generate spike regressors.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Mandatory Inputs<span class="colon">:</span></dt>
@@ -748,7 +748,7 @@ specified derivative terms.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=6a02f8ba"></script>
+</div><script src="../_static/documentation_options.js?v=ba606ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
