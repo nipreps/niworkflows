@@ -216,7 +216,7 @@ def _prepare_cifti(grayordinates: str) -> tuple[list, str, dict]:
                 density=surface_density,
                 hemi=hemi,
                 desc='nomedialwall',
-                suffix='dparc',
+                suffix='mask',
                 raise_empty=True,
             )
         )

@@ -545,7 +545,7 @@ def medial_wall_to_nan(in_file, subjects_dir, den=None, newpath=None):
     elif target_subject == 'fslr' and den is not None:
         hemi = fn[0].upper()
         label_file = str(
-            tf.get('fsLR', hemi=hemi, desc='nomedialwall', density=den, suffix='dparc')
+            tf.get('fsLR', hemi=hemi, desc='nomedialwall', density=den, suffix='mask')
         )
         label = nb.load(label_file)
         medial = np.invert(label.darrays[0].data.astype(bool))
