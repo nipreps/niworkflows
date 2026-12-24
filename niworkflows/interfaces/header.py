@@ -36,6 +36,7 @@ from nipype.interfaces.base import (
     File,
     SimpleInterface,
     TraitedSpec,
+    isdefined,
     traits,
 )
 from nipype.interfaces.io import add_traits
@@ -319,6 +320,10 @@ class ValidateImage(SimpleInterface):
 class _MatchHeaderInputSpec(BaseInterfaceInputSpec):
     reference = File(exists=True, mandatory=True, desc='NIfTI file with reference header')
     in_file = File(exists=True, mandatory=True, desc='NIfTI file which header will be checked')
+    affine_tolerance = traits.Float(
+        desc='Absolute tolerance allowed between q-forms and between s-forms. '
+        'If not set, differences only raise a warning.'
+    )
 
 
 class _MatchHeaderOutputSpec(TraitedSpec):
@@ -333,6 +338,17 @@ class MatchHeader(SimpleInterface):
         refhdr = nb.load(self.inputs.reference).header.copy()
         imgnii = nb.load(self.inputs.in_file)
         imghdr = imgnii.header.copy()
+
+        tolerance = self.inputs.affine_tolerance
+        if isdefined(tolerance):
+            for form in ('qform', 'sform'):
+                ref_affine = getattr(refhdr, f'get_{form}')()
+                img_affine = getattr(imghdr, f'get_{form}')()
+                if not np.allclose(ref_affine, img_affine, rtol=0, atol=tolerance):
+                    raise ValueError(
+                        f'Difference in {form}s of reference and input is greater than '
+                        f'allowed tolerance {tolerance}'
+                    )
 
         imghdr['dim_info'] = refhdr['dim_info']  # dim_info is lost sometimes
 
