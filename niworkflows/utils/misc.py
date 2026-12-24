@@ -269,12 +269,16 @@ def splitext(fname):
     ('figure', '.svg.gz')
     >>> splitext('some/sub-01_bold.func.gii')
     ('sub-01_bold.func', '.gii')
+    >>> splitext('log.gz')
+    ('log', '.gz')
+    >>> splitext('buzz.gz')
+    ('buzz', '.gz')
 
     """
     from pathlib import Path
 
     basename = str(Path(fname).name)
-    stem = Path(basename.rstrip('.gz')).stem
+    stem = Path(basename.removesuffix('.gz')).stem
     return stem, basename[len(stem) :]
 
 
