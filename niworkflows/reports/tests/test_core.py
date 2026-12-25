@@ -284,3 +284,101 @@ def test_subject_id(tmp_path, subject_id, out_html):
     )
     assert report.subject_id[:4] != 'sub-'
     assert report.out_filename == out_html
+
+
+def _make_minimal_report(tmp_path):
+    reportlets = tmp_path / 'reportlets'
+    (reportlets / 'fmriprep' / 'sub-01').mkdir(parents=True)
+    out_dir = tmp_path / 'out'
+    logs_dir = out_dir / 'fmriprep' / 'logs'
+    logs_dir.mkdir(parents=True)
+    report = Report(
+        out_dir,
+        'fakeuuid',
+        reportlets_dir=reportlets,
+        subject_id='01',
+        packagename='fmriprep',
+    )
+    return report, logs_dir, out_dir / 'fmriprep' / 'sub-01.html'
+
+
+@pytest.mark.parametrize(
+    ('filename', 'content'),
+    [
+        ('CITATION.html', ''),
+        ('CITATION.html', '<html><head><title>Broken</title></head></html>'),
+        ('CITATION.html', '<html><body>   </body></html>'),
+        ('CITATION.tex', ''),
+        ('CITATION.tex', r'\documentclass{article}'),
+        ('CITATION.tex', r'\begin{document}   \end{document}'),
+    ],
+)
+def test_boilerplate_malformed_pandoc_output_falls_back(tmp_path, caplog, filename, content):
+    report, logs_dir, out_html = _make_minimal_report(tmp_path)
+    (logs_dir / filename).write_text(content, encoding='utf-8')
+    (logs_dir / 'CITATION.md').write_text('Fallback markdown boilerplate.', encoding='utf-8')
+
+    with caplog.at_level('WARNING', logger='niworkflows.reports.core'):
+        assert report.generate_report() == 0
+
+    rendered = out_html.read_text(encoding='utf-8')
+    assert 'Fallback markdown boilerplate.' in rendered
+    assert 'id="Markdown-tab"' in rendered
+    assert 'class="nav-link active" id="Markdown-tab"' in rendered
+    assert 'id="HTML-tab"' not in rendered
+    assert 'id="LaTeX-tab"' not in rendered
+    assert any(filename in record.getMessage() for record in caplog.records)
+
+
+def test_boilerplate_all_malformed_renders_failure_message(tmp_path, caplog):
+    report, logs_dir, out_html = _make_minimal_report(tmp_path)
+    (logs_dir / 'CITATION.html').write_text('', encoding='utf-8')
+    (logs_dir / 'CITATION.tex').write_text(r'\documentclass{article}', encoding='utf-8')
+    (logs_dir / 'CITATION.md').write_text('   \n', encoding='utf-8')
+
+    with caplog.at_level('WARNING', logger='niworkflows.reports.core'):
+        assert report.generate_report() == 0
+
+    rendered = out_html.read_text(encoding='utf-8')
+    assert 'Failed to generate the boilerplate' in rendered
+    assert 'id="HTML-tab"' not in rendered
+    assert 'id="Markdown-tab"' not in rendered
+    assert 'id="LaTeX-tab"' not in rendered
+    assert len(caplog.records) == 2
+
+
+def test_boilerplate_valid_files(tmp_path, monkeypatch):
+    from .. import core as reports_core
+
+    report, logs_dir, out_html = _make_minimal_report(tmp_path)
+    (logs_dir / 'CITATION.html').write_text(
+        '<html><body><p>HTML methods text.</p></body></html>', encoding='utf-8'
+    )
+    (logs_dir / 'CITATION.md').write_text('Markdown methods text.', encoding='utf-8')
+    (logs_dir / 'CITATION.tex').write_text(
+        r'\documentclass{article}\begin{document}LaTeX methods text.\end{document}',
+        encoding='utf-8',
+    )
+
+    bib_file = tmp_path / 'boilerplate.bib'
+    bib_file.write_text('@article{example2024, title={Example}}', encoding='utf-8')
+
+    class _FakeLoader:
+        def __init__(self, _pkg):
+            pass
+
+        def readable(self, _rel):
+            return bib_file
+
+    monkeypatch.setattr(reports_core.data, 'Loader', _FakeLoader)
+
+    assert report.generate_report() == 0
+
+    rendered = out_html.read_text(encoding='utf-8')
+    assert 'class="nav-link active" id="HTML-tab"' in rendered
+    assert '<div class="boiler-html"><p>HTML methods text.</p></div>' in rendered
+    assert 'id="Markdown-tab"' in rendered
+    assert 'Markdown methods text.' in rendered
+    assert 'id="LaTeX-tab"' in rendered
+    assert 'LaTeX methods text.' in rendered
+    assert '@article{example2024, title={Example}}' in rendered
