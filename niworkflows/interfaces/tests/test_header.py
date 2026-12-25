@@ -105,3 +105,41 @@ def test_no_good_affines(tmp_path):
     validate.inputs.in_file = fname
     res = validate.run()
     assert 'WARNING - Missing orientation information' in Path(res.outputs.out_report).read_text()
+
+
+@pytest.mark.parametrize('form', ['qform', 'sform'])
+@pytest.mark.parametrize(
+    ('offset', 'tolerance', 'raises'),
+    [
+        (1.0, None, False),
+        (0.0, 0.0, False),
+        (0.01, 0.1, False),
+        (1.0, 0.1, True),
+        (0.01, 0.0, True),
+    ],
+)
+def test_MatchHeader_tolerance(tmp_path, form, offset, tolerance, raises):
+    ref_img = nb.Nifti1Image(np.zeros((5, 5, 5), dtype='uint8'), np.eye(4))
+    ref_img.set_qform(np.eye(4), 1)
+    ref_img.set_sform(np.eye(4), 1)
+    ref_img.to_filename(tmp_path / 'ref.nii')
+
+    affine = np.eye(4)
+    affine[0, 3] = offset
+    getattr(ref_img, f'set_{form}')(affine, 1)
+    ref_img.to_filename(tmp_path / 'in.nii')
+
+    match = pe.Node(header.MatchHeader(), name='match', base_dir=str(tmp_path))
+    match.inputs.reference = str(tmp_path / 'ref.nii')
+    match.inputs.in_file = str(tmp_path / 'in.nii')
+    if tolerance is not None:
+        match.inputs.affine_tolerance = tolerance
+
+    if raises:
+        with pytest.raises(Exception, match=f'Difference in {form}s .* greater than'):
+            match.run()
+        return
+
+    out_img = nb.load(match.run().outputs.out_file)
+    assert np.allclose(out_img.get_qform(), np.eye(4))
+    assert np.allclose(out_img.get_sform(), np.eye(4))
