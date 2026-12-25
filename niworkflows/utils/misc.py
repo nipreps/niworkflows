@@ -26,10 +26,14 @@ from __future__ import annotations
 
 import os
 import warnings
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 __all__ = [
     '_copy_any',
     'add_suffix',
+    'atomic_write',
     'clean_directory',
     'fix_multi_T1w_source_name',
     'get_template_specs',
@@ -380,6 +384,36 @@ def check_valid_fs_license():
         _cmd = ('mri_convert', str(sentinel), str(Path(tmpdir) / 'out.mgz'))
         proc = sp.run(_cmd, stdout=sp.PIPE, stderr=sp.STDOUT)
     return proc.returncode == 0 and 'ERROR:' not in proc.stdout.decode()
+
+
+@contextmanager
+def atomic_write(dst):
+    """
+    Provide a temporary path to write to, and move it to ``dst`` on success.
+
+    If the block fails, an existing ``dst`` is left as it was.
+
+    >>> _ = Path('atomic.txt').write_text('old')
+    >>> with atomic_write('atomic.txt') as tmp_file:
+    ...     _ = tmp_file.write_text('partial')
+    ...     raise MemoryError
+    Traceback (most recent call last):
+    MemoryError
+    >>> Path('atomic.txt').read_text()
+    'old'
+    >>> with atomic_write('atomic.txt') as tmp_file:
+    ...     _ = tmp_file.write_text('new')
+    >>> Path('atomic.txt').read_text()
+    'new'
+
+    """
+    dst = Path(dst)
+    # Same parent, so that os.replace does not cross filesystems. A directory keeps the
+    # name of the file, which nipype's copyfile uses to name related files (.hdr, .mat).
+    with TemporaryDirectory(dir=dst.parent, prefix='.tmp-') as tmpdir:
+        yield Path(tmpdir) / dst.name
+        for tmp_file in Path(tmpdir).iterdir():
+            os.replace(tmp_file, dst.parent / tmp_file.name)
 
 
 def unlink(pathlike, missing_ok=False):

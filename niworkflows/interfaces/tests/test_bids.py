@@ -683,6 +683,59 @@ def test_DerivativesDataSink_values(tmp_path, interface, dtype):
     assert sha1(out_file.read_bytes()).hexdigest() == checksum  # noqa: S324
 
 
+@pytest.mark.parametrize('check_hdr', [True, False])
+def test_DerivativesDataSink_failed_write(tmp_path, monkeypatch, check_hdr):
+    """A failed write must not remove or truncate the output of a previous run (#1100)."""
+    in_file = tmp_path / 'source.nii.gz'
+    nb.Nifti1Image(np.zeros((5, 5, 5), dtype='f4'), np.eye(4)).to_filename(in_file)
+
+    def run():
+        return bintfs.DerivativesDataSink(
+            base_directory=str(tmp_path / 'out'),
+            source_file=T1W_PATH,
+            in_file=str(in_file),
+            desc='preproc',
+            check_hdr=check_hdr,
+        ).run()
+
+    out_file = Path(run().outputs.out_file)
+    expected = out_file.read_bytes()
+    siblings = sorted(out_file.parent.iterdir())
+
+    def fail(*args, **kwargs):
+        Path(kwargs.get('fname') or args[1]).write_bytes(b'partial')
+        raise MemoryError
+
+    name = 'unsafe_write_nifti_header_and_data' if check_hdr else '_copy_any'
+    monkeypatch.setattr(bintfs, name, fail)
+    with pytest.raises(MemoryError):
+        run()
+
+    assert out_file.read_bytes() == expected
+    assert sorted(out_file.parent.iterdir()) == siblings
+
+
+def test_SaveDerivative_failed_write(tmp_path, monkeypatch):
+    in_file = tmp_path / 'source.txt'
+    out_file = tmp_path / 'out.txt'
+    in_file.write_text('new')
+    out_file.write_text('old')
+
+    def fail(src, dst):
+        Path(dst).write_text('partial')
+        raise MemoryError
+
+    monkeypatch.setattr(bintfs, '_copy_any', fail)
+    save = bintfs.SaveDerivative(
+        base_directory=str(tmp_path), in_file=str(in_file), relative_path='out.txt'
+    )
+    with pytest.raises(MemoryError):
+        save.run()
+
+    assert out_file.read_text() == 'old'
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['out.txt', 'source.txt']
+
+
 @needs_data_dir
 @pytest.mark.parametrize('field', ['RepetitionTime', 'UndefinedField'])
 def test_ReadSidecarJSON_connection(testdata_dir, field):

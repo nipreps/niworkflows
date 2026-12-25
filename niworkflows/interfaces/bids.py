@@ -56,7 +56,7 @@ from nipype.utils.filemanip import hash_infile
 from .. import data
 from ..utils.bids import _find_nearest_path, _init_layout, relative_to_root
 from ..utils.images import set_consumables, unsafe_write_nifti_header_and_data
-from ..utils.misc import _copy_any, unlink
+from ..utils.misc import _copy_any, atomic_write
 
 regz = re.compile(r'\.gz$')
 _pybids_spec = loads(data.load.readable('nipreps.json').read_text())
@@ -767,12 +767,13 @@ class SaveDerivative(SimpleInterface):
             out_file.parent.mkdir(exist_ok=True, parents=True)
 
             if not out_file.exists() or hash_infile(in_file) != hash_infile(out_file):
-                _copy_any(in_file, out_file)
+                with atomic_write(out_file) as tmp_file:
+                    _copy_any(in_file, tmp_file)
 
             if self.inputs.metadata:
                 sidecar = out_file.parent / f'{out_file.name.split(".", 1)[0]}.json'
-                sidecar.unlink(missing_ok=True)
-                sidecar.write_text(dumps(self.inputs.metadata, indent=2))
+                with atomic_write(sidecar) as tmp_file:
+                    tmp_file.write_text(dumps(self.inputs.metadata, indent=2))
                 self._results['out_meta'].append(str(sidecar))
             self._results['out_file'].append(str(out_file))
 
@@ -1208,22 +1209,23 @@ space-MNI152NLin6Asym_desc-preproc_bold.json'
                         new_header.set_data_dtype(data_dtype)
                 del nii
 
-            unlink(out_file, missing_ok=True)
-            if new_data is new_header is None:
-                _copy_any(orig_file, str(out_file))
-            else:
-                orig_img = nb.load(orig_file)
-                if new_data is None:
-                    set_consumables(new_header, orig_img.dataobj)
-                    new_data = orig_img.dataobj.get_unscaled()
+            # Only replace an existing file once the new one is complete
+            with atomic_write(out_file) as tmp_file:
+                if new_data is new_header is None:
+                    _copy_any(orig_file, str(tmp_file))
                 else:
-                    # Without this, we would be writing nans
-                    # This is our punishment for hacking around nibabel defaults
-                    new_header.set_slope_inter(slope=1.0, inter=0.0)
-                unsafe_write_nifti_header_and_data(
-                    fname=out_file, header=new_header, data=new_data
-                )
-                del orig_img
+                    orig_img = nb.load(orig_file)
+                    if new_data is None:
+                        set_consumables(new_header, orig_img.dataobj)
+                        new_data = orig_img.dataobj.get_unscaled()
+                    else:
+                        # Without this, we would be writing nans
+                        # This is our punishment for hacking around nibabel defaults
+                        new_header.set_slope_inter(slope=1.0, inter=0.0)
+                    unsafe_write_nifti_header_and_data(
+                        fname=tmp_file, header=new_header, data=new_data
+                    )
+                    del orig_img
 
         if len(self._results['out_file']) == 1:
             meta_fields = self.inputs.copyable_trait_names()
@@ -1232,8 +1234,8 @@ space-MNI152NLin6Asym_desc-preproc_bold.json'
             )
             if self._metadata:
                 sidecar = out_file.parent / f'{out_file.name.split(".", 1)[0]}.json'
-                unlink(sidecar, missing_ok=True)
-                sidecar.write_text(dumps(self._metadata, sort_keys=True, indent=2))
+                with atomic_write(sidecar) as tmp_file:
+                    tmp_file.write_text(dumps(self._metadata, sort_keys=True, indent=2))
                 self._results['out_meta'] = str(sidecar)
         return runtime
 
