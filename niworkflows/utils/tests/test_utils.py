@@ -22,9 +22,12 @@
 #
 """Test utils"""
 
+import gzip
 import os
 from pathlib import Path
 from subprocess import check_call
+
+import pytest
 
 from niworkflows.utils.misc import _copy_any, clean_directory
 
@@ -44,6 +47,29 @@ def test_copy_gzip(tmpdir):
     check_call(['gunzip', '-N', '-f', gzpath2])  # noqa: S607 XXX replace with gzip module
     assert not filepath.exists()
     assert filepath2.exists()
+
+
+@pytest.mark.parametrize(
+    ('filename', 'mtime', 'hardlinked'),
+    [('', 0, True), ('source.txt', 0, False), ('', 123, False)],
+)
+def test_copy_gzip_header(tmp_path, filename, mtime, hardlinked):
+    src = tmp_path / 'src.txt.gz'
+    dst = tmp_path / 'dst.txt.gz'
+    data = b'gzip copy test'
+    with (
+        src.open('wb') as fobj,
+        gzip.GzipFile(filename=filename, mode='wb', mtime=mtime, fileobj=fobj) as gz,
+    ):
+        gz.write(data)
+
+    _copy_any(src, dst)
+
+    assert src.samefile(dst) == hardlinked
+    output = dst.read_bytes()
+    assert not (output[3] & 0x08)
+    assert output[4:8] == b'\x00' * 4
+    assert gzip.decompress(output) == data
 
 
 def test_clean_protected(tmp_path):
