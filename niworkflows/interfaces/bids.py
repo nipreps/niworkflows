@@ -26,7 +26,7 @@ import os
 import re
 import shutil
 from collections import defaultdict
-from contextlib import suppress
+from contextlib import nullcontext, suppress
 from json import dumps, loads
 from pathlib import Path
 
@@ -34,6 +34,7 @@ import nibabel as nb
 import numpy as np
 import templateflow as tf
 from bids.utils import listify
+from filelock import FileLock
 from nipype import logging
 from nipype.interfaces.base import (
     BaseInterfaceInputSpec,
@@ -1416,33 +1417,41 @@ class BIDSFreeSurferDir(SimpleInterface):
                 else:
                     raise FileNotFoundError(f"Expected to find '{source}' to copy")
 
-            if (
-                space == 'fsaverage'
-                and dest.exists()
-                and self.inputs.minimum_fs_version == '7.0.0'
-            ):
-                label = dest / 'label' / 'rh.FG1.mpm.vpnl.label'  # new in FS7
-                if not label.exists():
-                    # remove previous output and let us recopy
-                    shutil.rmtree(dest)
+            # Parallel jobs must not delete or use a directory another job is still copying.
+            # A read-only subjects directory cannot be copied into, so it needs no lock.
+            lock = (
+                FileLock(subjects_dir / f'.{space}.lock')
+                if os.access(subjects_dir, os.W_OK)
+                else nullcontext()
+            )
+            with lock:
+                if (
+                    space == 'fsaverage'
+                    and dest.exists()
+                    and self.inputs.minimum_fs_version == '7.0.0'
+                ):
+                    label = dest / 'label' / 'rh.FG1.mpm.vpnl.label'  # new in FS7
+                    if not label.exists():
+                        # remove previous output and let us recopy
+                        shutil.rmtree(dest)
 
-            # Finesse is overrated. Either leave it alone or completely clobber it.
-            if dest.exists() and self.inputs.overwrite_fsaverage:
-                shutil.rmtree(dest)
-            if not dest.exists():
-                try:
-                    # Use copy instead of copy2; copy calls copymode while copy2 calls
-                    # copystat, which will preserve atime/mtime.
-                    # atime should *not* be copied to avoid triggering processes that
-                    # sweep un-accessed files.
-                    # If we want to preserve mtime, that will require a new copy function.
-                    shutil.copytree(source, dest, copy_function=shutil.copy)
-                except FileExistsError:
-                    LOGGER.warning(
-                        '%s exists; if multiple jobs are running in parallel'
-                        ', this can be safely ignored',
-                        dest,
-                    )
+                # Finesse is overrated. Either leave it alone or completely clobber it.
+                if dest.exists() and self.inputs.overwrite_fsaverage:
+                    shutil.rmtree(dest)
+                if not dest.exists():
+                    try:
+                        # Use copy instead of copy2; copy calls copymode while copy2 calls
+                        # copystat, which will preserve atime/mtime.
+                        # atime should *not* be copied to avoid triggering processes that
+                        # sweep un-accessed files.
+                        # If we want to preserve mtime, that will require a new copy function.
+                        shutil.copytree(source, dest, copy_function=shutil.copy)
+                    except FileExistsError:
+                        LOGGER.warning(
+                            '%s exists; if multiple jobs are running in parallel'
+                            ', this can be safely ignored',
+                            dest,
+                        )
 
         return runtime
 
