@@ -24,6 +24,8 @@
 
 import json
 import os
+import shutil
+import threading
 from hashlib import sha1
 from pathlib import Path
 
@@ -797,6 +799,85 @@ def test_fsdir_min_version(tmp_path, min_version):
         assert not patched_subject_dir.exists()
     else:
         assert patched_subject_dir.exists()
+
+
+def _fake_freesurfer_home(path):
+    label_dir = path / 'subjects' / 'fsaverage' / 'label'
+    label_dir.mkdir(parents=True)
+    (label_dir / 'rh.FG1.mpm.vpnl.label').write_text('label')
+    return str(path)
+
+
+def test_fsdir_parallel_jobs(tmp_path, monkeypatch):
+    """A job must not touch fsaverage while another one is still copying it (#804)"""
+    monkeypatch.chdir(tmp_path)
+    fshome = _fake_freesurfer_home(tmp_path / 'fshome')
+    copying, resume = threading.Event(), threading.Event()
+    real_copy = shutil.copy
+    errors = []
+
+    def slow_copy(src, dst):
+        # Only the first job stops, before the file that marks fsaverage as complete
+        if not copying.is_set():
+            copying.set()
+            resume.wait(timeout=30)
+        return real_copy(src, dst)
+
+    def run_job():
+        try:
+            bintfs.BIDSFreeSurferDir(
+                derivatives=str(tmp_path), spaces=['fsaverage'], freesurfer_home=fshome
+            ).run()
+        except Exception as e:  # noqa: BLE001
+            errors.append(e)
+
+    monkeypatch.setattr(shutil, 'copy', slow_copy)
+    first, second = threading.Thread(target=run_job), threading.Thread(target=run_job)
+    first.start()
+    assert copying.wait(timeout=30)
+    second.start()
+    second.join(timeout=2)
+    second_waited = second.is_alive()
+    resume.set()
+    first.join(timeout=30)
+    second.join(timeout=30)
+
+    assert second_waited
+    assert not errors
+    assert (tmp_path / 'freesurfer' / 'fsaverage' / 'label' / 'rh.FG1.mpm.vpnl.label').exists()
+
+
+def test_fsdir_shared_lock_file(tmp_path, monkeypatch):
+    """Another user sharing the subjects directory must be able to open the lock file"""
+    monkeypatch.chdir(tmp_path)
+    fshome = _fake_freesurfer_home(tmp_path / 'fshome')
+
+    old_umask = os.umask(0o077)
+    try:
+        bintfs.BIDSFreeSurferDir(
+            derivatives=str(tmp_path), spaces=['fsaverage'], freesurfer_home=fshome
+        ).run()
+    finally:
+        os.umask(old_umask)
+
+    lock_file = tmp_path / 'freesurfer' / '.fsaverage.lock'
+    assert lock_file.stat().st_mode & 0o777 == 0o666
+
+
+def test_fsdir_read_only(tmp_path, monkeypatch):
+    """A complete, read-only subjects directory needs no lock file"""
+    monkeypatch.chdir(tmp_path)
+    fshome = _fake_freesurfer_home(tmp_path / 'fshome')
+    subjects_dir = tmp_path / 'freesurfer'
+    shutil.copytree(Path(fshome) / 'subjects', subjects_dir)
+    subjects_dir.chmod(0o555)
+
+    try:
+        bintfs.BIDSFreeSurferDir(
+            derivatives=str(tmp_path), spaces=['fsaverage'], freesurfer_home=fshome
+        ).run()
+    finally:
+        subjects_dir.chmod(0o755)
 
 
 def test_BIDSDataGrabber():
