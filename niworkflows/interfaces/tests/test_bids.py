@@ -847,6 +847,23 @@ def test_fsdir_parallel_jobs(tmp_path, monkeypatch):
     assert (tmp_path / 'freesurfer' / 'fsaverage' / 'label' / 'rh.FG1.mpm.vpnl.label').exists()
 
 
+def test_fsdir_shared_lock_file(tmp_path, monkeypatch):
+    """Another user sharing the subjects directory must be able to open the lock file"""
+    monkeypatch.chdir(tmp_path)
+    fshome = _fake_freesurfer_home(tmp_path / 'fshome')
+
+    old_umask = os.umask(0o077)
+    try:
+        bintfs.BIDSFreeSurferDir(
+            derivatives=str(tmp_path), spaces=['fsaverage'], freesurfer_home=fshome
+        ).run()
+    finally:
+        os.umask(old_umask)
+
+    lock_file = tmp_path / 'freesurfer' / '.fsaverage.lock'
+    assert lock_file.stat().st_mode & 0o777 == 0o666
+
+
 def test_fsdir_read_only(tmp_path, monkeypatch):
     """A complete, read-only subjects directory needs no lock file"""
     monkeypatch.chdir(tmp_path)

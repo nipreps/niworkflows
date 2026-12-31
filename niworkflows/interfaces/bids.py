@@ -1419,8 +1419,10 @@ class BIDSFreeSurferDir(SimpleInterface):
 
             # Parallel jobs must not delete or use a directory another job is still copying.
             # A read-only subjects directory cannot be copied into, so it needs no lock.
+            # The lock file stays behind, so other users sharing the directory must be
+            # able to open it whatever the umask of the first one.
             lock = (
-                FileLock(subjects_dir / f'.{space}.lock')
+                FileLock(subjects_dir / f'.{space}.lock', mode=0o666)
                 if os.access(subjects_dir, os.W_OK)
                 else nullcontext()
             )
